@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/api/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// --- ENUMS ---
+enum Role {
+  ADMIN
+  CONSULTA
+}
+
+// --- MODELS ---
+
+model Analyst {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String   @default("") // Senha com hash (bcrypt)
+  role      Role     @default(CONSULTA)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relacionamentos Operacionais
+  mainResponsibilities   FranchiseResponsibility[] @relation("MainAnalyst")
+  backupResponsibilities FranchiseResponsibility[] @relation("BackupAnalyst")
+  authoredNotes          FranchiseNote[]           @relation("NoteAuthor")
+
+  // Relacionamentos de Auditoria (MVP - Última atualização e Autoria)
+  updatedFranchises     Franchise[]        @relation("FranchiseUpdater")
+  updatedContacts       FranchiseContact[] @relation("ContactUpdater")
+  updatedRules          BusinessRule[]     @relation("RuleUpdater")
+  updatedDocuments      Document[]         @relation("DocumentUpdater")
+  createdCustomizations Customization[]    @relation("CustomizationAuthor")
+  createdIntegrations   Integration[]      @relation("IntegrationAuthor")
+}
+
+model Franchise {
+  id              String   @id @default(uuid())
+  name            String
+  specialService  Boolean  @default(false)
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt // Gerenciado pelo Prisma
+  updatedById     String?             // Quem fez a última alteração
+  
+  lastUpdatedBy   Analyst? @relation("FranchiseUpdater", fields: [updatedById], references: [id])
+
+  responsibilities FranchiseResponsibility[]
+  contacts         FranchiseContact[]
+  rules            BusinessRule[]
+  documents        Document[] 
+  customizations   FranchiseCustomization[]
+  integrations     FranchiseIntegration[]
+  notes            FranchiseNote[]
+}
+
+model FranchiseResponsibility {
+  id               String    @id @default(uuid())
+  franchiseId      String
+  mainAnalystId    String
+  backupAnalystId  String?
+  startDate        DateTime  @default(now())
+  endDate          DateTime?
+  active           Boolean   @default(true)
+  updatedAt        DateTime  @updatedAt // Adicionado
+
+  franchise     Franchise @relation(fields: [franchiseId], references: [id])
+  mainAnalyst   Analyst   @relation("MainAnalyst", fields: [mainAnalystId], references: [id])
+  backupAnalyst Analyst?  @relation("BackupAnalyst", fields: [backupAnalystId], references: [id])
+}
+
+model FranchiseContact {
+  id            String   @id @default(uuid())
+  franchiseId   String
+  name          String
+  email         String?
+  phone         String?
+  isMainContact Boolean  @default(false)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now()) // Adicionado
+  updatedAt     DateTime @updatedAt      // Adicionado
+  updatedById   String?                  // Adicionado
+
+  lastUpdatedBy Analyst?  @relation("ContactUpdater", fields: [updatedById], references: [id])
+  franchise     Franchise @relation(fields: [franchiseId], references: [id])
+}
+
+model BusinessRule {
+  id          String   @id @default(uuid())
+  franchiseId String
+  title       String
+  category    String?
+  content     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  updatedById String?                  // Adicionado
+
+  lastUpdatedBy Analyst?   @relation("RuleUpdater", fields: [updatedById], references: [id])
+  franchise     Franchise  @relation(fields: [franchiseId], references: [id])
+  documents     Document[]
+}
+
+model Document {
+  id              String   @id @default(uuid())
+  franchiseId     String
+  ruleId          String?  
+  customizationId String?
+  integrationId   String?
+  filePath        String
+  version         Int      @default(1)
+  uploadedAt      DateTime @default(now())
+  updatedAt       DateTime @updatedAt // Adicionado para rastrear nova versão do arquivo
+  updatedById     String?             // Adicionado
+
+  lastUpdatedBy Analyst?       @relation("DocumentUpdater", fields: [updatedById], references: [id])
+  franchise     Franchise      @relation(fields: [franchiseId], references: [id])
+  rule          BusinessRule?  @relation(fields: [ruleId], references: [id])
+  customization Customization? @relation(fields: [customizationId], references: [id])
+  integration   Integration?   @relation(fields: [integrationId], references: [id])
+}
+
+model Customization {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  authorId    String   @default("system-user")
+
+  author      Analyst  @relation("CustomizationAuthor", fields: [authorId], references: [id])
+  franchises  FranchiseCustomization[]
+  documents   Document[]
+}
+
+model FranchiseCustomization {
+  id               String    @id @default(uuid())
+  franchiseId      String
+  customizationId  String
+  active           Boolean   @default(true)
+  activatedAt      DateTime  @default(now())
+  deactivatedAt    DateTime?
+  updatedAt        DateTime  @updatedAt // Adicionado
+  
+  franchise     Franchise     @relation(fields: [franchiseId], references: [id])
+  customization Customization @relation(fields: [customizationId], references: [id])
+}
+
+model Integration {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now()) // Adicionado
+  updatedAt   DateTime @updatedAt      // Adicionado
+  authorId    String   @default("system-user")
+
+  author      Analyst  @relation("IntegrationAuthor", fields: [authorId], references: [id])
+  franchises  FranchiseIntegration[]
+  documents   Document[]
+}
+
+model FranchiseIntegration {
+  id             String    @id @default(uuid())
+  franchiseId    String
+  integrationId  String
+  active         Boolean   @default(true)
+  activatedAt    DateTime  @default(now())
+  deactivatedAt  DateTime?
+  updatedAt      DateTime  @updatedAt // Adicionado
+
+  franchise   Franchise   @relation(fields: [franchiseId], references: [id])
+  integration Integration @relation(fields: [integrationId], references: [id])
+}
+
+model FranchiseNote {
+  id          String   @id @default(uuid())
+  franchiseId String
+  authorId    String   
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt // Adicionado (caso a nota seja editada)
+
+  franchise Franchise @relation(fields: [franchiseId], references: [id])
+  author    Analyst   @relation("NoteAuthor", fields: [authorId], references: [id])
+}

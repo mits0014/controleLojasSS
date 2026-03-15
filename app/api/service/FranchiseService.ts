@@ -1,0 +1,63 @@
+import { IFranchiseService } from '../domain/IFranchiseService';
+import { IFranchiseRepository } from '../domain/IFranchiseRepository';
+import { CreateFranchiseDTO, UpdateFranchiseDTO, FranchiseResponseDTO } from '../dto/FranchiseDTO';
+import { NotFoundError, ValidationError } from '../domain/errors';
+
+export class FranchiseService implements IFranchiseService {
+  constructor(private readonly franchiseRepository: IFranchiseRepository) {}
+
+  async createFranchise(data: CreateFranchiseDTO, authorId: string): Promise<FranchiseResponseDTO> {
+    if (!data.name || data.name.trim() === '') {
+      throw new ValidationError('Franchise name is required');
+    }
+
+    const newFranchise = await this.franchiseRepository.create({
+      ...data,
+      updatedById: authorId,
+    });
+
+    return newFranchise as FranchiseResponseDTO;
+  }
+
+  async getAllFranchises(): Promise<FranchiseResponseDTO[]> {
+    const franchises = await this.franchiseRepository.findAll();
+    return franchises as FranchiseResponseDTO[];
+  }
+
+  async getFranchiseById(id: string): Promise<FranchiseResponseDTO> {
+    const franchise = await this.franchiseRepository.findById(id);
+    if (!franchise) {
+      throw new NotFoundError(`Franchise with id ${id} not found`);
+    }
+    return franchise as FranchiseResponseDTO;
+  }
+
+  async updateFranchise(id: string, data: UpdateFranchiseDTO, authorId: string): Promise<FranchiseResponseDTO> {
+    const existing = await this.franchiseRepository.findById(id);
+    if (!existing) {
+      throw new NotFoundError(`Franchise with id ${id} not found`);
+    }
+
+    const updated = await this.franchiseRepository.update(id, {
+      ...data,
+      updatedById: authorId,
+    });
+
+    return updated as FranchiseResponseDTO;
+  }
+
+  async toggleFranchiseStatus(id: string, authorId: string): Promise<FranchiseResponseDTO> {
+    const existing = await this.franchiseRepository.findById(id);
+    if (!existing) {
+      throw new NotFoundError(`Franchise with id ${id} not found`);
+    }
+
+    const newStatus = !existing.active;
+    const updated = await this.franchiseRepository.update(id, {
+      active: newStatus,
+      updatedById: authorId,
+    });
+
+    return updated as FranchiseResponseDTO;
+  }
+}

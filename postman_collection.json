@@ -1,0 +1,617 @@
+{
+  "info": {
+    "name": "Franchise Knowledge Base API",
+    "description": "API collection for the Franchise Knowledge Base application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/routes",
+      "type": "string"
+    },
+    {
+      "key": "franchiseId",
+      "value": "123e4567-e89b-12d3-a456-426614174000",
+      "type": "string"
+    },
+    {
+      "key": "analystId",
+      "value": "123e4567-e89b-12d3-a456-426614174001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Franchises",
+      "item": [
+        {
+          "name": "Get All Franchises",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/franchises",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Franchise",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Franquia Exemplo\",\n  \"specialService\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchises",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Franchise By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Franchise",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Franquia Atualizada\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Toggle Franchise Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "status"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analysts",
+      "item": [
+        {
+          "name": "Get All Analysts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/analysts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analysts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Analyst",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"João Silva\",\n  \"email\": \"joao@exemplo.com\",\n  \"role\": \"ADMIN\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/analysts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analysts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Analyst By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/analysts/{{analystId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analysts",
+                "{{analystId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Analyst",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"CONSULTA\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/analysts/{{analystId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analysts",
+                "{{analystId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Responsibilities",
+      "item": [
+        {
+          "name": "Get Franchise Responsibilities",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/responsibilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "responsibilities"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Assign Responsibility",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mainAnalystId\": \"123e4567-e89b-12d3-a456-426614174001\",\n  \"backupAnalystId\": \"123e4567-e89b-12d3-a456-426614174002\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/responsibilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "responsibilities"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Business Rules",
+      "item": [
+        {
+          "name": "Get Franchise Rules",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "rules"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Rule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-user-id",
+                "value": "system-user"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Regra de Devolução\",\n  \"category\": \"Operacional\",\n  \"content\": \"Devoluções apenas em até 7 dias.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "rules"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "name": "Get Franchise Documents",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "documents"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Document Reference",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-user-id",
+                "value": "system-user"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"franchiseId\": \"{{franchiseId}}\",\n  \"filePath\": \"https://supabase.com/storage/v1/object/public/documents/manual.pdf\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Document (Direct Upload Mock)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/documents/upload",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "upload"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customizations",
+      "item": [
+        {
+          "name": "Get All Customizations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/customizations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customizations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Customization",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Layout Escuro\",\n  \"description\": \"Ativa o modo escuro no PDV\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/customizations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customizations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Franchise Customizations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/customizations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "customizations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Activate Customization For Franchise",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customizationId\": \"123e4567-e89b-12d3-a456-426614174099\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/customizations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "customizations"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "item": [
+        {
+          "name": "Get All Integrations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/integrations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "integrations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Integration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Integração Contábil X\",\n  \"description\": \"Exportação diária para sistema contábil X\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/integrations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "integrations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Franchise Integrations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/integrations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "integrations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Activate Integration For Franchise",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationId\": \"123e4567-e89b-12d3-a456-426614174088\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/integrations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "integrations"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        {
+          "name": "Get Franchise Notes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "notes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-user-id",
+                "value": "system-user"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Franquia solicitou mudança de horário de suporte no feriado.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchises/{{franchiseId}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "franchises",
+                "{{franchiseId}}",
+                "notes"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
