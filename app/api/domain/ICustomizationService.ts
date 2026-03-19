@@ -1,7 +1,7 @@
-import { CreateCustomizationDTO, CustomizationResponseDTO } from '../dto/CustomizationDTO';
-import { FranchiseCustomizationDTO } from './ICustomizationRepository';
+import { FranchiseCustomizationDTO, CreateCustomizationDTO, CustomizationResponseDTO } from '../dto/CustomizationDTO';
 
 export interface ICustomizationService {
+
   getAllCustomizations(): Promise<CustomizationResponseDTO[]>;
   createCustomization(data: CreateCustomizationDTO, authorId: string): Promise<CustomizationResponseDTO>;
   getFranchiseCustomizations(franchiseId: string): Promise<FranchiseCustomizationDTO[]>;

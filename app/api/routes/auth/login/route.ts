@@ -1,6 +1,38 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { authService } from '../../../di';
 
+/**
+ * @swagger
+ * /auth/login:
+ *   post:
+ *     summary: Authenticate user and receive JWT
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 token:
+ *                   type: string
+ *                 analyst:
+ *                   type: object
+ *       401:
+ *         description: Invalid credentials
+ */
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();

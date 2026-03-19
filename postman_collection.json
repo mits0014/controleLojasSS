@@ -19,9 +19,73 @@
       "key": "analystId",
       "value": "123e4567-e89b-12d3-a456-426614174001",
       "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
     }
   ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
   "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.environment.set(\"authToken\", jsonData.token);",
+                  "    pm.collectionVariables.set(\"authToken\", jsonData.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@exemplo.com\",\n  \"password\": \"senhaforte\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
     {
       "name": "Franchises",
       "item": [
@@ -156,7 +220,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"João Silva\",\n  \"email\": \"joao@exemplo.com\",\n  \"role\": \"ADMIN\"\n}"
+              "raw": "{\n  \"name\": \"João Silva\",\n  \"email\": \"joao@exemplo.com\",\n  \"password\": \"senhaforte\",\n  \"role\": \"ADMIN\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/analysts",
@@ -288,10 +352,6 @@
             "method": "POST",
             "header": [
               {
-                "key": "x-user-id",
-                "value": "system-user"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -340,10 +400,6 @@
           "request": {
             "method": "POST",
             "header": [
-              {
-                "key": "x-user-id",
-                "value": "system-user"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -585,10 +641,6 @@
           "request": {
             "method": "POST",
             "header": [
-              {
-                "key": "x-user-id",
-                "value": "system-user"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"

@@ -16,8 +16,8 @@ export interface UpdateAnalystDTO {
 export interface AnalystResponseDTO {
   id: string;
   name: string;
-  email: string;
-  role: 'ADMIN' | 'CONSULTA';
+  email?: string;
+  role?: 'ADMIN' | 'CONSULTA';
   active: boolean;
   createdAt: Date;
   updatedAt: Date;

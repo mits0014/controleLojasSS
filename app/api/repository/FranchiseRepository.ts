@@ -16,13 +16,6 @@ export class FranchiseRepository implements IFranchiseRepository {
   async findAll(): Promise<FranchiseEntity[]> {
     return prisma.franchise.findMany({
       orderBy: { name: 'asc' },
-      include: {
-        notes: true,
-        documents: true,
-        responsibilities: {
-          include: { mainAnalyst: true, backupAnalyst: true }
-        }
-      }
     });
   }
 
@@ -31,7 +24,6 @@ export class FranchiseRepository implements IFranchiseRepository {
       where: { id },
       include: {
         notes: true,
-        documents: true,
         responsibilities: {
           include: { mainAnalyst: true, backupAnalyst: true }
         }

@@ -1,10 +1,10 @@
 import { ICustomizationService } from '../domain/ICustomizationService';
-import { ICustomizationRepository, FranchiseCustomizationDTO } from '../domain/ICustomizationRepository';
-import { CreateCustomizationDTO, CustomizationResponseDTO } from '../dto/CustomizationDTO';
+import { ICustomizationRepository } from '../domain/ICustomizationRepository';
+import { CreateCustomizationDTO, CustomizationResponseDTO, FranchiseCustomizationDTO } from '../dto/CustomizationDTO';
 import { ValidationError } from '../domain/errors';
 
 export class CustomizationService implements ICustomizationService {
-  constructor(private readonly customizationRepository: ICustomizationRepository) {}
+  constructor(private readonly customizationRepository: ICustomizationRepository) { }
 
   async getAllCustomizations(): Promise<CustomizationResponseDTO[]> {
     return this.customizationRepository.findAll();
@@ -18,6 +18,7 @@ export class CustomizationService implements ICustomizationService {
   }
 
   async getFranchiseCustomizations(franchiseId: string): Promise<FranchiseCustomizationDTO[]> {
+
     return this.customizationRepository.findFranchiseCustomizations(franchiseId);
   }
 

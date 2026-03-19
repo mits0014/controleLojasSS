@@ -6,12 +6,28 @@ export class AnalystRepository implements IAnalystRepository {
   async findAll(): Promise<AnalystResponseDTO[]> {
     return prisma.analyst.findMany({
       orderBy: { name: 'asc' },
+      select: {
+        id: true,
+        name: true,
+        active: true,
+        createdAt: true,
+        updatedAt: true,
+      }
     });
   }
 
   async findById(id: string): Promise<AnalystResponseDTO | null> {
     return prisma.analyst.findUnique({
       where: { id },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        active: true,
+        createdAt: true,
+        updatedAt: true,
+      }
     });
   }
 
@@ -29,6 +45,15 @@ export class AnalystRepository implements IAnalystRepository {
         password: data.password || '', // Password will be hashed by Service
         role: data.role || 'CONSULTA',
       },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        active: true,
+        createdAt: true,
+        updatedAt: true,
+      }
     });
   }
 
@@ -40,6 +65,15 @@ export class AnalystRepository implements IAnalystRepository {
         password: data.password,
         active: data.active,
       },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        active: true,
+        createdAt: true,
+        updatedAt: true,
+      }
     });
   }
 }

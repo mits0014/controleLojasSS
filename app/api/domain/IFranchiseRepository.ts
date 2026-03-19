@@ -7,7 +7,6 @@ export interface FranchiseEntity {
   updatedAt: Date;
   updatedById?: string | null;
   notes?: any[];
-  documents?: any[];
   responsibilities?: any[];
 }
 

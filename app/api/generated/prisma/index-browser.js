@@ -176,16 +176,20 @@ exports.Prisma.BusinessRuleScalarFieldEnum = {
   updatedById: 'updatedById'
 };
 
+exports.Prisma.RuleDocumentScalarFieldEnum = {
+  ruleId: 'ruleId',
+  documentId: 'documentId',
+  linkedAt: 'linkedAt'
+};
+
 exports.Prisma.DocumentScalarFieldEnum = {
   id: 'id',
-  franchiseId: 'franchiseId',
-  ruleId: 'ruleId',
-  customizationId: 'customizationId',
-  integrationId: 'integrationId',
   filePath: 'filePath',
+  nameFile: 'nameFile',
   version: 'version',
   uploadedAt: 'uploadedAt',
   updatedAt: 'updatedAt',
+  uploadedById: 'uploadedById',
   updatedById: 'updatedById'
 };
 
@@ -197,6 +201,12 @@ exports.Prisma.CustomizationScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   authorId: 'authorId'
+};
+
+exports.Prisma.CustomizationDocumentScalarFieldEnum = {
+  customizationId: 'customizationId',
+  documentId: 'documentId',
+  linkedAt: 'linkedAt'
 };
 
 exports.Prisma.FranchiseCustomizationScalarFieldEnum = {
@@ -216,6 +226,12 @@ exports.Prisma.IntegrationScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   authorId: 'authorId'
+};
+
+exports.Prisma.IntegrationDocumentScalarFieldEnum = {
+  integrationId: 'integrationId',
+  documentId: 'documentId',
+  linkedAt: 'linkedAt'
 };
 
 exports.Prisma.FranchiseIntegrationScalarFieldEnum = {
@@ -262,10 +278,13 @@ exports.Prisma.ModelName = {
   FranchiseResponsibility: 'FranchiseResponsibility',
   FranchiseContact: 'FranchiseContact',
   BusinessRule: 'BusinessRule',
+  RuleDocument: 'RuleDocument',
   Document: 'Document',
   Customization: 'Customization',
+  CustomizationDocument: 'CustomizationDocument',
   FranchiseCustomization: 'FranchiseCustomization',
   Integration: 'Integration',
+  IntegrationDocument: 'IntegrationDocument',
   FranchiseIntegration: 'FranchiseIntegration',
   FranchiseNote: 'FranchiseNote'
 };

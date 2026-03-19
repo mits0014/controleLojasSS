@@ -31,6 +31,7 @@ model Analyst {
   authoredNotes          FranchiseNote[]           @relation("NoteAuthor")
 
   // Relacionamentos de Auditoria (MVP - Última atualização e Autoria)
+  uploadedDocuments     Document[]         @relation("DocumentUploader")
   updatedFranchises     Franchise[]        @relation("FranchiseUpdater")
   updatedContacts       FranchiseContact[] @relation("ContactUpdater")
   updatedRules          BusinessRule[]     @relation("RuleUpdater")
@@ -53,7 +54,6 @@ model Franchise {
   responsibilities FranchiseResponsibility[]
   contacts         FranchiseContact[]
   rules            BusinessRule[]
-  documents        Document[]
   customizations   FranchiseCustomization[]
   integrations     FranchiseIntegration[]
   notes            FranchiseNote[]
@@ -100,28 +100,44 @@ model BusinessRule {
   updatedAt   DateTime @updatedAt
   updatedById String? // Adicionado
 
-  lastUpdatedBy Analyst?   @relation("RuleUpdater", fields: [updatedById], references: [id])
-  franchise     Franchise  @relation(fields: [franchiseId], references: [id])
-  documents     Document[]
+  lastUpdatedBy Analyst?       @relation("RuleUpdater", fields: [updatedById], references: [id])
+  franchise     Franchise      @relation(fields: [franchiseId], references: [id])
+  documentLinks RuleDocument[]
+}
+
+model RuleDocument {
+  ruleId     String
+  documentId String
+  linkedAt   DateTime @default(now())
+
+  rule     BusinessRule @relation(fields: [ruleId], references: [id])
+  document Document     @relation(fields: [documentId], references: [id])
+
+  @@unique([ruleId, documentId])
 }
 
 model Document {
-  id              String   @id @default(uuid())
-  franchiseId     String
-  ruleId          String?
-  customizationId String?
-  integrationId   String?
-  filePath        String
-  version         Int      @default(1)
-  uploadedAt      DateTime @default(now())
-  updatedAt       DateTime @updatedAt // Adicionado para rastrear nova versão do arquivo
-  updatedById     String? // Adicionado
+  id String @id @default(uuid())
 
-  lastUpdatedBy Analyst?       @relation("DocumentUpdater", fields: [updatedById], references: [id])
-  franchise     Franchise      @relation(fields: [franchiseId], references: [id])
-  rule          BusinessRule?  @relation(fields: [ruleId], references: [id])
-  customization Customization? @relation(fields: [customizationId], references: [id])
-  integration   Integration?   @relation(fields: [integrationId], references: [id])
+  filePath String
+  nameFile String
+
+  version Int @default(1)
+
+  uploadedAt DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  uploadedById String
+  updatedById  String?
+
+  // Relações
+  uploadedBy    Analyst  @relation("DocumentUploader", fields: [uploadedById], references: [id])
+  lastUpdatedBy Analyst? @relation("DocumentUpdater", fields: [updatedById], references: [id])
+
+  // Links
+  ruleLinks          RuleDocument[]
+  customizationLinks CustomizationDocument[]
+  integrationLinks   IntegrationDocument[]
 }
 
 model Customization {
@@ -133,9 +149,20 @@ model Customization {
   updatedAt   DateTime @updatedAt
   authorId    String   @default("system-user")
 
-  author     Analyst                  @relation("CustomizationAuthor", fields: [authorId], references: [id])
-  franchises FranchiseCustomization[]
-  documents  Document[]
+  author        Analyst                  @relation("CustomizationAuthor", fields: [authorId], references: [id])
+  franchises    FranchiseCustomization[]
+  documentLinks CustomizationDocument[]
+}
+
+model CustomizationDocument {
+  customizationId String
+  documentId      String
+  linkedAt        DateTime @default(now())
+
+  customization Customization @relation(fields: [customizationId], references: [id])
+  document      Document      @relation(fields: [documentId], references: [id])
+
+  @@unique([customizationId, documentId])
 }
 
 model FranchiseCustomization {
@@ -159,9 +186,20 @@ model Integration {
   updatedAt   DateTime @updatedAt // Adicionado
   authorId    String   @default("system-user")
 
-  author     Analyst                @relation("IntegrationAuthor", fields: [authorId], references: [id])
-  franchises FranchiseIntegration[]
-  documents  Document[]
+  author        Analyst                @relation("IntegrationAuthor", fields: [authorId], references: [id])
+  franchises    FranchiseIntegration[]
+  documentLinks IntegrationDocument[]
+}
+
+model IntegrationDocument {
+  integrationId String
+  documentId    String
+  linkedAt      DateTime @default(now())
+
+  integration Integration @relation(fields: [integrationId], references: [id])
+  document    Document    @relation(fields: [documentId], references: [id])
+
+  @@unique([integrationId, documentId])
 }
 
 model FranchiseIntegration {

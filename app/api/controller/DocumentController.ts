@@ -42,6 +42,15 @@ export class DocumentController {
     }
   }
 
+  async getAllDocuments(_request: NextRequest) {
+    try {
+      const documents = await this.documentService.getAllDocuments();
+      return NextResponse.json({ success: true, data: documents });
+    } catch (error) {
+      return this.handleApiError(error, `GET /api/documents`);
+    }
+  }
+
   async uploadFile(_request: NextRequest) {
     // In actual implementation, direct upload handles the real payload.
     // This is a placeholder or could act as a presigned-url generator.

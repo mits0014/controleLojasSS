@@ -8,5 +8,5 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
-  return ruleController.createRule(request, { params: resolvedParams });
+  return ruleController.createFranchiseRule(request, { params: resolvedParams });
 }

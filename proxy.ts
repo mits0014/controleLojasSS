@@ -7,11 +7,15 @@ export const config = {
   matcher: ['/api/:path*'],
 };
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // 1. Allow public routes bypassing authentication
-  if (pathname === '/api/routes/auth/login') {
+  if (
+    pathname === '/api/routes/auth/login' || 
+    pathname === '/api/swagger' || 
+    pathname.startsWith('/api-docs')
+  ) {
     return NextResponse.next();
   }
 
@@ -35,9 +39,9 @@ export async function middleware(request: NextRequest) {
     // 4. Verify token on Edge runtime with jose
     const secretKey = process.env.JWT_SECRET || 'super-secret-default-key';
     const secret = new TextEncoder().encode(secretKey);
-    
+
     const { payload } = await jwtVerify(token, secret);
-    
+
     // Payload contains { id, name, email, role } based on our AuthService signature
     const role = payload.role as string;
     const userId = payload.id as string;
@@ -50,7 +54,13 @@ export async function middleware(request: NextRequest) {
         { status: 403 }
       );
     }
-    
+    if (role === 'CONSULTA' && request.nextUrl.pathname.startsWith('/api/routes/analysts/')) {
+      return NextResponse.json(
+        { error: 'Proibido. Acesso restrito apenas para escrita.' },
+        { status: 403 }
+      );
+    }
+
     // Admin has full access, no limitation based on method.
 
     // 6. Mutate request headers to pass context down to the route handlers (Controllers)

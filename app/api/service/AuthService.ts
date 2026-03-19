@@ -42,8 +42,8 @@ export class AuthService {
     const jwtPayload = {
       id: analyst.id,
       name: analyst.name,
-      email: analyst.email,
-      role: analyst.role,
+      email: analyst.email || email,
+      role: analyst.role || 'CONSULTA',
     };
 
     const token = await new SignJWT(jwtPayload)

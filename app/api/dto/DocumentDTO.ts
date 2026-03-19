@@ -1,19 +1,21 @@
 export interface CreateDocumentDTO {
-  franchiseId: string;
   ruleId?: string;
   customizationId?: string;
   integrationId?: string;
   filePath: string;
+  nameFile: string;
+  version?: number;
+  uploadedById: string;
+  uploadedAt: Date;
+  updatedAt: Date;
+  updatedById: string | null;
 }
 
 export interface DocumentResponseDTO {
-  id: string;
-  franchiseId: string;
-  ruleId: string | null;
-  customizationId: string | null;
-  integrationId: string | null;
   filePath: string;
-  version: number;
+  nameFile?: string;
+  version: number | null;
+  uploadedById: string;
   uploadedAt: Date;
   updatedAt: Date;
   updatedById: string | null;

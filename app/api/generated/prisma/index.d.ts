@@ -39,6 +39,11 @@ export type FranchiseContact = $Result.DefaultSelection<Prisma.$FranchiseContact
  */
 export type BusinessRule = $Result.DefaultSelection<Prisma.$BusinessRulePayload>
 /**
+ * Model RuleDocument
+ * 
+ */
+export type RuleDocument = $Result.DefaultSelection<Prisma.$RuleDocumentPayload>
+/**
  * Model Document
  * 
  */
@@ -49,6 +54,11 @@ export type Document = $Result.DefaultSelection<Prisma.$DocumentPayload>
  */
 export type Customization = $Result.DefaultSelection<Prisma.$CustomizationPayload>
 /**
+ * Model CustomizationDocument
+ * 
+ */
+export type CustomizationDocument = $Result.DefaultSelection<Prisma.$CustomizationDocumentPayload>
+/**
  * Model FranchiseCustomization
  * 
  */
@@ -58,6 +68,11 @@ export type FranchiseCustomization = $Result.DefaultSelection<Prisma.$FranchiseC
  * 
  */
 export type Integration = $Result.DefaultSelection<Prisma.$IntegrationPayload>
+/**
+ * Model IntegrationDocument
+ * 
+ */
+export type IntegrationDocument = $Result.DefaultSelection<Prisma.$IntegrationDocumentPayload>
 /**
  * Model FranchiseIntegration
  * 
@@ -258,6 +273,16 @@ export class PrismaClient<
   get businessRule(): Prisma.BusinessRuleDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.ruleDocument`: Exposes CRUD operations for the **RuleDocument** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RuleDocuments
+    * const ruleDocuments = await prisma.ruleDocument.findMany()
+    * ```
+    */
+  get ruleDocument(): Prisma.RuleDocumentDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.document`: Exposes CRUD operations for the **Document** model.
     * Example usage:
     * ```ts
@@ -278,6 +303,16 @@ export class PrismaClient<
   get customization(): Prisma.CustomizationDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.customizationDocument`: Exposes CRUD operations for the **CustomizationDocument** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CustomizationDocuments
+    * const customizationDocuments = await prisma.customizationDocument.findMany()
+    * ```
+    */
+  get customizationDocument(): Prisma.CustomizationDocumentDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.franchiseCustomization`: Exposes CRUD operations for the **FranchiseCustomization** model.
     * Example usage:
     * ```ts
@@ -296,6 +331,16 @@ export class PrismaClient<
     * ```
     */
   get integration(): Prisma.IntegrationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.integrationDocument`: Exposes CRUD operations for the **IntegrationDocument** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more IntegrationDocuments
+    * const integrationDocuments = await prisma.integrationDocument.findMany()
+    * ```
+    */
+  get integrationDocument(): Prisma.IntegrationDocumentDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.franchiseIntegration`: Exposes CRUD operations for the **FranchiseIntegration** model.
@@ -755,10 +800,13 @@ export namespace Prisma {
     FranchiseResponsibility: 'FranchiseResponsibility',
     FranchiseContact: 'FranchiseContact',
     BusinessRule: 'BusinessRule',
+    RuleDocument: 'RuleDocument',
     Document: 'Document',
     Customization: 'Customization',
+    CustomizationDocument: 'CustomizationDocument',
     FranchiseCustomization: 'FranchiseCustomization',
     Integration: 'Integration',
+    IntegrationDocument: 'IntegrationDocument',
     FranchiseIntegration: 'FranchiseIntegration',
     FranchiseNote: 'FranchiseNote'
   };
@@ -776,7 +824,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "analyst" | "franchise" | "franchiseResponsibility" | "franchiseContact" | "businessRule" | "document" | "customization" | "franchiseCustomization" | "integration" | "franchiseIntegration" | "franchiseNote"
+      modelProps: "analyst" | "franchise" | "franchiseResponsibility" | "franchiseContact" | "businessRule" | "ruleDocument" | "document" | "customization" | "customizationDocument" | "franchiseCustomization" | "integration" | "integrationDocument" | "franchiseIntegration" | "franchiseNote"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1150,6 +1198,80 @@ export namespace Prisma {
           }
         }
       }
+      RuleDocument: {
+        payload: Prisma.$RuleDocumentPayload<ExtArgs>
+        fields: Prisma.RuleDocumentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RuleDocumentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RuleDocumentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+          }
+          findFirst: {
+            args: Prisma.RuleDocumentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RuleDocumentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+          }
+          findMany: {
+            args: Prisma.RuleDocumentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload>[]
+          }
+          create: {
+            args: Prisma.RuleDocumentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+          }
+          createMany: {
+            args: Prisma.RuleDocumentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RuleDocumentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload>[]
+          }
+          delete: {
+            args: Prisma.RuleDocumentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+          }
+          update: {
+            args: Prisma.RuleDocumentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+          }
+          deleteMany: {
+            args: Prisma.RuleDocumentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RuleDocumentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RuleDocumentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload>[]
+          }
+          upsert: {
+            args: Prisma.RuleDocumentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+          }
+          aggregate: {
+            args: Prisma.RuleDocumentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRuleDocument>
+          }
+          groupBy: {
+            args: Prisma.RuleDocumentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RuleDocumentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RuleDocumentCountArgs<ExtArgs>
+            result: $Utils.Optional<RuleDocumentCountAggregateOutputType> | number
+          }
+        }
+      }
       Document: {
         payload: Prisma.$DocumentPayload<ExtArgs>
         fields: Prisma.DocumentFieldRefs
@@ -1298,6 +1420,80 @@ export namespace Prisma {
           }
         }
       }
+      CustomizationDocument: {
+        payload: Prisma.$CustomizationDocumentPayload<ExtArgs>
+        fields: Prisma.CustomizationDocumentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CustomizationDocumentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CustomizationDocumentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload>
+          }
+          findFirst: {
+            args: Prisma.CustomizationDocumentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CustomizationDocumentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload>
+          }
+          findMany: {
+            args: Prisma.CustomizationDocumentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload>[]
+          }
+          create: {
+            args: Prisma.CustomizationDocumentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload>
+          }
+          createMany: {
+            args: Prisma.CustomizationDocumentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CustomizationDocumentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload>[]
+          }
+          delete: {
+            args: Prisma.CustomizationDocumentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload>
+          }
+          update: {
+            args: Prisma.CustomizationDocumentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload>
+          }
+          deleteMany: {
+            args: Prisma.CustomizationDocumentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CustomizationDocumentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CustomizationDocumentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload>[]
+          }
+          upsert: {
+            args: Prisma.CustomizationDocumentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomizationDocumentPayload>
+          }
+          aggregate: {
+            args: Prisma.CustomizationDocumentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCustomizationDocument>
+          }
+          groupBy: {
+            args: Prisma.CustomizationDocumentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CustomizationDocumentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CustomizationDocumentCountArgs<ExtArgs>
+            result: $Utils.Optional<CustomizationDocumentCountAggregateOutputType> | number
+          }
+        }
+      }
       FranchiseCustomization: {
         payload: Prisma.$FranchiseCustomizationPayload<ExtArgs>
         fields: Prisma.FranchiseCustomizationFieldRefs
@@ -1443,6 +1639,80 @@ export namespace Prisma {
           count: {
             args: Prisma.IntegrationCountArgs<ExtArgs>
             result: $Utils.Optional<IntegrationCountAggregateOutputType> | number
+          }
+        }
+      }
+      IntegrationDocument: {
+        payload: Prisma.$IntegrationDocumentPayload<ExtArgs>
+        fields: Prisma.IntegrationDocumentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IntegrationDocumentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IntegrationDocumentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload>
+          }
+          findFirst: {
+            args: Prisma.IntegrationDocumentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IntegrationDocumentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload>
+          }
+          findMany: {
+            args: Prisma.IntegrationDocumentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload>[]
+          }
+          create: {
+            args: Prisma.IntegrationDocumentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload>
+          }
+          createMany: {
+            args: Prisma.IntegrationDocumentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IntegrationDocumentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload>[]
+          }
+          delete: {
+            args: Prisma.IntegrationDocumentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload>
+          }
+          update: {
+            args: Prisma.IntegrationDocumentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload>
+          }
+          deleteMany: {
+            args: Prisma.IntegrationDocumentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IntegrationDocumentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.IntegrationDocumentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload>[]
+          }
+          upsert: {
+            args: Prisma.IntegrationDocumentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDocumentPayload>
+          }
+          aggregate: {
+            args: Prisma.IntegrationDocumentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIntegrationDocument>
+          }
+          groupBy: {
+            args: Prisma.IntegrationDocumentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationDocumentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IntegrationDocumentCountArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationDocumentCountAggregateOutputType> | number
           }
         }
       }
@@ -1707,10 +1977,13 @@ export namespace Prisma {
     franchiseResponsibility?: FranchiseResponsibilityOmit
     franchiseContact?: FranchiseContactOmit
     businessRule?: BusinessRuleOmit
+    ruleDocument?: RuleDocumentOmit
     document?: DocumentOmit
     customization?: CustomizationOmit
+    customizationDocument?: CustomizationDocumentOmit
     franchiseCustomization?: FranchiseCustomizationOmit
     integration?: IntegrationOmit
+    integrationDocument?: IntegrationDocumentOmit
     franchiseIntegration?: FranchiseIntegrationOmit
     franchiseNote?: FranchiseNoteOmit
   }
@@ -1796,6 +2069,7 @@ export namespace Prisma {
     mainResponsibilities: number
     backupResponsibilities: number
     authoredNotes: number
+    uploadedDocuments: number
     updatedFranchises: number
     updatedContacts: number
     updatedRules: number
@@ -1808,6 +2082,7 @@ export namespace Prisma {
     mainResponsibilities?: boolean | AnalystCountOutputTypeCountMainResponsibilitiesArgs
     backupResponsibilities?: boolean | AnalystCountOutputTypeCountBackupResponsibilitiesArgs
     authoredNotes?: boolean | AnalystCountOutputTypeCountAuthoredNotesArgs
+    uploadedDocuments?: boolean | AnalystCountOutputTypeCountUploadedDocumentsArgs
     updatedFranchises?: boolean | AnalystCountOutputTypeCountUpdatedFranchisesArgs
     updatedContacts?: boolean | AnalystCountOutputTypeCountUpdatedContactsArgs
     updatedRules?: boolean | AnalystCountOutputTypeCountUpdatedRulesArgs
@@ -1846,6 +2121,13 @@ export namespace Prisma {
    */
   export type AnalystCountOutputTypeCountAuthoredNotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FranchiseNoteWhereInput
+  }
+
+  /**
+   * AnalystCountOutputType without action
+   */
+  export type AnalystCountOutputTypeCountUploadedDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentWhereInput
   }
 
   /**
@@ -1899,7 +2181,6 @@ export namespace Prisma {
     responsibilities: number
     contacts: number
     rules: number
-    documents: number
     customizations: number
     integrations: number
     notes: number
@@ -1909,7 +2190,6 @@ export namespace Prisma {
     responsibilities?: boolean | FranchiseCountOutputTypeCountResponsibilitiesArgs
     contacts?: boolean | FranchiseCountOutputTypeCountContactsArgs
     rules?: boolean | FranchiseCountOutputTypeCountRulesArgs
-    documents?: boolean | FranchiseCountOutputTypeCountDocumentsArgs
     customizations?: boolean | FranchiseCountOutputTypeCountCustomizationsArgs
     integrations?: boolean | FranchiseCountOutputTypeCountIntegrationsArgs
     notes?: boolean | FranchiseCountOutputTypeCountNotesArgs
@@ -1950,13 +2230,6 @@ export namespace Prisma {
   /**
    * FranchiseCountOutputType without action
    */
-  export type FranchiseCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DocumentWhereInput
-  }
-
-  /**
-   * FranchiseCountOutputType without action
-   */
   export type FranchiseCountOutputTypeCountCustomizationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FranchiseCustomizationWhereInput
   }
@@ -1981,11 +2254,11 @@ export namespace Prisma {
    */
 
   export type BusinessRuleCountOutputType = {
-    documents: number
+    documentLinks: number
   }
 
   export type BusinessRuleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    documents?: boolean | BusinessRuleCountOutputTypeCountDocumentsArgs
+    documentLinks?: boolean | BusinessRuleCountOutputTypeCountDocumentLinksArgs
   }
 
   // Custom InputTypes
@@ -2002,8 +2275,57 @@ export namespace Prisma {
   /**
    * BusinessRuleCountOutputType without action
    */
-  export type BusinessRuleCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DocumentWhereInput
+  export type BusinessRuleCountOutputTypeCountDocumentLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RuleDocumentWhereInput
+  }
+
+
+  /**
+   * Count Type DocumentCountOutputType
+   */
+
+  export type DocumentCountOutputType = {
+    ruleLinks: number
+    customizationLinks: number
+    integrationLinks: number
+  }
+
+  export type DocumentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    ruleLinks?: boolean | DocumentCountOutputTypeCountRuleLinksArgs
+    customizationLinks?: boolean | DocumentCountOutputTypeCountCustomizationLinksArgs
+    integrationLinks?: boolean | DocumentCountOutputTypeCountIntegrationLinksArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * DocumentCountOutputType without action
+   */
+  export type DocumentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCountOutputType
+     */
+    select?: DocumentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * DocumentCountOutputType without action
+   */
+  export type DocumentCountOutputTypeCountRuleLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RuleDocumentWhereInput
+  }
+
+  /**
+   * DocumentCountOutputType without action
+   */
+  export type DocumentCountOutputTypeCountCustomizationLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomizationDocumentWhereInput
+  }
+
+  /**
+   * DocumentCountOutputType without action
+   */
+  export type DocumentCountOutputTypeCountIntegrationLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationDocumentWhereInput
   }
 
 
@@ -2013,12 +2335,12 @@ export namespace Prisma {
 
   export type CustomizationCountOutputType = {
     franchises: number
-    documents: number
+    documentLinks: number
   }
 
   export type CustomizationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     franchises?: boolean | CustomizationCountOutputTypeCountFranchisesArgs
-    documents?: boolean | CustomizationCountOutputTypeCountDocumentsArgs
+    documentLinks?: boolean | CustomizationCountOutputTypeCountDocumentLinksArgs
   }
 
   // Custom InputTypes
@@ -2042,8 +2364,8 @@ export namespace Prisma {
   /**
    * CustomizationCountOutputType without action
    */
-  export type CustomizationCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DocumentWhereInput
+  export type CustomizationCountOutputTypeCountDocumentLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomizationDocumentWhereInput
   }
 
 
@@ -2053,12 +2375,12 @@ export namespace Prisma {
 
   export type IntegrationCountOutputType = {
     franchises: number
-    documents: number
+    documentLinks: number
   }
 
   export type IntegrationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     franchises?: boolean | IntegrationCountOutputTypeCountFranchisesArgs
-    documents?: boolean | IntegrationCountOutputTypeCountDocumentsArgs
+    documentLinks?: boolean | IntegrationCountOutputTypeCountDocumentLinksArgs
   }
 
   // Custom InputTypes
@@ -2082,8 +2404,8 @@ export namespace Prisma {
   /**
    * IntegrationCountOutputType without action
    */
-  export type IntegrationCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DocumentWhereInput
+  export type IntegrationCountOutputTypeCountDocumentLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationDocumentWhereInput
   }
 
 
@@ -2282,6 +2604,7 @@ export namespace Prisma {
     mainResponsibilities?: boolean | Analyst$mainResponsibilitiesArgs<ExtArgs>
     backupResponsibilities?: boolean | Analyst$backupResponsibilitiesArgs<ExtArgs>
     authoredNotes?: boolean | Analyst$authoredNotesArgs<ExtArgs>
+    uploadedDocuments?: boolean | Analyst$uploadedDocumentsArgs<ExtArgs>
     updatedFranchises?: boolean | Analyst$updatedFranchisesArgs<ExtArgs>
     updatedContacts?: boolean | Analyst$updatedContactsArgs<ExtArgs>
     updatedRules?: boolean | Analyst$updatedRulesArgs<ExtArgs>
@@ -2329,6 +2652,7 @@ export namespace Prisma {
     mainResponsibilities?: boolean | Analyst$mainResponsibilitiesArgs<ExtArgs>
     backupResponsibilities?: boolean | Analyst$backupResponsibilitiesArgs<ExtArgs>
     authoredNotes?: boolean | Analyst$authoredNotesArgs<ExtArgs>
+    uploadedDocuments?: boolean | Analyst$uploadedDocumentsArgs<ExtArgs>
     updatedFranchises?: boolean | Analyst$updatedFranchisesArgs<ExtArgs>
     updatedContacts?: boolean | Analyst$updatedContactsArgs<ExtArgs>
     updatedRules?: boolean | Analyst$updatedRulesArgs<ExtArgs>
@@ -2346,6 +2670,7 @@ export namespace Prisma {
       mainResponsibilities: Prisma.$FranchiseResponsibilityPayload<ExtArgs>[]
       backupResponsibilities: Prisma.$FranchiseResponsibilityPayload<ExtArgs>[]
       authoredNotes: Prisma.$FranchiseNotePayload<ExtArgs>[]
+      uploadedDocuments: Prisma.$DocumentPayload<ExtArgs>[]
       updatedFranchises: Prisma.$FranchisePayload<ExtArgs>[]
       updatedContacts: Prisma.$FranchiseContactPayload<ExtArgs>[]
       updatedRules: Prisma.$BusinessRulePayload<ExtArgs>[]
@@ -2759,6 +3084,7 @@ export namespace Prisma {
     mainResponsibilities<T extends Analyst$mainResponsibilitiesArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$mainResponsibilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseResponsibilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     backupResponsibilities<T extends Analyst$backupResponsibilitiesArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$backupResponsibilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseResponsibilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     authoredNotes<T extends Analyst$authoredNotesArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$authoredNotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    uploadedDocuments<T extends Analyst$uploadedDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$uploadedDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     updatedFranchises<T extends Analyst$updatedFranchisesArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$updatedFranchisesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     updatedContacts<T extends Analyst$updatedContactsArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$updatedContactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     updatedRules<T extends Analyst$updatedRulesArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$updatedRulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3267,6 +3593,30 @@ export namespace Prisma {
   }
 
   /**
+   * Analyst.uploadedDocuments
+   */
+  export type Analyst$uploadedDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Document
+     */
+    select?: DocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Document
+     */
+    omit?: DocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentInclude<ExtArgs> | null
+    where?: DocumentWhereInput
+    orderBy?: DocumentOrderByWithRelationInput | DocumentOrderByWithRelationInput[]
+    cursor?: DocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentScalarFieldEnum | DocumentScalarFieldEnum[]
+  }
+
+  /**
    * Analyst.updatedFranchises
    */
   export type Analyst$updatedFranchisesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3613,7 +3963,6 @@ export namespace Prisma {
     responsibilities?: boolean | Franchise$responsibilitiesArgs<ExtArgs>
     contacts?: boolean | Franchise$contactsArgs<ExtArgs>
     rules?: boolean | Franchise$rulesArgs<ExtArgs>
-    documents?: boolean | Franchise$documentsArgs<ExtArgs>
     customizations?: boolean | Franchise$customizationsArgs<ExtArgs>
     integrations?: boolean | Franchise$integrationsArgs<ExtArgs>
     notes?: boolean | Franchise$notesArgs<ExtArgs>
@@ -3658,7 +4007,6 @@ export namespace Prisma {
     responsibilities?: boolean | Franchise$responsibilitiesArgs<ExtArgs>
     contacts?: boolean | Franchise$contactsArgs<ExtArgs>
     rules?: boolean | Franchise$rulesArgs<ExtArgs>
-    documents?: boolean | Franchise$documentsArgs<ExtArgs>
     customizations?: boolean | Franchise$customizationsArgs<ExtArgs>
     integrations?: boolean | Franchise$integrationsArgs<ExtArgs>
     notes?: boolean | Franchise$notesArgs<ExtArgs>
@@ -3678,7 +4026,6 @@ export namespace Prisma {
       responsibilities: Prisma.$FranchiseResponsibilityPayload<ExtArgs>[]
       contacts: Prisma.$FranchiseContactPayload<ExtArgs>[]
       rules: Prisma.$BusinessRulePayload<ExtArgs>[]
-      documents: Prisma.$DocumentPayload<ExtArgs>[]
       customizations: Prisma.$FranchiseCustomizationPayload<ExtArgs>[]
       integrations: Prisma.$FranchiseIntegrationPayload<ExtArgs>[]
       notes: Prisma.$FranchiseNotePayload<ExtArgs>[]
@@ -4089,7 +4436,6 @@ export namespace Prisma {
     responsibilities<T extends Franchise$responsibilitiesArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$responsibilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseResponsibilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contacts<T extends Franchise$contactsArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$contactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     rules<T extends Franchise$rulesArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$rulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    documents<T extends Franchise$documentsArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     customizations<T extends Franchise$customizationsArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$customizationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseCustomizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     integrations<T extends Franchise$integrationsArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$integrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseIntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notes<T extends Franchise$notesArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4618,30 +4964,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: BusinessRuleScalarFieldEnum | BusinessRuleScalarFieldEnum[]
-  }
-
-  /**
-   * Franchise.documents
-   */
-  export type Franchise$documentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Document
-     */
-    select?: DocumentSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Document
-     */
-    omit?: DocumentOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DocumentInclude<ExtArgs> | null
-    where?: DocumentWhereInput
-    orderBy?: DocumentOrderByWithRelationInput | DocumentOrderByWithRelationInput[]
-    cursor?: DocumentWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: DocumentScalarFieldEnum | DocumentScalarFieldEnum[]
   }
 
   /**
@@ -7217,7 +7539,7 @@ export namespace Prisma {
     updatedById?: boolean
     lastUpdatedBy?: boolean | BusinessRule$lastUpdatedByArgs<ExtArgs>
     franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
-    documents?: boolean | BusinessRule$documentsArgs<ExtArgs>
+    documentLinks?: boolean | BusinessRule$documentLinksArgs<ExtArgs>
     _count?: boolean | BusinessRuleCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["businessRule"]>
 
@@ -7262,7 +7584,7 @@ export namespace Prisma {
   export type BusinessRuleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     lastUpdatedBy?: boolean | BusinessRule$lastUpdatedByArgs<ExtArgs>
     franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
-    documents?: boolean | BusinessRule$documentsArgs<ExtArgs>
+    documentLinks?: boolean | BusinessRule$documentLinksArgs<ExtArgs>
     _count?: boolean | BusinessRuleCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type BusinessRuleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7279,7 +7601,7 @@ export namespace Prisma {
     objects: {
       lastUpdatedBy: Prisma.$AnalystPayload<ExtArgs> | null
       franchise: Prisma.$FranchisePayload<ExtArgs>
-      documents: Prisma.$DocumentPayload<ExtArgs>[]
+      documentLinks: Prisma.$RuleDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7686,7 +8008,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     lastUpdatedBy<T extends BusinessRule$lastUpdatedByArgs<ExtArgs> = {}>(args?: Subset<T, BusinessRule$lastUpdatedByArgs<ExtArgs>>): Prisma__AnalystClient<$Result.GetResult<Prisma.$AnalystPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     franchise<T extends FranchiseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FranchiseDefaultArgs<ExtArgs>>): Prisma__FranchiseClient<$Result.GetResult<Prisma.$FranchisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    documents<T extends BusinessRule$documentsArgs<ExtArgs> = {}>(args?: Subset<T, BusinessRule$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentLinks<T extends BusinessRule$documentLinksArgs<ExtArgs> = {}>(args?: Subset<T, BusinessRule$documentLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8144,27 +8466,27 @@ export namespace Prisma {
   }
 
   /**
-   * BusinessRule.documents
+   * BusinessRule.documentLinks
    */
-  export type BusinessRule$documentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BusinessRule$documentLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Document
+     * Select specific fields to fetch from the RuleDocument
      */
-    select?: DocumentSelect<ExtArgs> | null
+    select?: RuleDocumentSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Document
+     * Omit specific fields from the RuleDocument
      */
-    omit?: DocumentOmit<ExtArgs> | null
+    omit?: RuleDocumentOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: DocumentInclude<ExtArgs> | null
-    where?: DocumentWhereInput
-    orderBy?: DocumentOrderByWithRelationInput | DocumentOrderByWithRelationInput[]
-    cursor?: DocumentWhereUniqueInput
+    include?: RuleDocumentInclude<ExtArgs> | null
+    where?: RuleDocumentWhereInput
+    orderBy?: RuleDocumentOrderByWithRelationInput | RuleDocumentOrderByWithRelationInput[]
+    cursor?: RuleDocumentWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: DocumentScalarFieldEnum | DocumentScalarFieldEnum[]
+    distinct?: RuleDocumentScalarFieldEnum | RuleDocumentScalarFieldEnum[]
   }
 
   /**
@@ -8183,6 +8505,1051 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: BusinessRuleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RuleDocument
+   */
+
+  export type AggregateRuleDocument = {
+    _count: RuleDocumentCountAggregateOutputType | null
+    _min: RuleDocumentMinAggregateOutputType | null
+    _max: RuleDocumentMaxAggregateOutputType | null
+  }
+
+  export type RuleDocumentMinAggregateOutputType = {
+    ruleId: string | null
+    documentId: string | null
+    linkedAt: Date | null
+  }
+
+  export type RuleDocumentMaxAggregateOutputType = {
+    ruleId: string | null
+    documentId: string | null
+    linkedAt: Date | null
+  }
+
+  export type RuleDocumentCountAggregateOutputType = {
+    ruleId: number
+    documentId: number
+    linkedAt: number
+    _all: number
+  }
+
+
+  export type RuleDocumentMinAggregateInputType = {
+    ruleId?: true
+    documentId?: true
+    linkedAt?: true
+  }
+
+  export type RuleDocumentMaxAggregateInputType = {
+    ruleId?: true
+    documentId?: true
+    linkedAt?: true
+  }
+
+  export type RuleDocumentCountAggregateInputType = {
+    ruleId?: true
+    documentId?: true
+    linkedAt?: true
+    _all?: true
+  }
+
+  export type RuleDocumentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RuleDocument to aggregate.
+     */
+    where?: RuleDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RuleDocuments to fetch.
+     */
+    orderBy?: RuleDocumentOrderByWithRelationInput | RuleDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RuleDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RuleDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RuleDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RuleDocuments
+    **/
+    _count?: true | RuleDocumentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RuleDocumentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RuleDocumentMaxAggregateInputType
+  }
+
+  export type GetRuleDocumentAggregateType<T extends RuleDocumentAggregateArgs> = {
+        [P in keyof T & keyof AggregateRuleDocument]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRuleDocument[P]>
+      : GetScalarType<T[P], AggregateRuleDocument[P]>
+  }
+
+
+
+
+  export type RuleDocumentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RuleDocumentWhereInput
+    orderBy?: RuleDocumentOrderByWithAggregationInput | RuleDocumentOrderByWithAggregationInput[]
+    by: RuleDocumentScalarFieldEnum[] | RuleDocumentScalarFieldEnum
+    having?: RuleDocumentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RuleDocumentCountAggregateInputType | true
+    _min?: RuleDocumentMinAggregateInputType
+    _max?: RuleDocumentMaxAggregateInputType
+  }
+
+  export type RuleDocumentGroupByOutputType = {
+    ruleId: string
+    documentId: string
+    linkedAt: Date
+    _count: RuleDocumentCountAggregateOutputType | null
+    _min: RuleDocumentMinAggregateOutputType | null
+    _max: RuleDocumentMaxAggregateOutputType | null
+  }
+
+  type GetRuleDocumentGroupByPayload<T extends RuleDocumentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RuleDocumentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RuleDocumentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RuleDocumentGroupByOutputType[P]>
+            : GetScalarType<T[P], RuleDocumentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RuleDocumentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    ruleId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ruleDocument"]>
+
+  export type RuleDocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    ruleId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ruleDocument"]>
+
+  export type RuleDocumentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    ruleId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ruleDocument"]>
+
+  export type RuleDocumentSelectScalar = {
+    ruleId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+  }
+
+  export type RuleDocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"ruleId" | "documentId" | "linkedAt", ExtArgs["result"]["ruleDocument"]>
+  export type RuleDocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type RuleDocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type RuleDocumentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+
+  export type $RuleDocumentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RuleDocument"
+    objects: {
+      rule: Prisma.$BusinessRulePayload<ExtArgs>
+      document: Prisma.$DocumentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      ruleId: string
+      documentId: string
+      linkedAt: Date
+    }, ExtArgs["result"]["ruleDocument"]>
+    composites: {}
+  }
+
+  type RuleDocumentGetPayload<S extends boolean | null | undefined | RuleDocumentDefaultArgs> = $Result.GetResult<Prisma.$RuleDocumentPayload, S>
+
+  type RuleDocumentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RuleDocumentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RuleDocumentCountAggregateInputType | true
+    }
+
+  export interface RuleDocumentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RuleDocument'], meta: { name: 'RuleDocument' } }
+    /**
+     * Find zero or one RuleDocument that matches the filter.
+     * @param {RuleDocumentFindUniqueArgs} args - Arguments to find a RuleDocument
+     * @example
+     * // Get one RuleDocument
+     * const ruleDocument = await prisma.ruleDocument.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RuleDocumentFindUniqueArgs>(args: SelectSubset<T, RuleDocumentFindUniqueArgs<ExtArgs>>): Prisma__RuleDocumentClient<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RuleDocument that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RuleDocumentFindUniqueOrThrowArgs} args - Arguments to find a RuleDocument
+     * @example
+     * // Get one RuleDocument
+     * const ruleDocument = await prisma.ruleDocument.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RuleDocumentFindUniqueOrThrowArgs>(args: SelectSubset<T, RuleDocumentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RuleDocumentClient<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RuleDocument that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuleDocumentFindFirstArgs} args - Arguments to find a RuleDocument
+     * @example
+     * // Get one RuleDocument
+     * const ruleDocument = await prisma.ruleDocument.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RuleDocumentFindFirstArgs>(args?: SelectSubset<T, RuleDocumentFindFirstArgs<ExtArgs>>): Prisma__RuleDocumentClient<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RuleDocument that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuleDocumentFindFirstOrThrowArgs} args - Arguments to find a RuleDocument
+     * @example
+     * // Get one RuleDocument
+     * const ruleDocument = await prisma.ruleDocument.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RuleDocumentFindFirstOrThrowArgs>(args?: SelectSubset<T, RuleDocumentFindFirstOrThrowArgs<ExtArgs>>): Prisma__RuleDocumentClient<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RuleDocuments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuleDocumentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RuleDocuments
+     * const ruleDocuments = await prisma.ruleDocument.findMany()
+     * 
+     * // Get first 10 RuleDocuments
+     * const ruleDocuments = await prisma.ruleDocument.findMany({ take: 10 })
+     * 
+     * // Only select the `ruleId`
+     * const ruleDocumentWithRuleIdOnly = await prisma.ruleDocument.findMany({ select: { ruleId: true } })
+     * 
+     */
+    findMany<T extends RuleDocumentFindManyArgs>(args?: SelectSubset<T, RuleDocumentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RuleDocument.
+     * @param {RuleDocumentCreateArgs} args - Arguments to create a RuleDocument.
+     * @example
+     * // Create one RuleDocument
+     * const RuleDocument = await prisma.ruleDocument.create({
+     *   data: {
+     *     // ... data to create a RuleDocument
+     *   }
+     * })
+     * 
+     */
+    create<T extends RuleDocumentCreateArgs>(args: SelectSubset<T, RuleDocumentCreateArgs<ExtArgs>>): Prisma__RuleDocumentClient<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RuleDocuments.
+     * @param {RuleDocumentCreateManyArgs} args - Arguments to create many RuleDocuments.
+     * @example
+     * // Create many RuleDocuments
+     * const ruleDocument = await prisma.ruleDocument.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RuleDocumentCreateManyArgs>(args?: SelectSubset<T, RuleDocumentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RuleDocuments and returns the data saved in the database.
+     * @param {RuleDocumentCreateManyAndReturnArgs} args - Arguments to create many RuleDocuments.
+     * @example
+     * // Create many RuleDocuments
+     * const ruleDocument = await prisma.ruleDocument.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RuleDocuments and only return the `ruleId`
+     * const ruleDocumentWithRuleIdOnly = await prisma.ruleDocument.createManyAndReturn({
+     *   select: { ruleId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RuleDocumentCreateManyAndReturnArgs>(args?: SelectSubset<T, RuleDocumentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RuleDocument.
+     * @param {RuleDocumentDeleteArgs} args - Arguments to delete one RuleDocument.
+     * @example
+     * // Delete one RuleDocument
+     * const RuleDocument = await prisma.ruleDocument.delete({
+     *   where: {
+     *     // ... filter to delete one RuleDocument
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RuleDocumentDeleteArgs>(args: SelectSubset<T, RuleDocumentDeleteArgs<ExtArgs>>): Prisma__RuleDocumentClient<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RuleDocument.
+     * @param {RuleDocumentUpdateArgs} args - Arguments to update one RuleDocument.
+     * @example
+     * // Update one RuleDocument
+     * const ruleDocument = await prisma.ruleDocument.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RuleDocumentUpdateArgs>(args: SelectSubset<T, RuleDocumentUpdateArgs<ExtArgs>>): Prisma__RuleDocumentClient<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RuleDocuments.
+     * @param {RuleDocumentDeleteManyArgs} args - Arguments to filter RuleDocuments to delete.
+     * @example
+     * // Delete a few RuleDocuments
+     * const { count } = await prisma.ruleDocument.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RuleDocumentDeleteManyArgs>(args?: SelectSubset<T, RuleDocumentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RuleDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuleDocumentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RuleDocuments
+     * const ruleDocument = await prisma.ruleDocument.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RuleDocumentUpdateManyArgs>(args: SelectSubset<T, RuleDocumentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RuleDocuments and returns the data updated in the database.
+     * @param {RuleDocumentUpdateManyAndReturnArgs} args - Arguments to update many RuleDocuments.
+     * @example
+     * // Update many RuleDocuments
+     * const ruleDocument = await prisma.ruleDocument.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RuleDocuments and only return the `ruleId`
+     * const ruleDocumentWithRuleIdOnly = await prisma.ruleDocument.updateManyAndReturn({
+     *   select: { ruleId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RuleDocumentUpdateManyAndReturnArgs>(args: SelectSubset<T, RuleDocumentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RuleDocument.
+     * @param {RuleDocumentUpsertArgs} args - Arguments to update or create a RuleDocument.
+     * @example
+     * // Update or create a RuleDocument
+     * const ruleDocument = await prisma.ruleDocument.upsert({
+     *   create: {
+     *     // ... data to create a RuleDocument
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RuleDocument we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RuleDocumentUpsertArgs>(args: SelectSubset<T, RuleDocumentUpsertArgs<ExtArgs>>): Prisma__RuleDocumentClient<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RuleDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuleDocumentCountArgs} args - Arguments to filter RuleDocuments to count.
+     * @example
+     * // Count the number of RuleDocuments
+     * const count = await prisma.ruleDocument.count({
+     *   where: {
+     *     // ... the filter for the RuleDocuments we want to count
+     *   }
+     * })
+    **/
+    count<T extends RuleDocumentCountArgs>(
+      args?: Subset<T, RuleDocumentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RuleDocumentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RuleDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuleDocumentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RuleDocumentAggregateArgs>(args: Subset<T, RuleDocumentAggregateArgs>): Prisma.PrismaPromise<GetRuleDocumentAggregateType<T>>
+
+    /**
+     * Group by RuleDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuleDocumentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RuleDocumentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RuleDocumentGroupByArgs['orderBy'] }
+        : { orderBy?: RuleDocumentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RuleDocumentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRuleDocumentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RuleDocument model
+   */
+  readonly fields: RuleDocumentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RuleDocument.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RuleDocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    rule<T extends BusinessRuleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BusinessRuleDefaultArgs<ExtArgs>>): Prisma__BusinessRuleClient<$Result.GetResult<Prisma.$BusinessRulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    document<T extends DocumentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DocumentDefaultArgs<ExtArgs>>): Prisma__DocumentClient<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RuleDocument model
+   */
+  interface RuleDocumentFieldRefs {
+    readonly ruleId: FieldRef<"RuleDocument", 'String'>
+    readonly documentId: FieldRef<"RuleDocument", 'String'>
+    readonly linkedAt: FieldRef<"RuleDocument", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RuleDocument findUnique
+   */
+  export type RuleDocumentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which RuleDocument to fetch.
+     */
+    where: RuleDocumentWhereUniqueInput
+  }
+
+  /**
+   * RuleDocument findUniqueOrThrow
+   */
+  export type RuleDocumentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which RuleDocument to fetch.
+     */
+    where: RuleDocumentWhereUniqueInput
+  }
+
+  /**
+   * RuleDocument findFirst
+   */
+  export type RuleDocumentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which RuleDocument to fetch.
+     */
+    where?: RuleDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RuleDocuments to fetch.
+     */
+    orderBy?: RuleDocumentOrderByWithRelationInput | RuleDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RuleDocuments.
+     */
+    cursor?: RuleDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RuleDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RuleDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RuleDocuments.
+     */
+    distinct?: RuleDocumentScalarFieldEnum | RuleDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * RuleDocument findFirstOrThrow
+   */
+  export type RuleDocumentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which RuleDocument to fetch.
+     */
+    where?: RuleDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RuleDocuments to fetch.
+     */
+    orderBy?: RuleDocumentOrderByWithRelationInput | RuleDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RuleDocuments.
+     */
+    cursor?: RuleDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RuleDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RuleDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RuleDocuments.
+     */
+    distinct?: RuleDocumentScalarFieldEnum | RuleDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * RuleDocument findMany
+   */
+  export type RuleDocumentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which RuleDocuments to fetch.
+     */
+    where?: RuleDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RuleDocuments to fetch.
+     */
+    orderBy?: RuleDocumentOrderByWithRelationInput | RuleDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RuleDocuments.
+     */
+    cursor?: RuleDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RuleDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RuleDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RuleDocuments.
+     */
+    distinct?: RuleDocumentScalarFieldEnum | RuleDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * RuleDocument create
+   */
+  export type RuleDocumentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RuleDocument.
+     */
+    data: XOR<RuleDocumentCreateInput, RuleDocumentUncheckedCreateInput>
+  }
+
+  /**
+   * RuleDocument createMany
+   */
+  export type RuleDocumentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RuleDocuments.
+     */
+    data: RuleDocumentCreateManyInput | RuleDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RuleDocument createManyAndReturn
+   */
+  export type RuleDocumentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to create many RuleDocuments.
+     */
+    data: RuleDocumentCreateManyInput | RuleDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RuleDocument update
+   */
+  export type RuleDocumentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RuleDocument.
+     */
+    data: XOR<RuleDocumentUpdateInput, RuleDocumentUncheckedUpdateInput>
+    /**
+     * Choose, which RuleDocument to update.
+     */
+    where: RuleDocumentWhereUniqueInput
+  }
+
+  /**
+   * RuleDocument updateMany
+   */
+  export type RuleDocumentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RuleDocuments.
+     */
+    data: XOR<RuleDocumentUpdateManyMutationInput, RuleDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which RuleDocuments to update
+     */
+    where?: RuleDocumentWhereInput
+    /**
+     * Limit how many RuleDocuments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RuleDocument updateManyAndReturn
+   */
+  export type RuleDocumentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to update RuleDocuments.
+     */
+    data: XOR<RuleDocumentUpdateManyMutationInput, RuleDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which RuleDocuments to update
+     */
+    where?: RuleDocumentWhereInput
+    /**
+     * Limit how many RuleDocuments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RuleDocument upsert
+   */
+  export type RuleDocumentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RuleDocument to update in case it exists.
+     */
+    where: RuleDocumentWhereUniqueInput
+    /**
+     * In case the RuleDocument found by the `where` argument doesn't exist, create a new RuleDocument with this data.
+     */
+    create: XOR<RuleDocumentCreateInput, RuleDocumentUncheckedCreateInput>
+    /**
+     * In case the RuleDocument was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RuleDocumentUpdateInput, RuleDocumentUncheckedUpdateInput>
+  }
+
+  /**
+   * RuleDocument delete
+   */
+  export type RuleDocumentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
+    /**
+     * Filter which RuleDocument to delete.
+     */
+    where: RuleDocumentWhereUniqueInput
+  }
+
+  /**
+   * RuleDocument deleteMany
+   */
+  export type RuleDocumentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RuleDocuments to delete
+     */
+    where?: RuleDocumentWhereInput
+    /**
+     * Limit how many RuleDocuments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RuleDocument without action
+   */
+  export type RuleDocumentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuleDocument
+     */
+    select?: RuleDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuleDocument
+     */
+    omit?: RuleDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RuleDocumentInclude<ExtArgs> | null
   }
 
 
@@ -8208,40 +9575,34 @@ export namespace Prisma {
 
   export type DocumentMinAggregateOutputType = {
     id: string | null
-    franchiseId: string | null
-    ruleId: string | null
-    customizationId: string | null
-    integrationId: string | null
     filePath: string | null
+    nameFile: string | null
     version: number | null
     uploadedAt: Date | null
     updatedAt: Date | null
+    uploadedById: string | null
     updatedById: string | null
   }
 
   export type DocumentMaxAggregateOutputType = {
     id: string | null
-    franchiseId: string | null
-    ruleId: string | null
-    customizationId: string | null
-    integrationId: string | null
     filePath: string | null
+    nameFile: string | null
     version: number | null
     uploadedAt: Date | null
     updatedAt: Date | null
+    uploadedById: string | null
     updatedById: string | null
   }
 
   export type DocumentCountAggregateOutputType = {
     id: number
-    franchiseId: number
-    ruleId: number
-    customizationId: number
-    integrationId: number
     filePath: number
+    nameFile: number
     version: number
     uploadedAt: number
     updatedAt: number
+    uploadedById: number
     updatedById: number
     _all: number
   }
@@ -8257,40 +9618,34 @@ export namespace Prisma {
 
   export type DocumentMinAggregateInputType = {
     id?: true
-    franchiseId?: true
-    ruleId?: true
-    customizationId?: true
-    integrationId?: true
     filePath?: true
+    nameFile?: true
     version?: true
     uploadedAt?: true
     updatedAt?: true
+    uploadedById?: true
     updatedById?: true
   }
 
   export type DocumentMaxAggregateInputType = {
     id?: true
-    franchiseId?: true
-    ruleId?: true
-    customizationId?: true
-    integrationId?: true
     filePath?: true
+    nameFile?: true
     version?: true
     uploadedAt?: true
     updatedAt?: true
+    uploadedById?: true
     updatedById?: true
   }
 
   export type DocumentCountAggregateInputType = {
     id?: true
-    franchiseId?: true
-    ruleId?: true
-    customizationId?: true
-    integrationId?: true
     filePath?: true
+    nameFile?: true
     version?: true
     uploadedAt?: true
     updatedAt?: true
+    uploadedById?: true
     updatedById?: true
     _all?: true
   }
@@ -8383,14 +9738,12 @@ export namespace Prisma {
 
   export type DocumentGroupByOutputType = {
     id: string
-    franchiseId: string
-    ruleId: string | null
-    customizationId: string | null
-    integrationId: string | null
     filePath: string
+    nameFile: string
     version: number
     uploadedAt: Date
     updatedAt: Date
+    uploadedById: string
     updatedById: string | null
     _count: DocumentCountAggregateOutputType | null
     _avg: DocumentAvgAggregateOutputType | null
@@ -8415,113 +9768,93 @@ export namespace Prisma {
 
   export type DocumentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    franchiseId?: boolean
-    ruleId?: boolean
-    customizationId?: boolean
-    integrationId?: boolean
     filePath?: boolean
+    nameFile?: boolean
     version?: boolean
     uploadedAt?: boolean
     updatedAt?: boolean
+    uploadedById?: boolean
     updatedById?: boolean
+    uploadedBy?: boolean | AnalystDefaultArgs<ExtArgs>
     lastUpdatedBy?: boolean | Document$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
-    rule?: boolean | Document$ruleArgs<ExtArgs>
-    customization?: boolean | Document$customizationArgs<ExtArgs>
-    integration?: boolean | Document$integrationArgs<ExtArgs>
+    ruleLinks?: boolean | Document$ruleLinksArgs<ExtArgs>
+    customizationLinks?: boolean | Document$customizationLinksArgs<ExtArgs>
+    integrationLinks?: boolean | Document$integrationLinksArgs<ExtArgs>
+    _count?: boolean | DocumentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["document"]>
 
   export type DocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    franchiseId?: boolean
-    ruleId?: boolean
-    customizationId?: boolean
-    integrationId?: boolean
     filePath?: boolean
+    nameFile?: boolean
     version?: boolean
     uploadedAt?: boolean
     updatedAt?: boolean
+    uploadedById?: boolean
     updatedById?: boolean
+    uploadedBy?: boolean | AnalystDefaultArgs<ExtArgs>
     lastUpdatedBy?: boolean | Document$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
-    rule?: boolean | Document$ruleArgs<ExtArgs>
-    customization?: boolean | Document$customizationArgs<ExtArgs>
-    integration?: boolean | Document$integrationArgs<ExtArgs>
   }, ExtArgs["result"]["document"]>
 
   export type DocumentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    franchiseId?: boolean
-    ruleId?: boolean
-    customizationId?: boolean
-    integrationId?: boolean
     filePath?: boolean
+    nameFile?: boolean
     version?: boolean
     uploadedAt?: boolean
     updatedAt?: boolean
+    uploadedById?: boolean
     updatedById?: boolean
+    uploadedBy?: boolean | AnalystDefaultArgs<ExtArgs>
     lastUpdatedBy?: boolean | Document$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
-    rule?: boolean | Document$ruleArgs<ExtArgs>
-    customization?: boolean | Document$customizationArgs<ExtArgs>
-    integration?: boolean | Document$integrationArgs<ExtArgs>
   }, ExtArgs["result"]["document"]>
 
   export type DocumentSelectScalar = {
     id?: boolean
-    franchiseId?: boolean
-    ruleId?: boolean
-    customizationId?: boolean
-    integrationId?: boolean
     filePath?: boolean
+    nameFile?: boolean
     version?: boolean
     uploadedAt?: boolean
     updatedAt?: boolean
+    uploadedById?: boolean
     updatedById?: boolean
   }
 
-  export type DocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "franchiseId" | "ruleId" | "customizationId" | "integrationId" | "filePath" | "version" | "uploadedAt" | "updatedAt" | "updatedById", ExtArgs["result"]["document"]>
+  export type DocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "filePath" | "nameFile" | "version" | "uploadedAt" | "updatedAt" | "uploadedById" | "updatedById", ExtArgs["result"]["document"]>
   export type DocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    uploadedBy?: boolean | AnalystDefaultArgs<ExtArgs>
     lastUpdatedBy?: boolean | Document$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
-    rule?: boolean | Document$ruleArgs<ExtArgs>
-    customization?: boolean | Document$customizationArgs<ExtArgs>
-    integration?: boolean | Document$integrationArgs<ExtArgs>
+    ruleLinks?: boolean | Document$ruleLinksArgs<ExtArgs>
+    customizationLinks?: boolean | Document$customizationLinksArgs<ExtArgs>
+    integrationLinks?: boolean | Document$integrationLinksArgs<ExtArgs>
+    _count?: boolean | DocumentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type DocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    uploadedBy?: boolean | AnalystDefaultArgs<ExtArgs>
     lastUpdatedBy?: boolean | Document$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
-    rule?: boolean | Document$ruleArgs<ExtArgs>
-    customization?: boolean | Document$customizationArgs<ExtArgs>
-    integration?: boolean | Document$integrationArgs<ExtArgs>
   }
   export type DocumentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    uploadedBy?: boolean | AnalystDefaultArgs<ExtArgs>
     lastUpdatedBy?: boolean | Document$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
-    rule?: boolean | Document$ruleArgs<ExtArgs>
-    customization?: boolean | Document$customizationArgs<ExtArgs>
-    integration?: boolean | Document$integrationArgs<ExtArgs>
   }
 
   export type $DocumentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Document"
     objects: {
+      uploadedBy: Prisma.$AnalystPayload<ExtArgs>
       lastUpdatedBy: Prisma.$AnalystPayload<ExtArgs> | null
-      franchise: Prisma.$FranchisePayload<ExtArgs>
-      rule: Prisma.$BusinessRulePayload<ExtArgs> | null
-      customization: Prisma.$CustomizationPayload<ExtArgs> | null
-      integration: Prisma.$IntegrationPayload<ExtArgs> | null
+      ruleLinks: Prisma.$RuleDocumentPayload<ExtArgs>[]
+      customizationLinks: Prisma.$CustomizationDocumentPayload<ExtArgs>[]
+      integrationLinks: Prisma.$IntegrationDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      franchiseId: string
-      ruleId: string | null
-      customizationId: string | null
-      integrationId: string | null
       filePath: string
+      nameFile: string
       version: number
       uploadedAt: Date
       updatedAt: Date
+      uploadedById: string
       updatedById: string | null
     }, ExtArgs["result"]["document"]>
     composites: {}
@@ -8917,11 +10250,11 @@ export namespace Prisma {
    */
   export interface Prisma__DocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    uploadedBy<T extends AnalystDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AnalystDefaultArgs<ExtArgs>>): Prisma__AnalystClient<$Result.GetResult<Prisma.$AnalystPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     lastUpdatedBy<T extends Document$lastUpdatedByArgs<ExtArgs> = {}>(args?: Subset<T, Document$lastUpdatedByArgs<ExtArgs>>): Prisma__AnalystClient<$Result.GetResult<Prisma.$AnalystPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    franchise<T extends FranchiseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FranchiseDefaultArgs<ExtArgs>>): Prisma__FranchiseClient<$Result.GetResult<Prisma.$FranchisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    rule<T extends Document$ruleArgs<ExtArgs> = {}>(args?: Subset<T, Document$ruleArgs<ExtArgs>>): Prisma__BusinessRuleClient<$Result.GetResult<Prisma.$BusinessRulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    customization<T extends Document$customizationArgs<ExtArgs> = {}>(args?: Subset<T, Document$customizationArgs<ExtArgs>>): Prisma__CustomizationClient<$Result.GetResult<Prisma.$CustomizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    integration<T extends Document$integrationArgs<ExtArgs> = {}>(args?: Subset<T, Document$integrationArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    ruleLinks<T extends Document$ruleLinksArgs<ExtArgs> = {}>(args?: Subset<T, Document$ruleLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    customizationLinks<T extends Document$customizationLinksArgs<ExtArgs> = {}>(args?: Subset<T, Document$customizationLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    integrationLinks<T extends Document$integrationLinksArgs<ExtArgs> = {}>(args?: Subset<T, Document$integrationLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8952,14 +10285,12 @@ export namespace Prisma {
    */
   interface DocumentFieldRefs {
     readonly id: FieldRef<"Document", 'String'>
-    readonly franchiseId: FieldRef<"Document", 'String'>
-    readonly ruleId: FieldRef<"Document", 'String'>
-    readonly customizationId: FieldRef<"Document", 'String'>
-    readonly integrationId: FieldRef<"Document", 'String'>
     readonly filePath: FieldRef<"Document", 'String'>
+    readonly nameFile: FieldRef<"Document", 'String'>
     readonly version: FieldRef<"Document", 'Int'>
     readonly uploadedAt: FieldRef<"Document", 'DateTime'>
     readonly updatedAt: FieldRef<"Document", 'DateTime'>
+    readonly uploadedById: FieldRef<"Document", 'String'>
     readonly updatedById: FieldRef<"Document", 'String'>
   }
     
@@ -9381,60 +10712,75 @@ export namespace Prisma {
   }
 
   /**
-   * Document.rule
+   * Document.ruleLinks
    */
-  export type Document$ruleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Document$ruleLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the BusinessRule
+     * Select specific fields to fetch from the RuleDocument
      */
-    select?: BusinessRuleSelect<ExtArgs> | null
+    select?: RuleDocumentSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the BusinessRule
+     * Omit specific fields from the RuleDocument
      */
-    omit?: BusinessRuleOmit<ExtArgs> | null
+    omit?: RuleDocumentOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: BusinessRuleInclude<ExtArgs> | null
-    where?: BusinessRuleWhereInput
+    include?: RuleDocumentInclude<ExtArgs> | null
+    where?: RuleDocumentWhereInput
+    orderBy?: RuleDocumentOrderByWithRelationInput | RuleDocumentOrderByWithRelationInput[]
+    cursor?: RuleDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RuleDocumentScalarFieldEnum | RuleDocumentScalarFieldEnum[]
   }
 
   /**
-   * Document.customization
+   * Document.customizationLinks
    */
-  export type Document$customizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Document$customizationLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Customization
+     * Select specific fields to fetch from the CustomizationDocument
      */
-    select?: CustomizationSelect<ExtArgs> | null
+    select?: CustomizationDocumentSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Customization
+     * Omit specific fields from the CustomizationDocument
      */
-    omit?: CustomizationOmit<ExtArgs> | null
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CustomizationInclude<ExtArgs> | null
-    where?: CustomizationWhereInput
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    where?: CustomizationDocumentWhereInput
+    orderBy?: CustomizationDocumentOrderByWithRelationInput | CustomizationDocumentOrderByWithRelationInput[]
+    cursor?: CustomizationDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomizationDocumentScalarFieldEnum | CustomizationDocumentScalarFieldEnum[]
   }
 
   /**
-   * Document.integration
+   * Document.integrationLinks
    */
-  export type Document$integrationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Document$integrationLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Integration
+     * Select specific fields to fetch from the IntegrationDocument
      */
-    select?: IntegrationSelect<ExtArgs> | null
+    select?: IntegrationDocumentSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Integration
+     * Omit specific fields from the IntegrationDocument
      */
-    omit?: IntegrationOmit<ExtArgs> | null
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: IntegrationInclude<ExtArgs> | null
-    where?: IntegrationWhereInput
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    where?: IntegrationDocumentWhereInput
+    orderBy?: IntegrationDocumentOrderByWithRelationInput | IntegrationDocumentOrderByWithRelationInput[]
+    cursor?: IntegrationDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: IntegrationDocumentScalarFieldEnum | IntegrationDocumentScalarFieldEnum[]
   }
 
   /**
@@ -9638,7 +10984,7 @@ export namespace Prisma {
     authorId?: boolean
     author?: boolean | AnalystDefaultArgs<ExtArgs>
     franchises?: boolean | Customization$franchisesArgs<ExtArgs>
-    documents?: boolean | Customization$documentsArgs<ExtArgs>
+    documentLinks?: boolean | Customization$documentLinksArgs<ExtArgs>
     _count?: boolean | CustomizationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["customization"]>
 
@@ -9678,7 +11024,7 @@ export namespace Prisma {
   export type CustomizationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     author?: boolean | AnalystDefaultArgs<ExtArgs>
     franchises?: boolean | Customization$franchisesArgs<ExtArgs>
-    documents?: boolean | Customization$documentsArgs<ExtArgs>
+    documentLinks?: boolean | Customization$documentLinksArgs<ExtArgs>
     _count?: boolean | CustomizationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CustomizationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9693,7 +11039,7 @@ export namespace Prisma {
     objects: {
       author: Prisma.$AnalystPayload<ExtArgs>
       franchises: Prisma.$FranchiseCustomizationPayload<ExtArgs>[]
-      documents: Prisma.$DocumentPayload<ExtArgs>[]
+      documentLinks: Prisma.$CustomizationDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -10099,7 +11445,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     author<T extends AnalystDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AnalystDefaultArgs<ExtArgs>>): Prisma__AnalystClient<$Result.GetResult<Prisma.$AnalystPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     franchises<T extends Customization$franchisesArgs<ExtArgs> = {}>(args?: Subset<T, Customization$franchisesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseCustomizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    documents<T extends Customization$documentsArgs<ExtArgs> = {}>(args?: Subset<T, Customization$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentLinks<T extends Customization$documentLinksArgs<ExtArgs> = {}>(args?: Subset<T, Customization$documentLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10561,27 +11907,27 @@ export namespace Prisma {
   }
 
   /**
-   * Customization.documents
+   * Customization.documentLinks
    */
-  export type Customization$documentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Customization$documentLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Document
+     * Select specific fields to fetch from the CustomizationDocument
      */
-    select?: DocumentSelect<ExtArgs> | null
+    select?: CustomizationDocumentSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Document
+     * Omit specific fields from the CustomizationDocument
      */
-    omit?: DocumentOmit<ExtArgs> | null
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: DocumentInclude<ExtArgs> | null
-    where?: DocumentWhereInput
-    orderBy?: DocumentOrderByWithRelationInput | DocumentOrderByWithRelationInput[]
-    cursor?: DocumentWhereUniqueInput
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    where?: CustomizationDocumentWhereInput
+    orderBy?: CustomizationDocumentOrderByWithRelationInput | CustomizationDocumentOrderByWithRelationInput[]
+    cursor?: CustomizationDocumentWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: DocumentScalarFieldEnum | DocumentScalarFieldEnum[]
+    distinct?: CustomizationDocumentScalarFieldEnum | CustomizationDocumentScalarFieldEnum[]
   }
 
   /**
@@ -10600,6 +11946,1051 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CustomizationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CustomizationDocument
+   */
+
+  export type AggregateCustomizationDocument = {
+    _count: CustomizationDocumentCountAggregateOutputType | null
+    _min: CustomizationDocumentMinAggregateOutputType | null
+    _max: CustomizationDocumentMaxAggregateOutputType | null
+  }
+
+  export type CustomizationDocumentMinAggregateOutputType = {
+    customizationId: string | null
+    documentId: string | null
+    linkedAt: Date | null
+  }
+
+  export type CustomizationDocumentMaxAggregateOutputType = {
+    customizationId: string | null
+    documentId: string | null
+    linkedAt: Date | null
+  }
+
+  export type CustomizationDocumentCountAggregateOutputType = {
+    customizationId: number
+    documentId: number
+    linkedAt: number
+    _all: number
+  }
+
+
+  export type CustomizationDocumentMinAggregateInputType = {
+    customizationId?: true
+    documentId?: true
+    linkedAt?: true
+  }
+
+  export type CustomizationDocumentMaxAggregateInputType = {
+    customizationId?: true
+    documentId?: true
+    linkedAt?: true
+  }
+
+  export type CustomizationDocumentCountAggregateInputType = {
+    customizationId?: true
+    documentId?: true
+    linkedAt?: true
+    _all?: true
+  }
+
+  export type CustomizationDocumentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomizationDocument to aggregate.
+     */
+    where?: CustomizationDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomizationDocuments to fetch.
+     */
+    orderBy?: CustomizationDocumentOrderByWithRelationInput | CustomizationDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CustomizationDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomizationDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomizationDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CustomizationDocuments
+    **/
+    _count?: true | CustomizationDocumentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CustomizationDocumentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CustomizationDocumentMaxAggregateInputType
+  }
+
+  export type GetCustomizationDocumentAggregateType<T extends CustomizationDocumentAggregateArgs> = {
+        [P in keyof T & keyof AggregateCustomizationDocument]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCustomizationDocument[P]>
+      : GetScalarType<T[P], AggregateCustomizationDocument[P]>
+  }
+
+
+
+
+  export type CustomizationDocumentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomizationDocumentWhereInput
+    orderBy?: CustomizationDocumentOrderByWithAggregationInput | CustomizationDocumentOrderByWithAggregationInput[]
+    by: CustomizationDocumentScalarFieldEnum[] | CustomizationDocumentScalarFieldEnum
+    having?: CustomizationDocumentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CustomizationDocumentCountAggregateInputType | true
+    _min?: CustomizationDocumentMinAggregateInputType
+    _max?: CustomizationDocumentMaxAggregateInputType
+  }
+
+  export type CustomizationDocumentGroupByOutputType = {
+    customizationId: string
+    documentId: string
+    linkedAt: Date
+    _count: CustomizationDocumentCountAggregateOutputType | null
+    _min: CustomizationDocumentMinAggregateOutputType | null
+    _max: CustomizationDocumentMaxAggregateOutputType | null
+  }
+
+  type GetCustomizationDocumentGroupByPayload<T extends CustomizationDocumentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CustomizationDocumentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CustomizationDocumentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CustomizationDocumentGroupByOutputType[P]>
+            : GetScalarType<T[P], CustomizationDocumentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CustomizationDocumentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    customizationId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+    customization?: boolean | CustomizationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customizationDocument"]>
+
+  export type CustomizationDocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    customizationId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+    customization?: boolean | CustomizationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customizationDocument"]>
+
+  export type CustomizationDocumentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    customizationId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+    customization?: boolean | CustomizationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customizationDocument"]>
+
+  export type CustomizationDocumentSelectScalar = {
+    customizationId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+  }
+
+  export type CustomizationDocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"customizationId" | "documentId" | "linkedAt", ExtArgs["result"]["customizationDocument"]>
+  export type CustomizationDocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customization?: boolean | CustomizationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type CustomizationDocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customization?: boolean | CustomizationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type CustomizationDocumentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customization?: boolean | CustomizationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+
+  export type $CustomizationDocumentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CustomizationDocument"
+    objects: {
+      customization: Prisma.$CustomizationPayload<ExtArgs>
+      document: Prisma.$DocumentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      customizationId: string
+      documentId: string
+      linkedAt: Date
+    }, ExtArgs["result"]["customizationDocument"]>
+    composites: {}
+  }
+
+  type CustomizationDocumentGetPayload<S extends boolean | null | undefined | CustomizationDocumentDefaultArgs> = $Result.GetResult<Prisma.$CustomizationDocumentPayload, S>
+
+  type CustomizationDocumentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CustomizationDocumentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CustomizationDocumentCountAggregateInputType | true
+    }
+
+  export interface CustomizationDocumentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CustomizationDocument'], meta: { name: 'CustomizationDocument' } }
+    /**
+     * Find zero or one CustomizationDocument that matches the filter.
+     * @param {CustomizationDocumentFindUniqueArgs} args - Arguments to find a CustomizationDocument
+     * @example
+     * // Get one CustomizationDocument
+     * const customizationDocument = await prisma.customizationDocument.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CustomizationDocumentFindUniqueArgs>(args: SelectSubset<T, CustomizationDocumentFindUniqueArgs<ExtArgs>>): Prisma__CustomizationDocumentClient<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CustomizationDocument that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CustomizationDocumentFindUniqueOrThrowArgs} args - Arguments to find a CustomizationDocument
+     * @example
+     * // Get one CustomizationDocument
+     * const customizationDocument = await prisma.customizationDocument.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CustomizationDocumentFindUniqueOrThrowArgs>(args: SelectSubset<T, CustomizationDocumentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CustomizationDocumentClient<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CustomizationDocument that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomizationDocumentFindFirstArgs} args - Arguments to find a CustomizationDocument
+     * @example
+     * // Get one CustomizationDocument
+     * const customizationDocument = await prisma.customizationDocument.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CustomizationDocumentFindFirstArgs>(args?: SelectSubset<T, CustomizationDocumentFindFirstArgs<ExtArgs>>): Prisma__CustomizationDocumentClient<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CustomizationDocument that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomizationDocumentFindFirstOrThrowArgs} args - Arguments to find a CustomizationDocument
+     * @example
+     * // Get one CustomizationDocument
+     * const customizationDocument = await prisma.customizationDocument.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CustomizationDocumentFindFirstOrThrowArgs>(args?: SelectSubset<T, CustomizationDocumentFindFirstOrThrowArgs<ExtArgs>>): Prisma__CustomizationDocumentClient<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CustomizationDocuments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomizationDocumentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CustomizationDocuments
+     * const customizationDocuments = await prisma.customizationDocument.findMany()
+     * 
+     * // Get first 10 CustomizationDocuments
+     * const customizationDocuments = await prisma.customizationDocument.findMany({ take: 10 })
+     * 
+     * // Only select the `customizationId`
+     * const customizationDocumentWithCustomizationIdOnly = await prisma.customizationDocument.findMany({ select: { customizationId: true } })
+     * 
+     */
+    findMany<T extends CustomizationDocumentFindManyArgs>(args?: SelectSubset<T, CustomizationDocumentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CustomizationDocument.
+     * @param {CustomizationDocumentCreateArgs} args - Arguments to create a CustomizationDocument.
+     * @example
+     * // Create one CustomizationDocument
+     * const CustomizationDocument = await prisma.customizationDocument.create({
+     *   data: {
+     *     // ... data to create a CustomizationDocument
+     *   }
+     * })
+     * 
+     */
+    create<T extends CustomizationDocumentCreateArgs>(args: SelectSubset<T, CustomizationDocumentCreateArgs<ExtArgs>>): Prisma__CustomizationDocumentClient<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CustomizationDocuments.
+     * @param {CustomizationDocumentCreateManyArgs} args - Arguments to create many CustomizationDocuments.
+     * @example
+     * // Create many CustomizationDocuments
+     * const customizationDocument = await prisma.customizationDocument.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CustomizationDocumentCreateManyArgs>(args?: SelectSubset<T, CustomizationDocumentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CustomizationDocuments and returns the data saved in the database.
+     * @param {CustomizationDocumentCreateManyAndReturnArgs} args - Arguments to create many CustomizationDocuments.
+     * @example
+     * // Create many CustomizationDocuments
+     * const customizationDocument = await prisma.customizationDocument.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CustomizationDocuments and only return the `customizationId`
+     * const customizationDocumentWithCustomizationIdOnly = await prisma.customizationDocument.createManyAndReturn({
+     *   select: { customizationId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CustomizationDocumentCreateManyAndReturnArgs>(args?: SelectSubset<T, CustomizationDocumentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CustomizationDocument.
+     * @param {CustomizationDocumentDeleteArgs} args - Arguments to delete one CustomizationDocument.
+     * @example
+     * // Delete one CustomizationDocument
+     * const CustomizationDocument = await prisma.customizationDocument.delete({
+     *   where: {
+     *     // ... filter to delete one CustomizationDocument
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CustomizationDocumentDeleteArgs>(args: SelectSubset<T, CustomizationDocumentDeleteArgs<ExtArgs>>): Prisma__CustomizationDocumentClient<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CustomizationDocument.
+     * @param {CustomizationDocumentUpdateArgs} args - Arguments to update one CustomizationDocument.
+     * @example
+     * // Update one CustomizationDocument
+     * const customizationDocument = await prisma.customizationDocument.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CustomizationDocumentUpdateArgs>(args: SelectSubset<T, CustomizationDocumentUpdateArgs<ExtArgs>>): Prisma__CustomizationDocumentClient<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CustomizationDocuments.
+     * @param {CustomizationDocumentDeleteManyArgs} args - Arguments to filter CustomizationDocuments to delete.
+     * @example
+     * // Delete a few CustomizationDocuments
+     * const { count } = await prisma.customizationDocument.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CustomizationDocumentDeleteManyArgs>(args?: SelectSubset<T, CustomizationDocumentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CustomizationDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomizationDocumentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CustomizationDocuments
+     * const customizationDocument = await prisma.customizationDocument.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CustomizationDocumentUpdateManyArgs>(args: SelectSubset<T, CustomizationDocumentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CustomizationDocuments and returns the data updated in the database.
+     * @param {CustomizationDocumentUpdateManyAndReturnArgs} args - Arguments to update many CustomizationDocuments.
+     * @example
+     * // Update many CustomizationDocuments
+     * const customizationDocument = await prisma.customizationDocument.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CustomizationDocuments and only return the `customizationId`
+     * const customizationDocumentWithCustomizationIdOnly = await prisma.customizationDocument.updateManyAndReturn({
+     *   select: { customizationId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CustomizationDocumentUpdateManyAndReturnArgs>(args: SelectSubset<T, CustomizationDocumentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CustomizationDocument.
+     * @param {CustomizationDocumentUpsertArgs} args - Arguments to update or create a CustomizationDocument.
+     * @example
+     * // Update or create a CustomizationDocument
+     * const customizationDocument = await prisma.customizationDocument.upsert({
+     *   create: {
+     *     // ... data to create a CustomizationDocument
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CustomizationDocument we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CustomizationDocumentUpsertArgs>(args: SelectSubset<T, CustomizationDocumentUpsertArgs<ExtArgs>>): Prisma__CustomizationDocumentClient<$Result.GetResult<Prisma.$CustomizationDocumentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CustomizationDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomizationDocumentCountArgs} args - Arguments to filter CustomizationDocuments to count.
+     * @example
+     * // Count the number of CustomizationDocuments
+     * const count = await prisma.customizationDocument.count({
+     *   where: {
+     *     // ... the filter for the CustomizationDocuments we want to count
+     *   }
+     * })
+    **/
+    count<T extends CustomizationDocumentCountArgs>(
+      args?: Subset<T, CustomizationDocumentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CustomizationDocumentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CustomizationDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomizationDocumentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CustomizationDocumentAggregateArgs>(args: Subset<T, CustomizationDocumentAggregateArgs>): Prisma.PrismaPromise<GetCustomizationDocumentAggregateType<T>>
+
+    /**
+     * Group by CustomizationDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomizationDocumentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CustomizationDocumentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CustomizationDocumentGroupByArgs['orderBy'] }
+        : { orderBy?: CustomizationDocumentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CustomizationDocumentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCustomizationDocumentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CustomizationDocument model
+   */
+  readonly fields: CustomizationDocumentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CustomizationDocument.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CustomizationDocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    customization<T extends CustomizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomizationDefaultArgs<ExtArgs>>): Prisma__CustomizationClient<$Result.GetResult<Prisma.$CustomizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    document<T extends DocumentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DocumentDefaultArgs<ExtArgs>>): Prisma__DocumentClient<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CustomizationDocument model
+   */
+  interface CustomizationDocumentFieldRefs {
+    readonly customizationId: FieldRef<"CustomizationDocument", 'String'>
+    readonly documentId: FieldRef<"CustomizationDocument", 'String'>
+    readonly linkedAt: FieldRef<"CustomizationDocument", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CustomizationDocument findUnique
+   */
+  export type CustomizationDocumentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomizationDocument to fetch.
+     */
+    where: CustomizationDocumentWhereUniqueInput
+  }
+
+  /**
+   * CustomizationDocument findUniqueOrThrow
+   */
+  export type CustomizationDocumentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomizationDocument to fetch.
+     */
+    where: CustomizationDocumentWhereUniqueInput
+  }
+
+  /**
+   * CustomizationDocument findFirst
+   */
+  export type CustomizationDocumentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomizationDocument to fetch.
+     */
+    where?: CustomizationDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomizationDocuments to fetch.
+     */
+    orderBy?: CustomizationDocumentOrderByWithRelationInput | CustomizationDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomizationDocuments.
+     */
+    cursor?: CustomizationDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomizationDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomizationDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomizationDocuments.
+     */
+    distinct?: CustomizationDocumentScalarFieldEnum | CustomizationDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * CustomizationDocument findFirstOrThrow
+   */
+  export type CustomizationDocumentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomizationDocument to fetch.
+     */
+    where?: CustomizationDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomizationDocuments to fetch.
+     */
+    orderBy?: CustomizationDocumentOrderByWithRelationInput | CustomizationDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomizationDocuments.
+     */
+    cursor?: CustomizationDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomizationDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomizationDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomizationDocuments.
+     */
+    distinct?: CustomizationDocumentScalarFieldEnum | CustomizationDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * CustomizationDocument findMany
+   */
+  export type CustomizationDocumentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomizationDocuments to fetch.
+     */
+    where?: CustomizationDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomizationDocuments to fetch.
+     */
+    orderBy?: CustomizationDocumentOrderByWithRelationInput | CustomizationDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CustomizationDocuments.
+     */
+    cursor?: CustomizationDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomizationDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomizationDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomizationDocuments.
+     */
+    distinct?: CustomizationDocumentScalarFieldEnum | CustomizationDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * CustomizationDocument create
+   */
+  export type CustomizationDocumentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CustomizationDocument.
+     */
+    data: XOR<CustomizationDocumentCreateInput, CustomizationDocumentUncheckedCreateInput>
+  }
+
+  /**
+   * CustomizationDocument createMany
+   */
+  export type CustomizationDocumentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CustomizationDocuments.
+     */
+    data: CustomizationDocumentCreateManyInput | CustomizationDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CustomizationDocument createManyAndReturn
+   */
+  export type CustomizationDocumentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to create many CustomizationDocuments.
+     */
+    data: CustomizationDocumentCreateManyInput | CustomizationDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CustomizationDocument update
+   */
+  export type CustomizationDocumentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CustomizationDocument.
+     */
+    data: XOR<CustomizationDocumentUpdateInput, CustomizationDocumentUncheckedUpdateInput>
+    /**
+     * Choose, which CustomizationDocument to update.
+     */
+    where: CustomizationDocumentWhereUniqueInput
+  }
+
+  /**
+   * CustomizationDocument updateMany
+   */
+  export type CustomizationDocumentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CustomizationDocuments.
+     */
+    data: XOR<CustomizationDocumentUpdateManyMutationInput, CustomizationDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which CustomizationDocuments to update
+     */
+    where?: CustomizationDocumentWhereInput
+    /**
+     * Limit how many CustomizationDocuments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CustomizationDocument updateManyAndReturn
+   */
+  export type CustomizationDocumentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to update CustomizationDocuments.
+     */
+    data: XOR<CustomizationDocumentUpdateManyMutationInput, CustomizationDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which CustomizationDocuments to update
+     */
+    where?: CustomizationDocumentWhereInput
+    /**
+     * Limit how many CustomizationDocuments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CustomizationDocument upsert
+   */
+  export type CustomizationDocumentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CustomizationDocument to update in case it exists.
+     */
+    where: CustomizationDocumentWhereUniqueInput
+    /**
+     * In case the CustomizationDocument found by the `where` argument doesn't exist, create a new CustomizationDocument with this data.
+     */
+    create: XOR<CustomizationDocumentCreateInput, CustomizationDocumentUncheckedCreateInput>
+    /**
+     * In case the CustomizationDocument was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CustomizationDocumentUpdateInput, CustomizationDocumentUncheckedUpdateInput>
+  }
+
+  /**
+   * CustomizationDocument delete
+   */
+  export type CustomizationDocumentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter which CustomizationDocument to delete.
+     */
+    where: CustomizationDocumentWhereUniqueInput
+  }
+
+  /**
+   * CustomizationDocument deleteMany
+   */
+  export type CustomizationDocumentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomizationDocuments to delete
+     */
+    where?: CustomizationDocumentWhereInput
+    /**
+     * Limit how many CustomizationDocuments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CustomizationDocument without action
+   */
+  export type CustomizationDocumentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomizationDocument
+     */
+    select?: CustomizationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomizationDocument
+     */
+    omit?: CustomizationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomizationDocumentInclude<ExtArgs> | null
   }
 
 
@@ -11874,7 +14265,7 @@ export namespace Prisma {
     authorId?: boolean
     author?: boolean | AnalystDefaultArgs<ExtArgs>
     franchises?: boolean | Integration$franchisesArgs<ExtArgs>
-    documents?: boolean | Integration$documentsArgs<ExtArgs>
+    documentLinks?: boolean | Integration$documentLinksArgs<ExtArgs>
     _count?: boolean | IntegrationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["integration"]>
 
@@ -11911,7 +14302,7 @@ export namespace Prisma {
   export type IntegrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     author?: boolean | AnalystDefaultArgs<ExtArgs>
     franchises?: boolean | Integration$franchisesArgs<ExtArgs>
-    documents?: boolean | Integration$documentsArgs<ExtArgs>
+    documentLinks?: boolean | Integration$documentLinksArgs<ExtArgs>
     _count?: boolean | IntegrationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type IntegrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11926,7 +14317,7 @@ export namespace Prisma {
     objects: {
       author: Prisma.$AnalystPayload<ExtArgs>
       franchises: Prisma.$FranchiseIntegrationPayload<ExtArgs>[]
-      documents: Prisma.$DocumentPayload<ExtArgs>[]
+      documentLinks: Prisma.$IntegrationDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -12331,7 +14722,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     author<T extends AnalystDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AnalystDefaultArgs<ExtArgs>>): Prisma__AnalystClient<$Result.GetResult<Prisma.$AnalystPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     franchises<T extends Integration$franchisesArgs<ExtArgs> = {}>(args?: Subset<T, Integration$franchisesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseIntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    documents<T extends Integration$documentsArgs<ExtArgs> = {}>(args?: Subset<T, Integration$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentLinks<T extends Integration$documentLinksArgs<ExtArgs> = {}>(args?: Subset<T, Integration$documentLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12792,27 +15183,27 @@ export namespace Prisma {
   }
 
   /**
-   * Integration.documents
+   * Integration.documentLinks
    */
-  export type Integration$documentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Integration$documentLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Document
+     * Select specific fields to fetch from the IntegrationDocument
      */
-    select?: DocumentSelect<ExtArgs> | null
+    select?: IntegrationDocumentSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Document
+     * Omit specific fields from the IntegrationDocument
      */
-    omit?: DocumentOmit<ExtArgs> | null
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: DocumentInclude<ExtArgs> | null
-    where?: DocumentWhereInput
-    orderBy?: DocumentOrderByWithRelationInput | DocumentOrderByWithRelationInput[]
-    cursor?: DocumentWhereUniqueInput
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    where?: IntegrationDocumentWhereInput
+    orderBy?: IntegrationDocumentOrderByWithRelationInput | IntegrationDocumentOrderByWithRelationInput[]
+    cursor?: IntegrationDocumentWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: DocumentScalarFieldEnum | DocumentScalarFieldEnum[]
+    distinct?: IntegrationDocumentScalarFieldEnum | IntegrationDocumentScalarFieldEnum[]
   }
 
   /**
@@ -12831,6 +15222,1051 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: IntegrationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model IntegrationDocument
+   */
+
+  export type AggregateIntegrationDocument = {
+    _count: IntegrationDocumentCountAggregateOutputType | null
+    _min: IntegrationDocumentMinAggregateOutputType | null
+    _max: IntegrationDocumentMaxAggregateOutputType | null
+  }
+
+  export type IntegrationDocumentMinAggregateOutputType = {
+    integrationId: string | null
+    documentId: string | null
+    linkedAt: Date | null
+  }
+
+  export type IntegrationDocumentMaxAggregateOutputType = {
+    integrationId: string | null
+    documentId: string | null
+    linkedAt: Date | null
+  }
+
+  export type IntegrationDocumentCountAggregateOutputType = {
+    integrationId: number
+    documentId: number
+    linkedAt: number
+    _all: number
+  }
+
+
+  export type IntegrationDocumentMinAggregateInputType = {
+    integrationId?: true
+    documentId?: true
+    linkedAt?: true
+  }
+
+  export type IntegrationDocumentMaxAggregateInputType = {
+    integrationId?: true
+    documentId?: true
+    linkedAt?: true
+  }
+
+  export type IntegrationDocumentCountAggregateInputType = {
+    integrationId?: true
+    documentId?: true
+    linkedAt?: true
+    _all?: true
+  }
+
+  export type IntegrationDocumentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationDocument to aggregate.
+     */
+    where?: IntegrationDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IntegrationDocuments to fetch.
+     */
+    orderBy?: IntegrationDocumentOrderByWithRelationInput | IntegrationDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: IntegrationDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IntegrationDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IntegrationDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned IntegrationDocuments
+    **/
+    _count?: true | IntegrationDocumentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: IntegrationDocumentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: IntegrationDocumentMaxAggregateInputType
+  }
+
+  export type GetIntegrationDocumentAggregateType<T extends IntegrationDocumentAggregateArgs> = {
+        [P in keyof T & keyof AggregateIntegrationDocument]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIntegrationDocument[P]>
+      : GetScalarType<T[P], AggregateIntegrationDocument[P]>
+  }
+
+
+
+
+  export type IntegrationDocumentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationDocumentWhereInput
+    orderBy?: IntegrationDocumentOrderByWithAggregationInput | IntegrationDocumentOrderByWithAggregationInput[]
+    by: IntegrationDocumentScalarFieldEnum[] | IntegrationDocumentScalarFieldEnum
+    having?: IntegrationDocumentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IntegrationDocumentCountAggregateInputType | true
+    _min?: IntegrationDocumentMinAggregateInputType
+    _max?: IntegrationDocumentMaxAggregateInputType
+  }
+
+  export type IntegrationDocumentGroupByOutputType = {
+    integrationId: string
+    documentId: string
+    linkedAt: Date
+    _count: IntegrationDocumentCountAggregateOutputType | null
+    _min: IntegrationDocumentMinAggregateOutputType | null
+    _max: IntegrationDocumentMaxAggregateOutputType | null
+  }
+
+  type GetIntegrationDocumentGroupByPayload<T extends IntegrationDocumentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IntegrationDocumentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IntegrationDocumentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IntegrationDocumentGroupByOutputType[P]>
+            : GetScalarType<T[P], IntegrationDocumentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IntegrationDocumentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    integrationId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+    integration?: boolean | IntegrationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["integrationDocument"]>
+
+  export type IntegrationDocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    integrationId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+    integration?: boolean | IntegrationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["integrationDocument"]>
+
+  export type IntegrationDocumentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    integrationId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+    integration?: boolean | IntegrationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["integrationDocument"]>
+
+  export type IntegrationDocumentSelectScalar = {
+    integrationId?: boolean
+    documentId?: boolean
+    linkedAt?: boolean
+  }
+
+  export type IntegrationDocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"integrationId" | "documentId" | "linkedAt", ExtArgs["result"]["integrationDocument"]>
+  export type IntegrationDocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    integration?: boolean | IntegrationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type IntegrationDocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    integration?: boolean | IntegrationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type IntegrationDocumentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    integration?: boolean | IntegrationDefaultArgs<ExtArgs>
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+
+  export type $IntegrationDocumentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "IntegrationDocument"
+    objects: {
+      integration: Prisma.$IntegrationPayload<ExtArgs>
+      document: Prisma.$DocumentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      integrationId: string
+      documentId: string
+      linkedAt: Date
+    }, ExtArgs["result"]["integrationDocument"]>
+    composites: {}
+  }
+
+  type IntegrationDocumentGetPayload<S extends boolean | null | undefined | IntegrationDocumentDefaultArgs> = $Result.GetResult<Prisma.$IntegrationDocumentPayload, S>
+
+  type IntegrationDocumentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<IntegrationDocumentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IntegrationDocumentCountAggregateInputType | true
+    }
+
+  export interface IntegrationDocumentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['IntegrationDocument'], meta: { name: 'IntegrationDocument' } }
+    /**
+     * Find zero or one IntegrationDocument that matches the filter.
+     * @param {IntegrationDocumentFindUniqueArgs} args - Arguments to find a IntegrationDocument
+     * @example
+     * // Get one IntegrationDocument
+     * const integrationDocument = await prisma.integrationDocument.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IntegrationDocumentFindUniqueArgs>(args: SelectSubset<T, IntegrationDocumentFindUniqueArgs<ExtArgs>>): Prisma__IntegrationDocumentClient<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one IntegrationDocument that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {IntegrationDocumentFindUniqueOrThrowArgs} args - Arguments to find a IntegrationDocument
+     * @example
+     * // Get one IntegrationDocument
+     * const integrationDocument = await prisma.integrationDocument.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IntegrationDocumentFindUniqueOrThrowArgs>(args: SelectSubset<T, IntegrationDocumentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IntegrationDocumentClient<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationDocument that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDocumentFindFirstArgs} args - Arguments to find a IntegrationDocument
+     * @example
+     * // Get one IntegrationDocument
+     * const integrationDocument = await prisma.integrationDocument.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IntegrationDocumentFindFirstArgs>(args?: SelectSubset<T, IntegrationDocumentFindFirstArgs<ExtArgs>>): Prisma__IntegrationDocumentClient<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationDocument that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDocumentFindFirstOrThrowArgs} args - Arguments to find a IntegrationDocument
+     * @example
+     * // Get one IntegrationDocument
+     * const integrationDocument = await prisma.integrationDocument.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IntegrationDocumentFindFirstOrThrowArgs>(args?: SelectSubset<T, IntegrationDocumentFindFirstOrThrowArgs<ExtArgs>>): Prisma__IntegrationDocumentClient<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more IntegrationDocuments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDocumentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all IntegrationDocuments
+     * const integrationDocuments = await prisma.integrationDocument.findMany()
+     * 
+     * // Get first 10 IntegrationDocuments
+     * const integrationDocuments = await prisma.integrationDocument.findMany({ take: 10 })
+     * 
+     * // Only select the `integrationId`
+     * const integrationDocumentWithIntegrationIdOnly = await prisma.integrationDocument.findMany({ select: { integrationId: true } })
+     * 
+     */
+    findMany<T extends IntegrationDocumentFindManyArgs>(args?: SelectSubset<T, IntegrationDocumentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a IntegrationDocument.
+     * @param {IntegrationDocumentCreateArgs} args - Arguments to create a IntegrationDocument.
+     * @example
+     * // Create one IntegrationDocument
+     * const IntegrationDocument = await prisma.integrationDocument.create({
+     *   data: {
+     *     // ... data to create a IntegrationDocument
+     *   }
+     * })
+     * 
+     */
+    create<T extends IntegrationDocumentCreateArgs>(args: SelectSubset<T, IntegrationDocumentCreateArgs<ExtArgs>>): Prisma__IntegrationDocumentClient<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many IntegrationDocuments.
+     * @param {IntegrationDocumentCreateManyArgs} args - Arguments to create many IntegrationDocuments.
+     * @example
+     * // Create many IntegrationDocuments
+     * const integrationDocument = await prisma.integrationDocument.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends IntegrationDocumentCreateManyArgs>(args?: SelectSubset<T, IntegrationDocumentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many IntegrationDocuments and returns the data saved in the database.
+     * @param {IntegrationDocumentCreateManyAndReturnArgs} args - Arguments to create many IntegrationDocuments.
+     * @example
+     * // Create many IntegrationDocuments
+     * const integrationDocument = await prisma.integrationDocument.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many IntegrationDocuments and only return the `integrationId`
+     * const integrationDocumentWithIntegrationIdOnly = await prisma.integrationDocument.createManyAndReturn({
+     *   select: { integrationId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends IntegrationDocumentCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegrationDocumentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a IntegrationDocument.
+     * @param {IntegrationDocumentDeleteArgs} args - Arguments to delete one IntegrationDocument.
+     * @example
+     * // Delete one IntegrationDocument
+     * const IntegrationDocument = await prisma.integrationDocument.delete({
+     *   where: {
+     *     // ... filter to delete one IntegrationDocument
+     *   }
+     * })
+     * 
+     */
+    delete<T extends IntegrationDocumentDeleteArgs>(args: SelectSubset<T, IntegrationDocumentDeleteArgs<ExtArgs>>): Prisma__IntegrationDocumentClient<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one IntegrationDocument.
+     * @param {IntegrationDocumentUpdateArgs} args - Arguments to update one IntegrationDocument.
+     * @example
+     * // Update one IntegrationDocument
+     * const integrationDocument = await prisma.integrationDocument.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends IntegrationDocumentUpdateArgs>(args: SelectSubset<T, IntegrationDocumentUpdateArgs<ExtArgs>>): Prisma__IntegrationDocumentClient<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more IntegrationDocuments.
+     * @param {IntegrationDocumentDeleteManyArgs} args - Arguments to filter IntegrationDocuments to delete.
+     * @example
+     * // Delete a few IntegrationDocuments
+     * const { count } = await prisma.integrationDocument.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends IntegrationDocumentDeleteManyArgs>(args?: SelectSubset<T, IntegrationDocumentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDocumentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many IntegrationDocuments
+     * const integrationDocument = await prisma.integrationDocument.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends IntegrationDocumentUpdateManyArgs>(args: SelectSubset<T, IntegrationDocumentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationDocuments and returns the data updated in the database.
+     * @param {IntegrationDocumentUpdateManyAndReturnArgs} args - Arguments to update many IntegrationDocuments.
+     * @example
+     * // Update many IntegrationDocuments
+     * const integrationDocument = await prisma.integrationDocument.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more IntegrationDocuments and only return the `integrationId`
+     * const integrationDocumentWithIntegrationIdOnly = await prisma.integrationDocument.updateManyAndReturn({
+     *   select: { integrationId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends IntegrationDocumentUpdateManyAndReturnArgs>(args: SelectSubset<T, IntegrationDocumentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one IntegrationDocument.
+     * @param {IntegrationDocumentUpsertArgs} args - Arguments to update or create a IntegrationDocument.
+     * @example
+     * // Update or create a IntegrationDocument
+     * const integrationDocument = await prisma.integrationDocument.upsert({
+     *   create: {
+     *     // ... data to create a IntegrationDocument
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the IntegrationDocument we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IntegrationDocumentUpsertArgs>(args: SelectSubset<T, IntegrationDocumentUpsertArgs<ExtArgs>>): Prisma__IntegrationDocumentClient<$Result.GetResult<Prisma.$IntegrationDocumentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of IntegrationDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDocumentCountArgs} args - Arguments to filter IntegrationDocuments to count.
+     * @example
+     * // Count the number of IntegrationDocuments
+     * const count = await prisma.integrationDocument.count({
+     *   where: {
+     *     // ... the filter for the IntegrationDocuments we want to count
+     *   }
+     * })
+    **/
+    count<T extends IntegrationDocumentCountArgs>(
+      args?: Subset<T, IntegrationDocumentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IntegrationDocumentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a IntegrationDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDocumentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IntegrationDocumentAggregateArgs>(args: Subset<T, IntegrationDocumentAggregateArgs>): Prisma.PrismaPromise<GetIntegrationDocumentAggregateType<T>>
+
+    /**
+     * Group by IntegrationDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDocumentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends IntegrationDocumentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IntegrationDocumentGroupByArgs['orderBy'] }
+        : { orderBy?: IntegrationDocumentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IntegrationDocumentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIntegrationDocumentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the IntegrationDocument model
+   */
+  readonly fields: IntegrationDocumentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for IntegrationDocument.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IntegrationDocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    integration<T extends IntegrationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, IntegrationDefaultArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    document<T extends DocumentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DocumentDefaultArgs<ExtArgs>>): Prisma__DocumentClient<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the IntegrationDocument model
+   */
+  interface IntegrationDocumentFieldRefs {
+    readonly integrationId: FieldRef<"IntegrationDocument", 'String'>
+    readonly documentId: FieldRef<"IntegrationDocument", 'String'>
+    readonly linkedAt: FieldRef<"IntegrationDocument", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * IntegrationDocument findUnique
+   */
+  export type IntegrationDocumentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDocument to fetch.
+     */
+    where: IntegrationDocumentWhereUniqueInput
+  }
+
+  /**
+   * IntegrationDocument findUniqueOrThrow
+   */
+  export type IntegrationDocumentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDocument to fetch.
+     */
+    where: IntegrationDocumentWhereUniqueInput
+  }
+
+  /**
+   * IntegrationDocument findFirst
+   */
+  export type IntegrationDocumentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDocument to fetch.
+     */
+    where?: IntegrationDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IntegrationDocuments to fetch.
+     */
+    orderBy?: IntegrationDocumentOrderByWithRelationInput | IntegrationDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for IntegrationDocuments.
+     */
+    cursor?: IntegrationDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IntegrationDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IntegrationDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IntegrationDocuments.
+     */
+    distinct?: IntegrationDocumentScalarFieldEnum | IntegrationDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationDocument findFirstOrThrow
+   */
+  export type IntegrationDocumentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDocument to fetch.
+     */
+    where?: IntegrationDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IntegrationDocuments to fetch.
+     */
+    orderBy?: IntegrationDocumentOrderByWithRelationInput | IntegrationDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for IntegrationDocuments.
+     */
+    cursor?: IntegrationDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IntegrationDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IntegrationDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IntegrationDocuments.
+     */
+    distinct?: IntegrationDocumentScalarFieldEnum | IntegrationDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationDocument findMany
+   */
+  export type IntegrationDocumentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDocuments to fetch.
+     */
+    where?: IntegrationDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IntegrationDocuments to fetch.
+     */
+    orderBy?: IntegrationDocumentOrderByWithRelationInput | IntegrationDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing IntegrationDocuments.
+     */
+    cursor?: IntegrationDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IntegrationDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IntegrationDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IntegrationDocuments.
+     */
+    distinct?: IntegrationDocumentScalarFieldEnum | IntegrationDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationDocument create
+   */
+  export type IntegrationDocumentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a IntegrationDocument.
+     */
+    data: XOR<IntegrationDocumentCreateInput, IntegrationDocumentUncheckedCreateInput>
+  }
+
+  /**
+   * IntegrationDocument createMany
+   */
+  export type IntegrationDocumentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many IntegrationDocuments.
+     */
+    data: IntegrationDocumentCreateManyInput | IntegrationDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationDocument createManyAndReturn
+   */
+  export type IntegrationDocumentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to create many IntegrationDocuments.
+     */
+    data: IntegrationDocumentCreateManyInput | IntegrationDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * IntegrationDocument update
+   */
+  export type IntegrationDocumentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a IntegrationDocument.
+     */
+    data: XOR<IntegrationDocumentUpdateInput, IntegrationDocumentUncheckedUpdateInput>
+    /**
+     * Choose, which IntegrationDocument to update.
+     */
+    where: IntegrationDocumentWhereUniqueInput
+  }
+
+  /**
+   * IntegrationDocument updateMany
+   */
+  export type IntegrationDocumentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update IntegrationDocuments.
+     */
+    data: XOR<IntegrationDocumentUpdateManyMutationInput, IntegrationDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationDocuments to update
+     */
+    where?: IntegrationDocumentWhereInput
+    /**
+     * Limit how many IntegrationDocuments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationDocument updateManyAndReturn
+   */
+  export type IntegrationDocumentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to update IntegrationDocuments.
+     */
+    data: XOR<IntegrationDocumentUpdateManyMutationInput, IntegrationDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationDocuments to update
+     */
+    where?: IntegrationDocumentWhereInput
+    /**
+     * Limit how many IntegrationDocuments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * IntegrationDocument upsert
+   */
+  export type IntegrationDocumentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the IntegrationDocument to update in case it exists.
+     */
+    where: IntegrationDocumentWhereUniqueInput
+    /**
+     * In case the IntegrationDocument found by the `where` argument doesn't exist, create a new IntegrationDocument with this data.
+     */
+    create: XOR<IntegrationDocumentCreateInput, IntegrationDocumentUncheckedCreateInput>
+    /**
+     * In case the IntegrationDocument was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IntegrationDocumentUpdateInput, IntegrationDocumentUncheckedUpdateInput>
+  }
+
+  /**
+   * IntegrationDocument delete
+   */
+  export type IntegrationDocumentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
+    /**
+     * Filter which IntegrationDocument to delete.
+     */
+    where: IntegrationDocumentWhereUniqueInput
+  }
+
+  /**
+   * IntegrationDocument deleteMany
+   */
+  export type IntegrationDocumentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationDocuments to delete
+     */
+    where?: IntegrationDocumentWhereInput
+    /**
+     * Limit how many IntegrationDocuments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationDocument without action
+   */
+  export type IntegrationDocumentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDocument
+     */
+    select?: IntegrationDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDocument
+     */
+    omit?: IntegrationDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IntegrationDocumentInclude<ExtArgs> | null
   }
 
 
@@ -15100,16 +18536,23 @@ export namespace Prisma {
   export type BusinessRuleScalarFieldEnum = (typeof BusinessRuleScalarFieldEnum)[keyof typeof BusinessRuleScalarFieldEnum]
 
 
+  export const RuleDocumentScalarFieldEnum: {
+    ruleId: 'ruleId',
+    documentId: 'documentId',
+    linkedAt: 'linkedAt'
+  };
+
+  export type RuleDocumentScalarFieldEnum = (typeof RuleDocumentScalarFieldEnum)[keyof typeof RuleDocumentScalarFieldEnum]
+
+
   export const DocumentScalarFieldEnum: {
     id: 'id',
-    franchiseId: 'franchiseId',
-    ruleId: 'ruleId',
-    customizationId: 'customizationId',
-    integrationId: 'integrationId',
     filePath: 'filePath',
+    nameFile: 'nameFile',
     version: 'version',
     uploadedAt: 'uploadedAt',
     updatedAt: 'updatedAt',
+    uploadedById: 'uploadedById',
     updatedById: 'updatedById'
   };
 
@@ -15127,6 +18570,15 @@ export namespace Prisma {
   };
 
   export type CustomizationScalarFieldEnum = (typeof CustomizationScalarFieldEnum)[keyof typeof CustomizationScalarFieldEnum]
+
+
+  export const CustomizationDocumentScalarFieldEnum: {
+    customizationId: 'customizationId',
+    documentId: 'documentId',
+    linkedAt: 'linkedAt'
+  };
+
+  export type CustomizationDocumentScalarFieldEnum = (typeof CustomizationDocumentScalarFieldEnum)[keyof typeof CustomizationDocumentScalarFieldEnum]
 
 
   export const FranchiseCustomizationScalarFieldEnum: {
@@ -15152,6 +18604,15 @@ export namespace Prisma {
   };
 
   export type IntegrationScalarFieldEnum = (typeof IntegrationScalarFieldEnum)[keyof typeof IntegrationScalarFieldEnum]
+
+
+  export const IntegrationDocumentScalarFieldEnum: {
+    integrationId: 'integrationId',
+    documentId: 'documentId',
+    linkedAt: 'linkedAt'
+  };
+
+  export type IntegrationDocumentScalarFieldEnum = (typeof IntegrationDocumentScalarFieldEnum)[keyof typeof IntegrationDocumentScalarFieldEnum]
 
 
   export const FranchiseIntegrationScalarFieldEnum: {
@@ -15303,6 +18764,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityListRelationFilter
     backupResponsibilities?: FranchiseResponsibilityListRelationFilter
     authoredNotes?: FranchiseNoteListRelationFilter
+    uploadedDocuments?: DocumentListRelationFilter
     updatedFranchises?: FranchiseListRelationFilter
     updatedContacts?: FranchiseContactListRelationFilter
     updatedRules?: BusinessRuleListRelationFilter
@@ -15323,6 +18785,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityOrderByRelationAggregateInput
     backupResponsibilities?: FranchiseResponsibilityOrderByRelationAggregateInput
     authoredNotes?: FranchiseNoteOrderByRelationAggregateInput
+    uploadedDocuments?: DocumentOrderByRelationAggregateInput
     updatedFranchises?: FranchiseOrderByRelationAggregateInput
     updatedContacts?: FranchiseContactOrderByRelationAggregateInput
     updatedRules?: BusinessRuleOrderByRelationAggregateInput
@@ -15346,6 +18809,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityListRelationFilter
     backupResponsibilities?: FranchiseResponsibilityListRelationFilter
     authoredNotes?: FranchiseNoteListRelationFilter
+    uploadedDocuments?: DocumentListRelationFilter
     updatedFranchises?: FranchiseListRelationFilter
     updatedContacts?: FranchiseContactListRelationFilter
     updatedRules?: BusinessRuleListRelationFilter
@@ -15397,7 +18861,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityListRelationFilter
     contacts?: FranchiseContactListRelationFilter
     rules?: BusinessRuleListRelationFilter
-    documents?: DocumentListRelationFilter
     customizations?: FranchiseCustomizationListRelationFilter
     integrations?: FranchiseIntegrationListRelationFilter
     notes?: FranchiseNoteListRelationFilter
@@ -15415,7 +18878,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityOrderByRelationAggregateInput
     contacts?: FranchiseContactOrderByRelationAggregateInput
     rules?: BusinessRuleOrderByRelationAggregateInput
-    documents?: DocumentOrderByRelationAggregateInput
     customizations?: FranchiseCustomizationOrderByRelationAggregateInput
     integrations?: FranchiseIntegrationOrderByRelationAggregateInput
     notes?: FranchiseNoteOrderByRelationAggregateInput
@@ -15436,7 +18898,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityListRelationFilter
     contacts?: FranchiseContactListRelationFilter
     rules?: BusinessRuleListRelationFilter
-    documents?: DocumentListRelationFilter
     customizations?: FranchiseCustomizationListRelationFilter
     integrations?: FranchiseIntegrationListRelationFilter
     notes?: FranchiseNoteListRelationFilter
@@ -15641,7 +19102,7 @@ export namespace Prisma {
     updatedById?: StringNullableFilter<"BusinessRule"> | string | null
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
-    documents?: DocumentListRelationFilter
+    documentLinks?: RuleDocumentListRelationFilter
   }
 
   export type BusinessRuleOrderByWithRelationInput = {
@@ -15655,7 +19116,7 @@ export namespace Prisma {
     updatedById?: SortOrderInput | SortOrder
     lastUpdatedBy?: AnalystOrderByWithRelationInput
     franchise?: FranchiseOrderByWithRelationInput
-    documents?: DocumentOrderByRelationAggregateInput
+    documentLinks?: RuleDocumentOrderByRelationAggregateInput
   }
 
   export type BusinessRuleWhereUniqueInput = Prisma.AtLeast<{
@@ -15672,7 +19133,7 @@ export namespace Prisma {
     updatedById?: StringNullableFilter<"BusinessRule"> | string | null
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
-    documents?: DocumentListRelationFilter
+    documentLinks?: RuleDocumentListRelationFilter
   }, "id">
 
   export type BusinessRuleOrderByWithAggregationInput = {
@@ -15703,43 +19164,88 @@ export namespace Prisma {
     updatedById?: StringNullableWithAggregatesFilter<"BusinessRule"> | string | null
   }
 
+  export type RuleDocumentWhereInput = {
+    AND?: RuleDocumentWhereInput | RuleDocumentWhereInput[]
+    OR?: RuleDocumentWhereInput[]
+    NOT?: RuleDocumentWhereInput | RuleDocumentWhereInput[]
+    ruleId?: StringFilter<"RuleDocument"> | string
+    documentId?: StringFilter<"RuleDocument"> | string
+    linkedAt?: DateTimeFilter<"RuleDocument"> | Date | string
+    rule?: XOR<BusinessRuleScalarRelationFilter, BusinessRuleWhereInput>
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }
+
+  export type RuleDocumentOrderByWithRelationInput = {
+    ruleId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+    rule?: BusinessRuleOrderByWithRelationInput
+    document?: DocumentOrderByWithRelationInput
+  }
+
+  export type RuleDocumentWhereUniqueInput = Prisma.AtLeast<{
+    ruleId_documentId?: RuleDocumentRuleIdDocumentIdCompoundUniqueInput
+    AND?: RuleDocumentWhereInput | RuleDocumentWhereInput[]
+    OR?: RuleDocumentWhereInput[]
+    NOT?: RuleDocumentWhereInput | RuleDocumentWhereInput[]
+    ruleId?: StringFilter<"RuleDocument"> | string
+    documentId?: StringFilter<"RuleDocument"> | string
+    linkedAt?: DateTimeFilter<"RuleDocument"> | Date | string
+    rule?: XOR<BusinessRuleScalarRelationFilter, BusinessRuleWhereInput>
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }, "ruleId_documentId">
+
+  export type RuleDocumentOrderByWithAggregationInput = {
+    ruleId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+    _count?: RuleDocumentCountOrderByAggregateInput
+    _max?: RuleDocumentMaxOrderByAggregateInput
+    _min?: RuleDocumentMinOrderByAggregateInput
+  }
+
+  export type RuleDocumentScalarWhereWithAggregatesInput = {
+    AND?: RuleDocumentScalarWhereWithAggregatesInput | RuleDocumentScalarWhereWithAggregatesInput[]
+    OR?: RuleDocumentScalarWhereWithAggregatesInput[]
+    NOT?: RuleDocumentScalarWhereWithAggregatesInput | RuleDocumentScalarWhereWithAggregatesInput[]
+    ruleId?: StringWithAggregatesFilter<"RuleDocument"> | string
+    documentId?: StringWithAggregatesFilter<"RuleDocument"> | string
+    linkedAt?: DateTimeWithAggregatesFilter<"RuleDocument"> | Date | string
+  }
+
   export type DocumentWhereInput = {
     AND?: DocumentWhereInput | DocumentWhereInput[]
     OR?: DocumentWhereInput[]
     NOT?: DocumentWhereInput | DocumentWhereInput[]
     id?: StringFilter<"Document"> | string
-    franchiseId?: StringFilter<"Document"> | string
-    ruleId?: StringNullableFilter<"Document"> | string | null
-    customizationId?: StringNullableFilter<"Document"> | string | null
-    integrationId?: StringNullableFilter<"Document"> | string | null
     filePath?: StringFilter<"Document"> | string
+    nameFile?: StringFilter<"Document"> | string
     version?: IntFilter<"Document"> | number
     uploadedAt?: DateTimeFilter<"Document"> | Date | string
     updatedAt?: DateTimeFilter<"Document"> | Date | string
+    uploadedById?: StringFilter<"Document"> | string
     updatedById?: StringNullableFilter<"Document"> | string | null
+    uploadedBy?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
-    franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
-    rule?: XOR<BusinessRuleNullableScalarRelationFilter, BusinessRuleWhereInput> | null
-    customization?: XOR<CustomizationNullableScalarRelationFilter, CustomizationWhereInput> | null
-    integration?: XOR<IntegrationNullableScalarRelationFilter, IntegrationWhereInput> | null
+    ruleLinks?: RuleDocumentListRelationFilter
+    customizationLinks?: CustomizationDocumentListRelationFilter
+    integrationLinks?: IntegrationDocumentListRelationFilter
   }
 
   export type DocumentOrderByWithRelationInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
-    ruleId?: SortOrderInput | SortOrder
-    customizationId?: SortOrderInput | SortOrder
-    integrationId?: SortOrderInput | SortOrder
     filePath?: SortOrder
+    nameFile?: SortOrder
     version?: SortOrder
     uploadedAt?: SortOrder
     updatedAt?: SortOrder
+    uploadedById?: SortOrder
     updatedById?: SortOrderInput | SortOrder
+    uploadedBy?: AnalystOrderByWithRelationInput
     lastUpdatedBy?: AnalystOrderByWithRelationInput
-    franchise?: FranchiseOrderByWithRelationInput
-    rule?: BusinessRuleOrderByWithRelationInput
-    customization?: CustomizationOrderByWithRelationInput
-    integration?: IntegrationOrderByWithRelationInput
+    ruleLinks?: RuleDocumentOrderByRelationAggregateInput
+    customizationLinks?: CustomizationDocumentOrderByRelationAggregateInput
+    integrationLinks?: IntegrationDocumentOrderByRelationAggregateInput
   }
 
   export type DocumentWhereUniqueInput = Prisma.AtLeast<{
@@ -15747,32 +19253,28 @@ export namespace Prisma {
     AND?: DocumentWhereInput | DocumentWhereInput[]
     OR?: DocumentWhereInput[]
     NOT?: DocumentWhereInput | DocumentWhereInput[]
-    franchiseId?: StringFilter<"Document"> | string
-    ruleId?: StringNullableFilter<"Document"> | string | null
-    customizationId?: StringNullableFilter<"Document"> | string | null
-    integrationId?: StringNullableFilter<"Document"> | string | null
     filePath?: StringFilter<"Document"> | string
+    nameFile?: StringFilter<"Document"> | string
     version?: IntFilter<"Document"> | number
     uploadedAt?: DateTimeFilter<"Document"> | Date | string
     updatedAt?: DateTimeFilter<"Document"> | Date | string
+    uploadedById?: StringFilter<"Document"> | string
     updatedById?: StringNullableFilter<"Document"> | string | null
+    uploadedBy?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
-    franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
-    rule?: XOR<BusinessRuleNullableScalarRelationFilter, BusinessRuleWhereInput> | null
-    customization?: XOR<CustomizationNullableScalarRelationFilter, CustomizationWhereInput> | null
-    integration?: XOR<IntegrationNullableScalarRelationFilter, IntegrationWhereInput> | null
+    ruleLinks?: RuleDocumentListRelationFilter
+    customizationLinks?: CustomizationDocumentListRelationFilter
+    integrationLinks?: IntegrationDocumentListRelationFilter
   }, "id">
 
   export type DocumentOrderByWithAggregationInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
-    ruleId?: SortOrderInput | SortOrder
-    customizationId?: SortOrderInput | SortOrder
-    integrationId?: SortOrderInput | SortOrder
     filePath?: SortOrder
+    nameFile?: SortOrder
     version?: SortOrder
     uploadedAt?: SortOrder
     updatedAt?: SortOrder
+    uploadedById?: SortOrder
     updatedById?: SortOrderInput | SortOrder
     _count?: DocumentCountOrderByAggregateInput
     _avg?: DocumentAvgOrderByAggregateInput
@@ -15786,14 +19288,12 @@ export namespace Prisma {
     OR?: DocumentScalarWhereWithAggregatesInput[]
     NOT?: DocumentScalarWhereWithAggregatesInput | DocumentScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Document"> | string
-    franchiseId?: StringWithAggregatesFilter<"Document"> | string
-    ruleId?: StringNullableWithAggregatesFilter<"Document"> | string | null
-    customizationId?: StringNullableWithAggregatesFilter<"Document"> | string | null
-    integrationId?: StringNullableWithAggregatesFilter<"Document"> | string | null
     filePath?: StringWithAggregatesFilter<"Document"> | string
+    nameFile?: StringWithAggregatesFilter<"Document"> | string
     version?: IntWithAggregatesFilter<"Document"> | number
     uploadedAt?: DateTimeWithAggregatesFilter<"Document"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Document"> | Date | string
+    uploadedById?: StringWithAggregatesFilter<"Document"> | string
     updatedById?: StringNullableWithAggregatesFilter<"Document"> | string | null
   }
 
@@ -15810,7 +19310,7 @@ export namespace Prisma {
     authorId?: StringFilter<"Customization"> | string
     author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     franchises?: FranchiseCustomizationListRelationFilter
-    documents?: DocumentListRelationFilter
+    documentLinks?: CustomizationDocumentListRelationFilter
   }
 
   export type CustomizationOrderByWithRelationInput = {
@@ -15823,7 +19323,7 @@ export namespace Prisma {
     authorId?: SortOrder
     author?: AnalystOrderByWithRelationInput
     franchises?: FranchiseCustomizationOrderByRelationAggregateInput
-    documents?: DocumentOrderByRelationAggregateInput
+    documentLinks?: CustomizationDocumentOrderByRelationAggregateInput
   }
 
   export type CustomizationWhereUniqueInput = Prisma.AtLeast<{
@@ -15839,7 +19339,7 @@ export namespace Prisma {
     authorId?: StringFilter<"Customization"> | string
     author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     franchises?: FranchiseCustomizationListRelationFilter
-    documents?: DocumentListRelationFilter
+    documentLinks?: CustomizationDocumentListRelationFilter
   }, "id">
 
   export type CustomizationOrderByWithAggregationInput = {
@@ -15866,6 +19366,55 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Customization"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Customization"> | Date | string
     authorId?: StringWithAggregatesFilter<"Customization"> | string
+  }
+
+  export type CustomizationDocumentWhereInput = {
+    AND?: CustomizationDocumentWhereInput | CustomizationDocumentWhereInput[]
+    OR?: CustomizationDocumentWhereInput[]
+    NOT?: CustomizationDocumentWhereInput | CustomizationDocumentWhereInput[]
+    customizationId?: StringFilter<"CustomizationDocument"> | string
+    documentId?: StringFilter<"CustomizationDocument"> | string
+    linkedAt?: DateTimeFilter<"CustomizationDocument"> | Date | string
+    customization?: XOR<CustomizationScalarRelationFilter, CustomizationWhereInput>
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }
+
+  export type CustomizationDocumentOrderByWithRelationInput = {
+    customizationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+    customization?: CustomizationOrderByWithRelationInput
+    document?: DocumentOrderByWithRelationInput
+  }
+
+  export type CustomizationDocumentWhereUniqueInput = Prisma.AtLeast<{
+    customizationId_documentId?: CustomizationDocumentCustomizationIdDocumentIdCompoundUniqueInput
+    AND?: CustomizationDocumentWhereInput | CustomizationDocumentWhereInput[]
+    OR?: CustomizationDocumentWhereInput[]
+    NOT?: CustomizationDocumentWhereInput | CustomizationDocumentWhereInput[]
+    customizationId?: StringFilter<"CustomizationDocument"> | string
+    documentId?: StringFilter<"CustomizationDocument"> | string
+    linkedAt?: DateTimeFilter<"CustomizationDocument"> | Date | string
+    customization?: XOR<CustomizationScalarRelationFilter, CustomizationWhereInput>
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }, "customizationId_documentId">
+
+  export type CustomizationDocumentOrderByWithAggregationInput = {
+    customizationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+    _count?: CustomizationDocumentCountOrderByAggregateInput
+    _max?: CustomizationDocumentMaxOrderByAggregateInput
+    _min?: CustomizationDocumentMinOrderByAggregateInput
+  }
+
+  export type CustomizationDocumentScalarWhereWithAggregatesInput = {
+    AND?: CustomizationDocumentScalarWhereWithAggregatesInput | CustomizationDocumentScalarWhereWithAggregatesInput[]
+    OR?: CustomizationDocumentScalarWhereWithAggregatesInput[]
+    NOT?: CustomizationDocumentScalarWhereWithAggregatesInput | CustomizationDocumentScalarWhereWithAggregatesInput[]
+    customizationId?: StringWithAggregatesFilter<"CustomizationDocument"> | string
+    documentId?: StringWithAggregatesFilter<"CustomizationDocument"> | string
+    linkedAt?: DateTimeWithAggregatesFilter<"CustomizationDocument"> | Date | string
   }
 
   export type FranchiseCustomizationWhereInput = {
@@ -15948,7 +19497,7 @@ export namespace Prisma {
     authorId?: StringFilter<"Integration"> | string
     author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     franchises?: FranchiseIntegrationListRelationFilter
-    documents?: DocumentListRelationFilter
+    documentLinks?: IntegrationDocumentListRelationFilter
   }
 
   export type IntegrationOrderByWithRelationInput = {
@@ -15960,7 +19509,7 @@ export namespace Prisma {
     authorId?: SortOrder
     author?: AnalystOrderByWithRelationInput
     franchises?: FranchiseIntegrationOrderByRelationAggregateInput
-    documents?: DocumentOrderByRelationAggregateInput
+    documentLinks?: IntegrationDocumentOrderByRelationAggregateInput
   }
 
   export type IntegrationWhereUniqueInput = Prisma.AtLeast<{
@@ -15975,7 +19524,7 @@ export namespace Prisma {
     authorId?: StringFilter<"Integration"> | string
     author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     franchises?: FranchiseIntegrationListRelationFilter
-    documents?: DocumentListRelationFilter
+    documentLinks?: IntegrationDocumentListRelationFilter
   }, "id">
 
   export type IntegrationOrderByWithAggregationInput = {
@@ -16000,6 +19549,55 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Integration"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Integration"> | Date | string
     authorId?: StringWithAggregatesFilter<"Integration"> | string
+  }
+
+  export type IntegrationDocumentWhereInput = {
+    AND?: IntegrationDocumentWhereInput | IntegrationDocumentWhereInput[]
+    OR?: IntegrationDocumentWhereInput[]
+    NOT?: IntegrationDocumentWhereInput | IntegrationDocumentWhereInput[]
+    integrationId?: StringFilter<"IntegrationDocument"> | string
+    documentId?: StringFilter<"IntegrationDocument"> | string
+    linkedAt?: DateTimeFilter<"IntegrationDocument"> | Date | string
+    integration?: XOR<IntegrationScalarRelationFilter, IntegrationWhereInput>
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }
+
+  export type IntegrationDocumentOrderByWithRelationInput = {
+    integrationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+    integration?: IntegrationOrderByWithRelationInput
+    document?: DocumentOrderByWithRelationInput
+  }
+
+  export type IntegrationDocumentWhereUniqueInput = Prisma.AtLeast<{
+    integrationId_documentId?: IntegrationDocumentIntegrationIdDocumentIdCompoundUniqueInput
+    AND?: IntegrationDocumentWhereInput | IntegrationDocumentWhereInput[]
+    OR?: IntegrationDocumentWhereInput[]
+    NOT?: IntegrationDocumentWhereInput | IntegrationDocumentWhereInput[]
+    integrationId?: StringFilter<"IntegrationDocument"> | string
+    documentId?: StringFilter<"IntegrationDocument"> | string
+    linkedAt?: DateTimeFilter<"IntegrationDocument"> | Date | string
+    integration?: XOR<IntegrationScalarRelationFilter, IntegrationWhereInput>
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }, "integrationId_documentId">
+
+  export type IntegrationDocumentOrderByWithAggregationInput = {
+    integrationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+    _count?: IntegrationDocumentCountOrderByAggregateInput
+    _max?: IntegrationDocumentMaxOrderByAggregateInput
+    _min?: IntegrationDocumentMinOrderByAggregateInput
+  }
+
+  export type IntegrationDocumentScalarWhereWithAggregatesInput = {
+    AND?: IntegrationDocumentScalarWhereWithAggregatesInput | IntegrationDocumentScalarWhereWithAggregatesInput[]
+    OR?: IntegrationDocumentScalarWhereWithAggregatesInput[]
+    NOT?: IntegrationDocumentScalarWhereWithAggregatesInput | IntegrationDocumentScalarWhereWithAggregatesInput[]
+    integrationId?: StringWithAggregatesFilter<"IntegrationDocument"> | string
+    documentId?: StringWithAggregatesFilter<"IntegrationDocument"> | string
+    linkedAt?: DateTimeWithAggregatesFilter<"IntegrationDocument"> | Date | string
   }
 
   export type FranchiseIntegrationWhereInput = {
@@ -16145,6 +19743,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
@@ -16165,6 +19764,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -16185,6 +19785,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
@@ -16205,6 +19806,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -16257,7 +19859,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
@@ -16274,7 +19875,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
@@ -16291,7 +19891,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
@@ -16308,7 +19907,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -16515,7 +20113,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedRulesInput
     franchise: FranchiseCreateNestedOneWithoutRulesInput
-    documents?: DocumentCreateNestedManyWithoutRuleInput
+    documentLinks?: RuleDocumentCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleUncheckedCreateInput = {
@@ -16527,7 +20125,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     updatedById?: string | null
-    documents?: DocumentUncheckedCreateNestedManyWithoutRuleInput
+    documentLinks?: RuleDocumentUncheckedCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleUpdateInput = {
@@ -16539,7 +20137,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedRulesNestedInput
     franchise?: FranchiseUpdateOneRequiredWithoutRulesNestedInput
-    documents?: DocumentUpdateManyWithoutRuleNestedInput
+    documentLinks?: RuleDocumentUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleUncheckedUpdateInput = {
@@ -16551,7 +20149,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    documents?: DocumentUncheckedUpdateManyWithoutRuleNestedInput
+    documentLinks?: RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleCreateManyInput = {
@@ -16585,74 +20183,117 @@ export namespace Prisma {
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type RuleDocumentCreateInput = {
+    linkedAt?: Date | string
+    rule: BusinessRuleCreateNestedOneWithoutDocumentLinksInput
+    document: DocumentCreateNestedOneWithoutRuleLinksInput
+  }
+
+  export type RuleDocumentUncheckedCreateInput = {
+    ruleId: string
+    documentId: string
+    linkedAt?: Date | string
+  }
+
+  export type RuleDocumentUpdateInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rule?: BusinessRuleUpdateOneRequiredWithoutDocumentLinksNestedInput
+    document?: DocumentUpdateOneRequiredWithoutRuleLinksNestedInput
+  }
+
+  export type RuleDocumentUncheckedUpdateInput = {
+    ruleId?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RuleDocumentCreateManyInput = {
+    ruleId: string
+    documentId: string
+    linkedAt?: Date | string
+  }
+
+  export type RuleDocumentUpdateManyMutationInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RuleDocumentUncheckedUpdateManyInput = {
+    ruleId?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type DocumentCreateInput = {
     id?: string
     filePath: string
+    nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
+    uploadedBy: AnalystCreateNestedOneWithoutUploadedDocumentsInput
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedDocumentsInput
-    franchise: FranchiseCreateNestedOneWithoutDocumentsInput
-    rule?: BusinessRuleCreateNestedOneWithoutDocumentsInput
-    customization?: CustomizationCreateNestedOneWithoutDocumentsInput
-    integration?: IntegrationCreateNestedOneWithoutDocumentsInput
+    ruleLinks?: RuleDocumentCreateNestedManyWithoutDocumentInput
+    customizationLinks?: CustomizationDocumentCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUncheckedCreateInput = {
     id?: string
-    franchiseId: string
-    ruleId?: string | null
-    customizationId?: string | null
-    integrationId?: string | null
     filePath: string
+    nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
+    uploadedById: string
     updatedById?: string | null
+    ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
+    customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedBy?: AnalystUpdateOneRequiredWithoutUploadedDocumentsNestedInput
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedDocumentsNestedInput
-    franchise?: FranchiseUpdateOneRequiredWithoutDocumentsNestedInput
-    rule?: BusinessRuleUpdateOneWithoutDocumentsNestedInput
-    customization?: CustomizationUpdateOneWithoutDocumentsNestedInput
-    integration?: IntegrationUpdateOneWithoutDocumentsNestedInput
+    ruleLinks?: RuleDocumentUpdateManyWithoutDocumentNestedInput
+    customizationLinks?: CustomizationDocumentUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
     filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedById?: StringFieldUpdateOperationsInput | string
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+    customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentCreateManyInput = {
     id?: string
-    franchiseId: string
-    ruleId?: string | null
-    customizationId?: string | null
-    integrationId?: string | null
     filePath: string
+    nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
+    uploadedById: string
     updatedById?: string | null
   }
 
   export type DocumentUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16660,14 +20301,12 @@ export namespace Prisma {
 
   export type DocumentUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
     filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedById?: StringFieldUpdateOperationsInput | string
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -16680,7 +20319,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     author?: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
     franchises?: FranchiseCustomizationCreateNestedManyWithoutCustomizationInput
-    documents?: DocumentCreateNestedManyWithoutCustomizationInput
+    documentLinks?: CustomizationDocumentCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationUncheckedCreateInput = {
@@ -16692,7 +20331,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     authorId?: string
     franchises?: FranchiseCustomizationUncheckedCreateNestedManyWithoutCustomizationInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutCustomizationInput
+    documentLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationUpdateInput = {
@@ -16704,7 +20343,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     author?: AnalystUpdateOneRequiredWithoutCreatedCustomizationsNestedInput
     franchises?: FranchiseCustomizationUpdateManyWithoutCustomizationNestedInput
-    documents?: DocumentUpdateManyWithoutCustomizationNestedInput
+    documentLinks?: CustomizationDocumentUpdateManyWithoutCustomizationNestedInput
   }
 
   export type CustomizationUncheckedUpdateInput = {
@@ -16716,7 +20355,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorId?: StringFieldUpdateOperationsInput | string
     franchises?: FranchiseCustomizationUncheckedUpdateManyWithoutCustomizationNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutCustomizationNestedInput
+    documentLinks?: CustomizationDocumentUncheckedUpdateManyWithoutCustomizationNestedInput
   }
 
   export type CustomizationCreateManyInput = {
@@ -16746,6 +20385,46 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CustomizationDocumentCreateInput = {
+    linkedAt?: Date | string
+    customization: CustomizationCreateNestedOneWithoutDocumentLinksInput
+    document: DocumentCreateNestedOneWithoutCustomizationLinksInput
+  }
+
+  export type CustomizationDocumentUncheckedCreateInput = {
+    customizationId: string
+    documentId: string
+    linkedAt?: Date | string
+  }
+
+  export type CustomizationDocumentUpdateInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customization?: CustomizationUpdateOneRequiredWithoutDocumentLinksNestedInput
+    document?: DocumentUpdateOneRequiredWithoutCustomizationLinksNestedInput
+  }
+
+  export type CustomizationDocumentUncheckedUpdateInput = {
+    customizationId?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomizationDocumentCreateManyInput = {
+    customizationId: string
+    documentId: string
+    linkedAt?: Date | string
+  }
+
+  export type CustomizationDocumentUpdateManyMutationInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomizationDocumentUncheckedUpdateManyInput = {
+    customizationId?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseCustomizationCreateInput = {
@@ -16824,7 +20503,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     author?: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
     franchises?: FranchiseIntegrationCreateNestedManyWithoutIntegrationInput
-    documents?: DocumentCreateNestedManyWithoutIntegrationInput
+    documentLinks?: IntegrationDocumentCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationUncheckedCreateInput = {
@@ -16835,7 +20514,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     authorId?: string
     franchises?: FranchiseIntegrationUncheckedCreateNestedManyWithoutIntegrationInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutIntegrationInput
+    documentLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationUpdateInput = {
@@ -16846,7 +20525,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     author?: AnalystUpdateOneRequiredWithoutCreatedIntegrationsNestedInput
     franchises?: FranchiseIntegrationUpdateManyWithoutIntegrationNestedInput
-    documents?: DocumentUpdateManyWithoutIntegrationNestedInput
+    documentLinks?: IntegrationDocumentUpdateManyWithoutIntegrationNestedInput
   }
 
   export type IntegrationUncheckedUpdateInput = {
@@ -16857,7 +20536,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorId?: StringFieldUpdateOperationsInput | string
     franchises?: FranchiseIntegrationUncheckedUpdateManyWithoutIntegrationNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutIntegrationNestedInput
+    documentLinks?: IntegrationDocumentUncheckedUpdateManyWithoutIntegrationNestedInput
   }
 
   export type IntegrationCreateManyInput = {
@@ -16884,6 +20563,46 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type IntegrationDocumentCreateInput = {
+    linkedAt?: Date | string
+    integration: IntegrationCreateNestedOneWithoutDocumentLinksInput
+    document: DocumentCreateNestedOneWithoutIntegrationLinksInput
+  }
+
+  export type IntegrationDocumentUncheckedCreateInput = {
+    integrationId: string
+    documentId: string
+    linkedAt?: Date | string
+  }
+
+  export type IntegrationDocumentUpdateInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    integration?: IntegrationUpdateOneRequiredWithoutDocumentLinksNestedInput
+    document?: DocumentUpdateOneRequiredWithoutIntegrationLinksNestedInput
+  }
+
+  export type IntegrationDocumentUncheckedUpdateInput = {
+    integrationId?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationDocumentCreateManyInput = {
+    integrationId: string
+    documentId: string
+    linkedAt?: Date | string
+  }
+
+  export type IntegrationDocumentUpdateManyMutationInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationDocumentUncheckedUpdateManyInput = {
+    integrationId?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseIntegrationCreateInput = {
@@ -17065,6 +20784,12 @@ export namespace Prisma {
     none?: FranchiseNoteWhereInput
   }
 
+  export type DocumentListRelationFilter = {
+    every?: DocumentWhereInput
+    some?: DocumentWhereInput
+    none?: DocumentWhereInput
+  }
+
   export type FranchiseListRelationFilter = {
     every?: FranchiseWhereInput
     some?: FranchiseWhereInput
@@ -17081,12 +20806,6 @@ export namespace Prisma {
     every?: BusinessRuleWhereInput
     some?: BusinessRuleWhereInput
     none?: BusinessRuleWhereInput
-  }
-
-  export type DocumentListRelationFilter = {
-    every?: DocumentWhereInput
-    some?: DocumentWhereInput
-    none?: DocumentWhereInput
   }
 
   export type CustomizationListRelationFilter = {
@@ -17109,6 +20828,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type DocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type FranchiseOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -17118,10 +20841,6 @@ export namespace Prisma {
   }
 
   export type BusinessRuleOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type DocumentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -17416,6 +21135,16 @@ export namespace Prisma {
     updatedById?: SortOrder
   }
 
+  export type RuleDocumentListRelationFilter = {
+    every?: RuleDocumentWhereInput
+    some?: RuleDocumentWhereInput
+    none?: RuleDocumentWhereInput
+  }
+
+  export type RuleDocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type BusinessRuleCountOrderByAggregateInput = {
     id?: SortOrder
     franchiseId?: SortOrder
@@ -17449,6 +21178,39 @@ export namespace Prisma {
     updatedById?: SortOrder
   }
 
+  export type BusinessRuleScalarRelationFilter = {
+    is?: BusinessRuleWhereInput
+    isNot?: BusinessRuleWhereInput
+  }
+
+  export type DocumentScalarRelationFilter = {
+    is?: DocumentWhereInput
+    isNot?: DocumentWhereInput
+  }
+
+  export type RuleDocumentRuleIdDocumentIdCompoundUniqueInput = {
+    ruleId: string
+    documentId: string
+  }
+
+  export type RuleDocumentCountOrderByAggregateInput = {
+    ruleId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+  }
+
+  export type RuleDocumentMaxOrderByAggregateInput = {
+    ruleId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+  }
+
+  export type RuleDocumentMinOrderByAggregateInput = {
+    ruleId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -17460,31 +21222,34 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type BusinessRuleNullableScalarRelationFilter = {
-    is?: BusinessRuleWhereInput | null
-    isNot?: BusinessRuleWhereInput | null
+  export type CustomizationDocumentListRelationFilter = {
+    every?: CustomizationDocumentWhereInput
+    some?: CustomizationDocumentWhereInput
+    none?: CustomizationDocumentWhereInput
   }
 
-  export type CustomizationNullableScalarRelationFilter = {
-    is?: CustomizationWhereInput | null
-    isNot?: CustomizationWhereInput | null
+  export type IntegrationDocumentListRelationFilter = {
+    every?: IntegrationDocumentWhereInput
+    some?: IntegrationDocumentWhereInput
+    none?: IntegrationDocumentWhereInput
   }
 
-  export type IntegrationNullableScalarRelationFilter = {
-    is?: IntegrationWhereInput | null
-    isNot?: IntegrationWhereInput | null
+  export type CustomizationDocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type IntegrationDocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type DocumentCountOrderByAggregateInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
-    ruleId?: SortOrder
-    customizationId?: SortOrder
-    integrationId?: SortOrder
     filePath?: SortOrder
+    nameFile?: SortOrder
     version?: SortOrder
     uploadedAt?: SortOrder
     updatedAt?: SortOrder
+    uploadedById?: SortOrder
     updatedById?: SortOrder
   }
 
@@ -17494,27 +21259,23 @@ export namespace Prisma {
 
   export type DocumentMaxOrderByAggregateInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
-    ruleId?: SortOrder
-    customizationId?: SortOrder
-    integrationId?: SortOrder
     filePath?: SortOrder
+    nameFile?: SortOrder
     version?: SortOrder
     uploadedAt?: SortOrder
     updatedAt?: SortOrder
+    uploadedById?: SortOrder
     updatedById?: SortOrder
   }
 
   export type DocumentMinOrderByAggregateInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
-    ruleId?: SortOrder
-    customizationId?: SortOrder
-    integrationId?: SortOrder
     filePath?: SortOrder
+    nameFile?: SortOrder
     version?: SortOrder
     uploadedAt?: SortOrder
     updatedAt?: SortOrder
+    uploadedById?: SortOrder
     updatedById?: SortOrder
   }
 
@@ -17571,6 +21332,29 @@ export namespace Prisma {
   export type CustomizationScalarRelationFilter = {
     is?: CustomizationWhereInput
     isNot?: CustomizationWhereInput
+  }
+
+  export type CustomizationDocumentCustomizationIdDocumentIdCompoundUniqueInput = {
+    customizationId: string
+    documentId: string
+  }
+
+  export type CustomizationDocumentCountOrderByAggregateInput = {
+    customizationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+  }
+
+  export type CustomizationDocumentMaxOrderByAggregateInput = {
+    customizationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+  }
+
+  export type CustomizationDocumentMinOrderByAggregateInput = {
+    customizationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
   }
 
   export type FranchiseCustomizationCountOrderByAggregateInput = {
@@ -17633,6 +21417,29 @@ export namespace Prisma {
   export type IntegrationScalarRelationFilter = {
     is?: IntegrationWhereInput
     isNot?: IntegrationWhereInput
+  }
+
+  export type IntegrationDocumentIntegrationIdDocumentIdCompoundUniqueInput = {
+    integrationId: string
+    documentId: string
+  }
+
+  export type IntegrationDocumentCountOrderByAggregateInput = {
+    integrationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+  }
+
+  export type IntegrationDocumentMaxOrderByAggregateInput = {
+    integrationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
+  }
+
+  export type IntegrationDocumentMinOrderByAggregateInput = {
+    integrationId?: SortOrder
+    documentId?: SortOrder
+    linkedAt?: SortOrder
   }
 
   export type FranchiseIntegrationCountOrderByAggregateInput = {
@@ -17713,6 +21520,13 @@ export namespace Prisma {
     connect?: FranchiseNoteWhereUniqueInput | FranchiseNoteWhereUniqueInput[]
   }
 
+  export type DocumentCreateNestedManyWithoutUploadedByInput = {
+    create?: XOR<DocumentCreateWithoutUploadedByInput, DocumentUncheckedCreateWithoutUploadedByInput> | DocumentCreateWithoutUploadedByInput[] | DocumentUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: DocumentCreateOrConnectWithoutUploadedByInput | DocumentCreateOrConnectWithoutUploadedByInput[]
+    createMany?: DocumentCreateManyUploadedByInputEnvelope
+    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+  }
+
   export type FranchiseCreateNestedManyWithoutLastUpdatedByInput = {
     create?: XOR<FranchiseCreateWithoutLastUpdatedByInput, FranchiseUncheckedCreateWithoutLastUpdatedByInput> | FranchiseCreateWithoutLastUpdatedByInput[] | FranchiseUncheckedCreateWithoutLastUpdatedByInput[]
     connectOrCreate?: FranchiseCreateOrConnectWithoutLastUpdatedByInput | FranchiseCreateOrConnectWithoutLastUpdatedByInput[]
@@ -17774,6 +21588,13 @@ export namespace Prisma {
     connectOrCreate?: FranchiseNoteCreateOrConnectWithoutAuthorInput | FranchiseNoteCreateOrConnectWithoutAuthorInput[]
     createMany?: FranchiseNoteCreateManyAuthorInputEnvelope
     connect?: FranchiseNoteWhereUniqueInput | FranchiseNoteWhereUniqueInput[]
+  }
+
+  export type DocumentUncheckedCreateNestedManyWithoutUploadedByInput = {
+    create?: XOR<DocumentCreateWithoutUploadedByInput, DocumentUncheckedCreateWithoutUploadedByInput> | DocumentCreateWithoutUploadedByInput[] | DocumentUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: DocumentCreateOrConnectWithoutUploadedByInput | DocumentCreateOrConnectWithoutUploadedByInput[]
+    createMany?: DocumentCreateManyUploadedByInputEnvelope
+    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
   }
 
   export type FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput = {
@@ -17874,6 +21695,20 @@ export namespace Prisma {
     update?: FranchiseNoteUpdateWithWhereUniqueWithoutAuthorInput | FranchiseNoteUpdateWithWhereUniqueWithoutAuthorInput[]
     updateMany?: FranchiseNoteUpdateManyWithWhereWithoutAuthorInput | FranchiseNoteUpdateManyWithWhereWithoutAuthorInput[]
     deleteMany?: FranchiseNoteScalarWhereInput | FranchiseNoteScalarWhereInput[]
+  }
+
+  export type DocumentUpdateManyWithoutUploadedByNestedInput = {
+    create?: XOR<DocumentCreateWithoutUploadedByInput, DocumentUncheckedCreateWithoutUploadedByInput> | DocumentCreateWithoutUploadedByInput[] | DocumentUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: DocumentCreateOrConnectWithoutUploadedByInput | DocumentCreateOrConnectWithoutUploadedByInput[]
+    upsert?: DocumentUpsertWithWhereUniqueWithoutUploadedByInput | DocumentUpsertWithWhereUniqueWithoutUploadedByInput[]
+    createMany?: DocumentCreateManyUploadedByInputEnvelope
+    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+    update?: DocumentUpdateWithWhereUniqueWithoutUploadedByInput | DocumentUpdateWithWhereUniqueWithoutUploadedByInput[]
+    updateMany?: DocumentUpdateManyWithWhereWithoutUploadedByInput | DocumentUpdateManyWithWhereWithoutUploadedByInput[]
+    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
   }
 
   export type FranchiseUpdateManyWithoutLastUpdatedByNestedInput = {
@@ -18002,6 +21837,20 @@ export namespace Prisma {
     deleteMany?: FranchiseNoteScalarWhereInput | FranchiseNoteScalarWhereInput[]
   }
 
+  export type DocumentUncheckedUpdateManyWithoutUploadedByNestedInput = {
+    create?: XOR<DocumentCreateWithoutUploadedByInput, DocumentUncheckedCreateWithoutUploadedByInput> | DocumentCreateWithoutUploadedByInput[] | DocumentUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: DocumentCreateOrConnectWithoutUploadedByInput | DocumentCreateOrConnectWithoutUploadedByInput[]
+    upsert?: DocumentUpsertWithWhereUniqueWithoutUploadedByInput | DocumentUpsertWithWhereUniqueWithoutUploadedByInput[]
+    createMany?: DocumentCreateManyUploadedByInputEnvelope
+    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+    update?: DocumentUpdateWithWhereUniqueWithoutUploadedByInput | DocumentUpdateWithWhereUniqueWithoutUploadedByInput[]
+    updateMany?: DocumentUpdateManyWithWhereWithoutUploadedByInput | DocumentUpdateManyWithWhereWithoutUploadedByInput[]
+    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
+  }
+
   export type FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput = {
     create?: XOR<FranchiseCreateWithoutLastUpdatedByInput, FranchiseUncheckedCreateWithoutLastUpdatedByInput> | FranchiseCreateWithoutLastUpdatedByInput[] | FranchiseUncheckedCreateWithoutLastUpdatedByInput[]
     connectOrCreate?: FranchiseCreateOrConnectWithoutLastUpdatedByInput | FranchiseCreateOrConnectWithoutLastUpdatedByInput[]
@@ -18113,13 +21962,6 @@ export namespace Prisma {
     connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
   }
 
-  export type DocumentCreateNestedManyWithoutFranchiseInput = {
-    create?: XOR<DocumentCreateWithoutFranchiseInput, DocumentUncheckedCreateWithoutFranchiseInput> | DocumentCreateWithoutFranchiseInput[] | DocumentUncheckedCreateWithoutFranchiseInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutFranchiseInput | DocumentCreateOrConnectWithoutFranchiseInput[]
-    createMany?: DocumentCreateManyFranchiseInputEnvelope
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-  }
-
   export type FranchiseCustomizationCreateNestedManyWithoutFranchiseInput = {
     create?: XOR<FranchiseCustomizationCreateWithoutFranchiseInput, FranchiseCustomizationUncheckedCreateWithoutFranchiseInput> | FranchiseCustomizationCreateWithoutFranchiseInput[] | FranchiseCustomizationUncheckedCreateWithoutFranchiseInput[]
     connectOrCreate?: FranchiseCustomizationCreateOrConnectWithoutFranchiseInput | FranchiseCustomizationCreateOrConnectWithoutFranchiseInput[]
@@ -18160,13 +22002,6 @@ export namespace Prisma {
     connectOrCreate?: BusinessRuleCreateOrConnectWithoutFranchiseInput | BusinessRuleCreateOrConnectWithoutFranchiseInput[]
     createMany?: BusinessRuleCreateManyFranchiseInputEnvelope
     connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-  }
-
-  export type DocumentUncheckedCreateNestedManyWithoutFranchiseInput = {
-    create?: XOR<DocumentCreateWithoutFranchiseInput, DocumentUncheckedCreateWithoutFranchiseInput> | DocumentCreateWithoutFranchiseInput[] | DocumentUncheckedCreateWithoutFranchiseInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutFranchiseInput | DocumentCreateOrConnectWithoutFranchiseInput[]
-    createMany?: DocumentCreateManyFranchiseInputEnvelope
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
   }
 
   export type FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput = {
@@ -18240,20 +22075,6 @@ export namespace Prisma {
     update?: BusinessRuleUpdateWithWhereUniqueWithoutFranchiseInput | BusinessRuleUpdateWithWhereUniqueWithoutFranchiseInput[]
     updateMany?: BusinessRuleUpdateManyWithWhereWithoutFranchiseInput | BusinessRuleUpdateManyWithWhereWithoutFranchiseInput[]
     deleteMany?: BusinessRuleScalarWhereInput | BusinessRuleScalarWhereInput[]
-  }
-
-  export type DocumentUpdateManyWithoutFranchiseNestedInput = {
-    create?: XOR<DocumentCreateWithoutFranchiseInput, DocumentUncheckedCreateWithoutFranchiseInput> | DocumentCreateWithoutFranchiseInput[] | DocumentUncheckedCreateWithoutFranchiseInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutFranchiseInput | DocumentCreateOrConnectWithoutFranchiseInput[]
-    upsert?: DocumentUpsertWithWhereUniqueWithoutFranchiseInput | DocumentUpsertWithWhereUniqueWithoutFranchiseInput[]
-    createMany?: DocumentCreateManyFranchiseInputEnvelope
-    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    update?: DocumentUpdateWithWhereUniqueWithoutFranchiseInput | DocumentUpdateWithWhereUniqueWithoutFranchiseInput[]
-    updateMany?: DocumentUpdateManyWithWhereWithoutFranchiseInput | DocumentUpdateManyWithWhereWithoutFranchiseInput[]
-    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
   }
 
   export type FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput = {
@@ -18342,20 +22163,6 @@ export namespace Prisma {
     update?: BusinessRuleUpdateWithWhereUniqueWithoutFranchiseInput | BusinessRuleUpdateWithWhereUniqueWithoutFranchiseInput[]
     updateMany?: BusinessRuleUpdateManyWithWhereWithoutFranchiseInput | BusinessRuleUpdateManyWithWhereWithoutFranchiseInput[]
     deleteMany?: BusinessRuleScalarWhereInput | BusinessRuleScalarWhereInput[]
-  }
-
-  export type DocumentUncheckedUpdateManyWithoutFranchiseNestedInput = {
-    create?: XOR<DocumentCreateWithoutFranchiseInput, DocumentUncheckedCreateWithoutFranchiseInput> | DocumentCreateWithoutFranchiseInput[] | DocumentUncheckedCreateWithoutFranchiseInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutFranchiseInput | DocumentCreateOrConnectWithoutFranchiseInput[]
-    upsert?: DocumentUpsertWithWhereUniqueWithoutFranchiseInput | DocumentUpsertWithWhereUniqueWithoutFranchiseInput[]
-    createMany?: DocumentCreateManyFranchiseInputEnvelope
-    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    update?: DocumentUpdateWithWhereUniqueWithoutFranchiseInput | DocumentUpdateWithWhereUniqueWithoutFranchiseInput[]
-    updateMany?: DocumentUpdateManyWithWhereWithoutFranchiseInput | DocumentUpdateManyWithWhereWithoutFranchiseInput[]
-    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
   }
 
   export type FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput = {
@@ -18490,18 +22297,18 @@ export namespace Prisma {
     connect?: FranchiseWhereUniqueInput
   }
 
-  export type DocumentCreateNestedManyWithoutRuleInput = {
-    create?: XOR<DocumentCreateWithoutRuleInput, DocumentUncheckedCreateWithoutRuleInput> | DocumentCreateWithoutRuleInput[] | DocumentUncheckedCreateWithoutRuleInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutRuleInput | DocumentCreateOrConnectWithoutRuleInput[]
-    createMany?: DocumentCreateManyRuleInputEnvelope
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+  export type RuleDocumentCreateNestedManyWithoutRuleInput = {
+    create?: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput> | RuleDocumentCreateWithoutRuleInput[] | RuleDocumentUncheckedCreateWithoutRuleInput[]
+    connectOrCreate?: RuleDocumentCreateOrConnectWithoutRuleInput | RuleDocumentCreateOrConnectWithoutRuleInput[]
+    createMany?: RuleDocumentCreateManyRuleInputEnvelope
+    connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
   }
 
-  export type DocumentUncheckedCreateNestedManyWithoutRuleInput = {
-    create?: XOR<DocumentCreateWithoutRuleInput, DocumentUncheckedCreateWithoutRuleInput> | DocumentCreateWithoutRuleInput[] | DocumentUncheckedCreateWithoutRuleInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutRuleInput | DocumentCreateOrConnectWithoutRuleInput[]
-    createMany?: DocumentCreateManyRuleInputEnvelope
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+  export type RuleDocumentUncheckedCreateNestedManyWithoutRuleInput = {
+    create?: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput> | RuleDocumentCreateWithoutRuleInput[] | RuleDocumentUncheckedCreateWithoutRuleInput[]
+    connectOrCreate?: RuleDocumentCreateOrConnectWithoutRuleInput | RuleDocumentCreateOrConnectWithoutRuleInput[]
+    createMany?: RuleDocumentCreateManyRuleInputEnvelope
+    connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
   }
 
   export type AnalystUpdateOneWithoutUpdatedRulesNestedInput = {
@@ -18522,32 +22329,66 @@ export namespace Prisma {
     update?: XOR<XOR<FranchiseUpdateToOneWithWhereWithoutRulesInput, FranchiseUpdateWithoutRulesInput>, FranchiseUncheckedUpdateWithoutRulesInput>
   }
 
-  export type DocumentUpdateManyWithoutRuleNestedInput = {
-    create?: XOR<DocumentCreateWithoutRuleInput, DocumentUncheckedCreateWithoutRuleInput> | DocumentCreateWithoutRuleInput[] | DocumentUncheckedCreateWithoutRuleInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutRuleInput | DocumentCreateOrConnectWithoutRuleInput[]
-    upsert?: DocumentUpsertWithWhereUniqueWithoutRuleInput | DocumentUpsertWithWhereUniqueWithoutRuleInput[]
-    createMany?: DocumentCreateManyRuleInputEnvelope
-    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    update?: DocumentUpdateWithWhereUniqueWithoutRuleInput | DocumentUpdateWithWhereUniqueWithoutRuleInput[]
-    updateMany?: DocumentUpdateManyWithWhereWithoutRuleInput | DocumentUpdateManyWithWhereWithoutRuleInput[]
-    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
+  export type RuleDocumentUpdateManyWithoutRuleNestedInput = {
+    create?: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput> | RuleDocumentCreateWithoutRuleInput[] | RuleDocumentUncheckedCreateWithoutRuleInput[]
+    connectOrCreate?: RuleDocumentCreateOrConnectWithoutRuleInput | RuleDocumentCreateOrConnectWithoutRuleInput[]
+    upsert?: RuleDocumentUpsertWithWhereUniqueWithoutRuleInput | RuleDocumentUpsertWithWhereUniqueWithoutRuleInput[]
+    createMany?: RuleDocumentCreateManyRuleInputEnvelope
+    set?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    disconnect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    delete?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    update?: RuleDocumentUpdateWithWhereUniqueWithoutRuleInput | RuleDocumentUpdateWithWhereUniqueWithoutRuleInput[]
+    updateMany?: RuleDocumentUpdateManyWithWhereWithoutRuleInput | RuleDocumentUpdateManyWithWhereWithoutRuleInput[]
+    deleteMany?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
   }
 
-  export type DocumentUncheckedUpdateManyWithoutRuleNestedInput = {
-    create?: XOR<DocumentCreateWithoutRuleInput, DocumentUncheckedCreateWithoutRuleInput> | DocumentCreateWithoutRuleInput[] | DocumentUncheckedCreateWithoutRuleInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutRuleInput | DocumentCreateOrConnectWithoutRuleInput[]
-    upsert?: DocumentUpsertWithWhereUniqueWithoutRuleInput | DocumentUpsertWithWhereUniqueWithoutRuleInput[]
-    createMany?: DocumentCreateManyRuleInputEnvelope
-    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    update?: DocumentUpdateWithWhereUniqueWithoutRuleInput | DocumentUpdateWithWhereUniqueWithoutRuleInput[]
-    updateMany?: DocumentUpdateManyWithWhereWithoutRuleInput | DocumentUpdateManyWithWhereWithoutRuleInput[]
-    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
+  export type RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput = {
+    create?: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput> | RuleDocumentCreateWithoutRuleInput[] | RuleDocumentUncheckedCreateWithoutRuleInput[]
+    connectOrCreate?: RuleDocumentCreateOrConnectWithoutRuleInput | RuleDocumentCreateOrConnectWithoutRuleInput[]
+    upsert?: RuleDocumentUpsertWithWhereUniqueWithoutRuleInput | RuleDocumentUpsertWithWhereUniqueWithoutRuleInput[]
+    createMany?: RuleDocumentCreateManyRuleInputEnvelope
+    set?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    disconnect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    delete?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    update?: RuleDocumentUpdateWithWhereUniqueWithoutRuleInput | RuleDocumentUpdateWithWhereUniqueWithoutRuleInput[]
+    updateMany?: RuleDocumentUpdateManyWithWhereWithoutRuleInput | RuleDocumentUpdateManyWithWhereWithoutRuleInput[]
+    deleteMany?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
+  }
+
+  export type BusinessRuleCreateNestedOneWithoutDocumentLinksInput = {
+    create?: XOR<BusinessRuleCreateWithoutDocumentLinksInput, BusinessRuleUncheckedCreateWithoutDocumentLinksInput>
+    connectOrCreate?: BusinessRuleCreateOrConnectWithoutDocumentLinksInput
+    connect?: BusinessRuleWhereUniqueInput
+  }
+
+  export type DocumentCreateNestedOneWithoutRuleLinksInput = {
+    create?: XOR<DocumentCreateWithoutRuleLinksInput, DocumentUncheckedCreateWithoutRuleLinksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutRuleLinksInput
+    connect?: DocumentWhereUniqueInput
+  }
+
+  export type BusinessRuleUpdateOneRequiredWithoutDocumentLinksNestedInput = {
+    create?: XOR<BusinessRuleCreateWithoutDocumentLinksInput, BusinessRuleUncheckedCreateWithoutDocumentLinksInput>
+    connectOrCreate?: BusinessRuleCreateOrConnectWithoutDocumentLinksInput
+    upsert?: BusinessRuleUpsertWithoutDocumentLinksInput
+    connect?: BusinessRuleWhereUniqueInput
+    update?: XOR<XOR<BusinessRuleUpdateToOneWithWhereWithoutDocumentLinksInput, BusinessRuleUpdateWithoutDocumentLinksInput>, BusinessRuleUncheckedUpdateWithoutDocumentLinksInput>
+  }
+
+  export type DocumentUpdateOneRequiredWithoutRuleLinksNestedInput = {
+    create?: XOR<DocumentCreateWithoutRuleLinksInput, DocumentUncheckedCreateWithoutRuleLinksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutRuleLinksInput
+    upsert?: DocumentUpsertWithoutRuleLinksInput
+    connect?: DocumentWhereUniqueInput
+    update?: XOR<XOR<DocumentUpdateToOneWithWhereWithoutRuleLinksInput, DocumentUpdateWithoutRuleLinksInput>, DocumentUncheckedUpdateWithoutRuleLinksInput>
+  }
+
+  export type AnalystCreateNestedOneWithoutUploadedDocumentsInput = {
+    create?: XOR<AnalystCreateWithoutUploadedDocumentsInput, AnalystUncheckedCreateWithoutUploadedDocumentsInput>
+    connectOrCreate?: AnalystCreateOrConnectWithoutUploadedDocumentsInput
+    connect?: AnalystWhereUniqueInput
   }
 
   export type AnalystCreateNestedOneWithoutUpdatedDocumentsInput = {
@@ -18556,28 +22397,46 @@ export namespace Prisma {
     connect?: AnalystWhereUniqueInput
   }
 
-  export type FranchiseCreateNestedOneWithoutDocumentsInput = {
-    create?: XOR<FranchiseCreateWithoutDocumentsInput, FranchiseUncheckedCreateWithoutDocumentsInput>
-    connectOrCreate?: FranchiseCreateOrConnectWithoutDocumentsInput
-    connect?: FranchiseWhereUniqueInput
+  export type RuleDocumentCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<RuleDocumentCreateWithoutDocumentInput, RuleDocumentUncheckedCreateWithoutDocumentInput> | RuleDocumentCreateWithoutDocumentInput[] | RuleDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: RuleDocumentCreateOrConnectWithoutDocumentInput | RuleDocumentCreateOrConnectWithoutDocumentInput[]
+    createMany?: RuleDocumentCreateManyDocumentInputEnvelope
+    connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
   }
 
-  export type BusinessRuleCreateNestedOneWithoutDocumentsInput = {
-    create?: XOR<BusinessRuleCreateWithoutDocumentsInput, BusinessRuleUncheckedCreateWithoutDocumentsInput>
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutDocumentsInput
-    connect?: BusinessRuleWhereUniqueInput
+  export type CustomizationDocumentCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<CustomizationDocumentCreateWithoutDocumentInput, CustomizationDocumentUncheckedCreateWithoutDocumentInput> | CustomizationDocumentCreateWithoutDocumentInput[] | CustomizationDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: CustomizationDocumentCreateOrConnectWithoutDocumentInput | CustomizationDocumentCreateOrConnectWithoutDocumentInput[]
+    createMany?: CustomizationDocumentCreateManyDocumentInputEnvelope
+    connect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
   }
 
-  export type CustomizationCreateNestedOneWithoutDocumentsInput = {
-    create?: XOR<CustomizationCreateWithoutDocumentsInput, CustomizationUncheckedCreateWithoutDocumentsInput>
-    connectOrCreate?: CustomizationCreateOrConnectWithoutDocumentsInput
-    connect?: CustomizationWhereUniqueInput
+  export type IntegrationDocumentCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<IntegrationDocumentCreateWithoutDocumentInput, IntegrationDocumentUncheckedCreateWithoutDocumentInput> | IntegrationDocumentCreateWithoutDocumentInput[] | IntegrationDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: IntegrationDocumentCreateOrConnectWithoutDocumentInput | IntegrationDocumentCreateOrConnectWithoutDocumentInput[]
+    createMany?: IntegrationDocumentCreateManyDocumentInputEnvelope
+    connect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
   }
 
-  export type IntegrationCreateNestedOneWithoutDocumentsInput = {
-    create?: XOR<IntegrationCreateWithoutDocumentsInput, IntegrationUncheckedCreateWithoutDocumentsInput>
-    connectOrCreate?: IntegrationCreateOrConnectWithoutDocumentsInput
-    connect?: IntegrationWhereUniqueInput
+  export type RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<RuleDocumentCreateWithoutDocumentInput, RuleDocumentUncheckedCreateWithoutDocumentInput> | RuleDocumentCreateWithoutDocumentInput[] | RuleDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: RuleDocumentCreateOrConnectWithoutDocumentInput | RuleDocumentCreateOrConnectWithoutDocumentInput[]
+    createMany?: RuleDocumentCreateManyDocumentInputEnvelope
+    connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+  }
+
+  export type CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<CustomizationDocumentCreateWithoutDocumentInput, CustomizationDocumentUncheckedCreateWithoutDocumentInput> | CustomizationDocumentCreateWithoutDocumentInput[] | CustomizationDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: CustomizationDocumentCreateOrConnectWithoutDocumentInput | CustomizationDocumentCreateOrConnectWithoutDocumentInput[]
+    createMany?: CustomizationDocumentCreateManyDocumentInputEnvelope
+    connect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+  }
+
+  export type IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<IntegrationDocumentCreateWithoutDocumentInput, IntegrationDocumentUncheckedCreateWithoutDocumentInput> | IntegrationDocumentCreateWithoutDocumentInput[] | IntegrationDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: IntegrationDocumentCreateOrConnectWithoutDocumentInput | IntegrationDocumentCreateOrConnectWithoutDocumentInput[]
+    createMany?: IntegrationDocumentCreateManyDocumentInputEnvelope
+    connect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -18586,6 +22445,14 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type AnalystUpdateOneRequiredWithoutUploadedDocumentsNestedInput = {
+    create?: XOR<AnalystCreateWithoutUploadedDocumentsInput, AnalystUncheckedCreateWithoutUploadedDocumentsInput>
+    connectOrCreate?: AnalystCreateOrConnectWithoutUploadedDocumentsInput
+    upsert?: AnalystUpsertWithoutUploadedDocumentsInput
+    connect?: AnalystWhereUniqueInput
+    update?: XOR<XOR<AnalystUpdateToOneWithWhereWithoutUploadedDocumentsInput, AnalystUpdateWithoutUploadedDocumentsInput>, AnalystUncheckedUpdateWithoutUploadedDocumentsInput>
   }
 
   export type AnalystUpdateOneWithoutUpdatedDocumentsNestedInput = {
@@ -18598,42 +22465,88 @@ export namespace Prisma {
     update?: XOR<XOR<AnalystUpdateToOneWithWhereWithoutUpdatedDocumentsInput, AnalystUpdateWithoutUpdatedDocumentsInput>, AnalystUncheckedUpdateWithoutUpdatedDocumentsInput>
   }
 
-  export type FranchiseUpdateOneRequiredWithoutDocumentsNestedInput = {
-    create?: XOR<FranchiseCreateWithoutDocumentsInput, FranchiseUncheckedCreateWithoutDocumentsInput>
-    connectOrCreate?: FranchiseCreateOrConnectWithoutDocumentsInput
-    upsert?: FranchiseUpsertWithoutDocumentsInput
-    connect?: FranchiseWhereUniqueInput
-    update?: XOR<XOR<FranchiseUpdateToOneWithWhereWithoutDocumentsInput, FranchiseUpdateWithoutDocumentsInput>, FranchiseUncheckedUpdateWithoutDocumentsInput>
+  export type RuleDocumentUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<RuleDocumentCreateWithoutDocumentInput, RuleDocumentUncheckedCreateWithoutDocumentInput> | RuleDocumentCreateWithoutDocumentInput[] | RuleDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: RuleDocumentCreateOrConnectWithoutDocumentInput | RuleDocumentCreateOrConnectWithoutDocumentInput[]
+    upsert?: RuleDocumentUpsertWithWhereUniqueWithoutDocumentInput | RuleDocumentUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: RuleDocumentCreateManyDocumentInputEnvelope
+    set?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    disconnect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    delete?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    update?: RuleDocumentUpdateWithWhereUniqueWithoutDocumentInput | RuleDocumentUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: RuleDocumentUpdateManyWithWhereWithoutDocumentInput | RuleDocumentUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
   }
 
-  export type BusinessRuleUpdateOneWithoutDocumentsNestedInput = {
-    create?: XOR<BusinessRuleCreateWithoutDocumentsInput, BusinessRuleUncheckedCreateWithoutDocumentsInput>
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutDocumentsInput
-    upsert?: BusinessRuleUpsertWithoutDocumentsInput
-    disconnect?: BusinessRuleWhereInput | boolean
-    delete?: BusinessRuleWhereInput | boolean
-    connect?: BusinessRuleWhereUniqueInput
-    update?: XOR<XOR<BusinessRuleUpdateToOneWithWhereWithoutDocumentsInput, BusinessRuleUpdateWithoutDocumentsInput>, BusinessRuleUncheckedUpdateWithoutDocumentsInput>
+  export type CustomizationDocumentUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<CustomizationDocumentCreateWithoutDocumentInput, CustomizationDocumentUncheckedCreateWithoutDocumentInput> | CustomizationDocumentCreateWithoutDocumentInput[] | CustomizationDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: CustomizationDocumentCreateOrConnectWithoutDocumentInput | CustomizationDocumentCreateOrConnectWithoutDocumentInput[]
+    upsert?: CustomizationDocumentUpsertWithWhereUniqueWithoutDocumentInput | CustomizationDocumentUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: CustomizationDocumentCreateManyDocumentInputEnvelope
+    set?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    disconnect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    delete?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    connect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    update?: CustomizationDocumentUpdateWithWhereUniqueWithoutDocumentInput | CustomizationDocumentUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: CustomizationDocumentUpdateManyWithWhereWithoutDocumentInput | CustomizationDocumentUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: CustomizationDocumentScalarWhereInput | CustomizationDocumentScalarWhereInput[]
   }
 
-  export type CustomizationUpdateOneWithoutDocumentsNestedInput = {
-    create?: XOR<CustomizationCreateWithoutDocumentsInput, CustomizationUncheckedCreateWithoutDocumentsInput>
-    connectOrCreate?: CustomizationCreateOrConnectWithoutDocumentsInput
-    upsert?: CustomizationUpsertWithoutDocumentsInput
-    disconnect?: CustomizationWhereInput | boolean
-    delete?: CustomizationWhereInput | boolean
-    connect?: CustomizationWhereUniqueInput
-    update?: XOR<XOR<CustomizationUpdateToOneWithWhereWithoutDocumentsInput, CustomizationUpdateWithoutDocumentsInput>, CustomizationUncheckedUpdateWithoutDocumentsInput>
+  export type IntegrationDocumentUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<IntegrationDocumentCreateWithoutDocumentInput, IntegrationDocumentUncheckedCreateWithoutDocumentInput> | IntegrationDocumentCreateWithoutDocumentInput[] | IntegrationDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: IntegrationDocumentCreateOrConnectWithoutDocumentInput | IntegrationDocumentCreateOrConnectWithoutDocumentInput[]
+    upsert?: IntegrationDocumentUpsertWithWhereUniqueWithoutDocumentInput | IntegrationDocumentUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: IntegrationDocumentCreateManyDocumentInputEnvelope
+    set?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    disconnect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    delete?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    connect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    update?: IntegrationDocumentUpdateWithWhereUniqueWithoutDocumentInput | IntegrationDocumentUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: IntegrationDocumentUpdateManyWithWhereWithoutDocumentInput | IntegrationDocumentUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: IntegrationDocumentScalarWhereInput | IntegrationDocumentScalarWhereInput[]
   }
 
-  export type IntegrationUpdateOneWithoutDocumentsNestedInput = {
-    create?: XOR<IntegrationCreateWithoutDocumentsInput, IntegrationUncheckedCreateWithoutDocumentsInput>
-    connectOrCreate?: IntegrationCreateOrConnectWithoutDocumentsInput
-    upsert?: IntegrationUpsertWithoutDocumentsInput
-    disconnect?: IntegrationWhereInput | boolean
-    delete?: IntegrationWhereInput | boolean
-    connect?: IntegrationWhereUniqueInput
-    update?: XOR<XOR<IntegrationUpdateToOneWithWhereWithoutDocumentsInput, IntegrationUpdateWithoutDocumentsInput>, IntegrationUncheckedUpdateWithoutDocumentsInput>
+  export type RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<RuleDocumentCreateWithoutDocumentInput, RuleDocumentUncheckedCreateWithoutDocumentInput> | RuleDocumentCreateWithoutDocumentInput[] | RuleDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: RuleDocumentCreateOrConnectWithoutDocumentInput | RuleDocumentCreateOrConnectWithoutDocumentInput[]
+    upsert?: RuleDocumentUpsertWithWhereUniqueWithoutDocumentInput | RuleDocumentUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: RuleDocumentCreateManyDocumentInputEnvelope
+    set?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    disconnect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    delete?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
+    update?: RuleDocumentUpdateWithWhereUniqueWithoutDocumentInput | RuleDocumentUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: RuleDocumentUpdateManyWithWhereWithoutDocumentInput | RuleDocumentUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
+  }
+
+  export type CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<CustomizationDocumentCreateWithoutDocumentInput, CustomizationDocumentUncheckedCreateWithoutDocumentInput> | CustomizationDocumentCreateWithoutDocumentInput[] | CustomizationDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: CustomizationDocumentCreateOrConnectWithoutDocumentInput | CustomizationDocumentCreateOrConnectWithoutDocumentInput[]
+    upsert?: CustomizationDocumentUpsertWithWhereUniqueWithoutDocumentInput | CustomizationDocumentUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: CustomizationDocumentCreateManyDocumentInputEnvelope
+    set?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    disconnect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    delete?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    connect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    update?: CustomizationDocumentUpdateWithWhereUniqueWithoutDocumentInput | CustomizationDocumentUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: CustomizationDocumentUpdateManyWithWhereWithoutDocumentInput | CustomizationDocumentUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: CustomizationDocumentScalarWhereInput | CustomizationDocumentScalarWhereInput[]
+  }
+
+  export type IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<IntegrationDocumentCreateWithoutDocumentInput, IntegrationDocumentUncheckedCreateWithoutDocumentInput> | IntegrationDocumentCreateWithoutDocumentInput[] | IntegrationDocumentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: IntegrationDocumentCreateOrConnectWithoutDocumentInput | IntegrationDocumentCreateOrConnectWithoutDocumentInput[]
+    upsert?: IntegrationDocumentUpsertWithWhereUniqueWithoutDocumentInput | IntegrationDocumentUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: IntegrationDocumentCreateManyDocumentInputEnvelope
+    set?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    disconnect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    delete?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    connect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    update?: IntegrationDocumentUpdateWithWhereUniqueWithoutDocumentInput | IntegrationDocumentUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: IntegrationDocumentUpdateManyWithWhereWithoutDocumentInput | IntegrationDocumentUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: IntegrationDocumentScalarWhereInput | IntegrationDocumentScalarWhereInput[]
   }
 
   export type AnalystCreateNestedOneWithoutCreatedCustomizationsInput = {
@@ -18649,11 +22562,11 @@ export namespace Prisma {
     connect?: FranchiseCustomizationWhereUniqueInput | FranchiseCustomizationWhereUniqueInput[]
   }
 
-  export type DocumentCreateNestedManyWithoutCustomizationInput = {
-    create?: XOR<DocumentCreateWithoutCustomizationInput, DocumentUncheckedCreateWithoutCustomizationInput> | DocumentCreateWithoutCustomizationInput[] | DocumentUncheckedCreateWithoutCustomizationInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutCustomizationInput | DocumentCreateOrConnectWithoutCustomizationInput[]
-    createMany?: DocumentCreateManyCustomizationInputEnvelope
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+  export type CustomizationDocumentCreateNestedManyWithoutCustomizationInput = {
+    create?: XOR<CustomizationDocumentCreateWithoutCustomizationInput, CustomizationDocumentUncheckedCreateWithoutCustomizationInput> | CustomizationDocumentCreateWithoutCustomizationInput[] | CustomizationDocumentUncheckedCreateWithoutCustomizationInput[]
+    connectOrCreate?: CustomizationDocumentCreateOrConnectWithoutCustomizationInput | CustomizationDocumentCreateOrConnectWithoutCustomizationInput[]
+    createMany?: CustomizationDocumentCreateManyCustomizationInputEnvelope
+    connect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
   }
 
   export type FranchiseCustomizationUncheckedCreateNestedManyWithoutCustomizationInput = {
@@ -18663,11 +22576,11 @@ export namespace Prisma {
     connect?: FranchiseCustomizationWhereUniqueInput | FranchiseCustomizationWhereUniqueInput[]
   }
 
-  export type DocumentUncheckedCreateNestedManyWithoutCustomizationInput = {
-    create?: XOR<DocumentCreateWithoutCustomizationInput, DocumentUncheckedCreateWithoutCustomizationInput> | DocumentCreateWithoutCustomizationInput[] | DocumentUncheckedCreateWithoutCustomizationInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutCustomizationInput | DocumentCreateOrConnectWithoutCustomizationInput[]
-    createMany?: DocumentCreateManyCustomizationInputEnvelope
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+  export type CustomizationDocumentUncheckedCreateNestedManyWithoutCustomizationInput = {
+    create?: XOR<CustomizationDocumentCreateWithoutCustomizationInput, CustomizationDocumentUncheckedCreateWithoutCustomizationInput> | CustomizationDocumentCreateWithoutCustomizationInput[] | CustomizationDocumentUncheckedCreateWithoutCustomizationInput[]
+    connectOrCreate?: CustomizationDocumentCreateOrConnectWithoutCustomizationInput | CustomizationDocumentCreateOrConnectWithoutCustomizationInput[]
+    createMany?: CustomizationDocumentCreateManyCustomizationInputEnvelope
+    connect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
   }
 
   export type AnalystUpdateOneRequiredWithoutCreatedCustomizationsNestedInput = {
@@ -18692,18 +22605,18 @@ export namespace Prisma {
     deleteMany?: FranchiseCustomizationScalarWhereInput | FranchiseCustomizationScalarWhereInput[]
   }
 
-  export type DocumentUpdateManyWithoutCustomizationNestedInput = {
-    create?: XOR<DocumentCreateWithoutCustomizationInput, DocumentUncheckedCreateWithoutCustomizationInput> | DocumentCreateWithoutCustomizationInput[] | DocumentUncheckedCreateWithoutCustomizationInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutCustomizationInput | DocumentCreateOrConnectWithoutCustomizationInput[]
-    upsert?: DocumentUpsertWithWhereUniqueWithoutCustomizationInput | DocumentUpsertWithWhereUniqueWithoutCustomizationInput[]
-    createMany?: DocumentCreateManyCustomizationInputEnvelope
-    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    update?: DocumentUpdateWithWhereUniqueWithoutCustomizationInput | DocumentUpdateWithWhereUniqueWithoutCustomizationInput[]
-    updateMany?: DocumentUpdateManyWithWhereWithoutCustomizationInput | DocumentUpdateManyWithWhereWithoutCustomizationInput[]
-    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
+  export type CustomizationDocumentUpdateManyWithoutCustomizationNestedInput = {
+    create?: XOR<CustomizationDocumentCreateWithoutCustomizationInput, CustomizationDocumentUncheckedCreateWithoutCustomizationInput> | CustomizationDocumentCreateWithoutCustomizationInput[] | CustomizationDocumentUncheckedCreateWithoutCustomizationInput[]
+    connectOrCreate?: CustomizationDocumentCreateOrConnectWithoutCustomizationInput | CustomizationDocumentCreateOrConnectWithoutCustomizationInput[]
+    upsert?: CustomizationDocumentUpsertWithWhereUniqueWithoutCustomizationInput | CustomizationDocumentUpsertWithWhereUniqueWithoutCustomizationInput[]
+    createMany?: CustomizationDocumentCreateManyCustomizationInputEnvelope
+    set?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    disconnect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    delete?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    connect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    update?: CustomizationDocumentUpdateWithWhereUniqueWithoutCustomizationInput | CustomizationDocumentUpdateWithWhereUniqueWithoutCustomizationInput[]
+    updateMany?: CustomizationDocumentUpdateManyWithWhereWithoutCustomizationInput | CustomizationDocumentUpdateManyWithWhereWithoutCustomizationInput[]
+    deleteMany?: CustomizationDocumentScalarWhereInput | CustomizationDocumentScalarWhereInput[]
   }
 
   export type FranchiseCustomizationUncheckedUpdateManyWithoutCustomizationNestedInput = {
@@ -18720,18 +22633,46 @@ export namespace Prisma {
     deleteMany?: FranchiseCustomizationScalarWhereInput | FranchiseCustomizationScalarWhereInput[]
   }
 
-  export type DocumentUncheckedUpdateManyWithoutCustomizationNestedInput = {
-    create?: XOR<DocumentCreateWithoutCustomizationInput, DocumentUncheckedCreateWithoutCustomizationInput> | DocumentCreateWithoutCustomizationInput[] | DocumentUncheckedCreateWithoutCustomizationInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutCustomizationInput | DocumentCreateOrConnectWithoutCustomizationInput[]
-    upsert?: DocumentUpsertWithWhereUniqueWithoutCustomizationInput | DocumentUpsertWithWhereUniqueWithoutCustomizationInput[]
-    createMany?: DocumentCreateManyCustomizationInputEnvelope
-    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    update?: DocumentUpdateWithWhereUniqueWithoutCustomizationInput | DocumentUpdateWithWhereUniqueWithoutCustomizationInput[]
-    updateMany?: DocumentUpdateManyWithWhereWithoutCustomizationInput | DocumentUpdateManyWithWhereWithoutCustomizationInput[]
-    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
+  export type CustomizationDocumentUncheckedUpdateManyWithoutCustomizationNestedInput = {
+    create?: XOR<CustomizationDocumentCreateWithoutCustomizationInput, CustomizationDocumentUncheckedCreateWithoutCustomizationInput> | CustomizationDocumentCreateWithoutCustomizationInput[] | CustomizationDocumentUncheckedCreateWithoutCustomizationInput[]
+    connectOrCreate?: CustomizationDocumentCreateOrConnectWithoutCustomizationInput | CustomizationDocumentCreateOrConnectWithoutCustomizationInput[]
+    upsert?: CustomizationDocumentUpsertWithWhereUniqueWithoutCustomizationInput | CustomizationDocumentUpsertWithWhereUniqueWithoutCustomizationInput[]
+    createMany?: CustomizationDocumentCreateManyCustomizationInputEnvelope
+    set?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    disconnect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    delete?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    connect?: CustomizationDocumentWhereUniqueInput | CustomizationDocumentWhereUniqueInput[]
+    update?: CustomizationDocumentUpdateWithWhereUniqueWithoutCustomizationInput | CustomizationDocumentUpdateWithWhereUniqueWithoutCustomizationInput[]
+    updateMany?: CustomizationDocumentUpdateManyWithWhereWithoutCustomizationInput | CustomizationDocumentUpdateManyWithWhereWithoutCustomizationInput[]
+    deleteMany?: CustomizationDocumentScalarWhereInput | CustomizationDocumentScalarWhereInput[]
+  }
+
+  export type CustomizationCreateNestedOneWithoutDocumentLinksInput = {
+    create?: XOR<CustomizationCreateWithoutDocumentLinksInput, CustomizationUncheckedCreateWithoutDocumentLinksInput>
+    connectOrCreate?: CustomizationCreateOrConnectWithoutDocumentLinksInput
+    connect?: CustomizationWhereUniqueInput
+  }
+
+  export type DocumentCreateNestedOneWithoutCustomizationLinksInput = {
+    create?: XOR<DocumentCreateWithoutCustomizationLinksInput, DocumentUncheckedCreateWithoutCustomizationLinksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutCustomizationLinksInput
+    connect?: DocumentWhereUniqueInput
+  }
+
+  export type CustomizationUpdateOneRequiredWithoutDocumentLinksNestedInput = {
+    create?: XOR<CustomizationCreateWithoutDocumentLinksInput, CustomizationUncheckedCreateWithoutDocumentLinksInput>
+    connectOrCreate?: CustomizationCreateOrConnectWithoutDocumentLinksInput
+    upsert?: CustomizationUpsertWithoutDocumentLinksInput
+    connect?: CustomizationWhereUniqueInput
+    update?: XOR<XOR<CustomizationUpdateToOneWithWhereWithoutDocumentLinksInput, CustomizationUpdateWithoutDocumentLinksInput>, CustomizationUncheckedUpdateWithoutDocumentLinksInput>
+  }
+
+  export type DocumentUpdateOneRequiredWithoutCustomizationLinksNestedInput = {
+    create?: XOR<DocumentCreateWithoutCustomizationLinksInput, DocumentUncheckedCreateWithoutCustomizationLinksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutCustomizationLinksInput
+    upsert?: DocumentUpsertWithoutCustomizationLinksInput
+    connect?: DocumentWhereUniqueInput
+    update?: XOR<XOR<DocumentUpdateToOneWithWhereWithoutCustomizationLinksInput, DocumentUpdateWithoutCustomizationLinksInput>, DocumentUncheckedUpdateWithoutCustomizationLinksInput>
   }
 
   export type FranchiseCreateNestedOneWithoutCustomizationsInput = {
@@ -18775,11 +22716,11 @@ export namespace Prisma {
     connect?: FranchiseIntegrationWhereUniqueInput | FranchiseIntegrationWhereUniqueInput[]
   }
 
-  export type DocumentCreateNestedManyWithoutIntegrationInput = {
-    create?: XOR<DocumentCreateWithoutIntegrationInput, DocumentUncheckedCreateWithoutIntegrationInput> | DocumentCreateWithoutIntegrationInput[] | DocumentUncheckedCreateWithoutIntegrationInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutIntegrationInput | DocumentCreateOrConnectWithoutIntegrationInput[]
-    createMany?: DocumentCreateManyIntegrationInputEnvelope
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+  export type IntegrationDocumentCreateNestedManyWithoutIntegrationInput = {
+    create?: XOR<IntegrationDocumentCreateWithoutIntegrationInput, IntegrationDocumentUncheckedCreateWithoutIntegrationInput> | IntegrationDocumentCreateWithoutIntegrationInput[] | IntegrationDocumentUncheckedCreateWithoutIntegrationInput[]
+    connectOrCreate?: IntegrationDocumentCreateOrConnectWithoutIntegrationInput | IntegrationDocumentCreateOrConnectWithoutIntegrationInput[]
+    createMany?: IntegrationDocumentCreateManyIntegrationInputEnvelope
+    connect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
   }
 
   export type FranchiseIntegrationUncheckedCreateNestedManyWithoutIntegrationInput = {
@@ -18789,11 +22730,11 @@ export namespace Prisma {
     connect?: FranchiseIntegrationWhereUniqueInput | FranchiseIntegrationWhereUniqueInput[]
   }
 
-  export type DocumentUncheckedCreateNestedManyWithoutIntegrationInput = {
-    create?: XOR<DocumentCreateWithoutIntegrationInput, DocumentUncheckedCreateWithoutIntegrationInput> | DocumentCreateWithoutIntegrationInput[] | DocumentUncheckedCreateWithoutIntegrationInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutIntegrationInput | DocumentCreateOrConnectWithoutIntegrationInput[]
-    createMany?: DocumentCreateManyIntegrationInputEnvelope
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
+  export type IntegrationDocumentUncheckedCreateNestedManyWithoutIntegrationInput = {
+    create?: XOR<IntegrationDocumentCreateWithoutIntegrationInput, IntegrationDocumentUncheckedCreateWithoutIntegrationInput> | IntegrationDocumentCreateWithoutIntegrationInput[] | IntegrationDocumentUncheckedCreateWithoutIntegrationInput[]
+    connectOrCreate?: IntegrationDocumentCreateOrConnectWithoutIntegrationInput | IntegrationDocumentCreateOrConnectWithoutIntegrationInput[]
+    createMany?: IntegrationDocumentCreateManyIntegrationInputEnvelope
+    connect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
   }
 
   export type AnalystUpdateOneRequiredWithoutCreatedIntegrationsNestedInput = {
@@ -18818,18 +22759,18 @@ export namespace Prisma {
     deleteMany?: FranchiseIntegrationScalarWhereInput | FranchiseIntegrationScalarWhereInput[]
   }
 
-  export type DocumentUpdateManyWithoutIntegrationNestedInput = {
-    create?: XOR<DocumentCreateWithoutIntegrationInput, DocumentUncheckedCreateWithoutIntegrationInput> | DocumentCreateWithoutIntegrationInput[] | DocumentUncheckedCreateWithoutIntegrationInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutIntegrationInput | DocumentCreateOrConnectWithoutIntegrationInput[]
-    upsert?: DocumentUpsertWithWhereUniqueWithoutIntegrationInput | DocumentUpsertWithWhereUniqueWithoutIntegrationInput[]
-    createMany?: DocumentCreateManyIntegrationInputEnvelope
-    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    update?: DocumentUpdateWithWhereUniqueWithoutIntegrationInput | DocumentUpdateWithWhereUniqueWithoutIntegrationInput[]
-    updateMany?: DocumentUpdateManyWithWhereWithoutIntegrationInput | DocumentUpdateManyWithWhereWithoutIntegrationInput[]
-    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
+  export type IntegrationDocumentUpdateManyWithoutIntegrationNestedInput = {
+    create?: XOR<IntegrationDocumentCreateWithoutIntegrationInput, IntegrationDocumentUncheckedCreateWithoutIntegrationInput> | IntegrationDocumentCreateWithoutIntegrationInput[] | IntegrationDocumentUncheckedCreateWithoutIntegrationInput[]
+    connectOrCreate?: IntegrationDocumentCreateOrConnectWithoutIntegrationInput | IntegrationDocumentCreateOrConnectWithoutIntegrationInput[]
+    upsert?: IntegrationDocumentUpsertWithWhereUniqueWithoutIntegrationInput | IntegrationDocumentUpsertWithWhereUniqueWithoutIntegrationInput[]
+    createMany?: IntegrationDocumentCreateManyIntegrationInputEnvelope
+    set?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    disconnect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    delete?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    connect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    update?: IntegrationDocumentUpdateWithWhereUniqueWithoutIntegrationInput | IntegrationDocumentUpdateWithWhereUniqueWithoutIntegrationInput[]
+    updateMany?: IntegrationDocumentUpdateManyWithWhereWithoutIntegrationInput | IntegrationDocumentUpdateManyWithWhereWithoutIntegrationInput[]
+    deleteMany?: IntegrationDocumentScalarWhereInput | IntegrationDocumentScalarWhereInput[]
   }
 
   export type FranchiseIntegrationUncheckedUpdateManyWithoutIntegrationNestedInput = {
@@ -18846,18 +22787,46 @@ export namespace Prisma {
     deleteMany?: FranchiseIntegrationScalarWhereInput | FranchiseIntegrationScalarWhereInput[]
   }
 
-  export type DocumentUncheckedUpdateManyWithoutIntegrationNestedInput = {
-    create?: XOR<DocumentCreateWithoutIntegrationInput, DocumentUncheckedCreateWithoutIntegrationInput> | DocumentCreateWithoutIntegrationInput[] | DocumentUncheckedCreateWithoutIntegrationInput[]
-    connectOrCreate?: DocumentCreateOrConnectWithoutIntegrationInput | DocumentCreateOrConnectWithoutIntegrationInput[]
-    upsert?: DocumentUpsertWithWhereUniqueWithoutIntegrationInput | DocumentUpsertWithWhereUniqueWithoutIntegrationInput[]
-    createMany?: DocumentCreateManyIntegrationInputEnvelope
-    set?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    disconnect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    delete?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    connect?: DocumentWhereUniqueInput | DocumentWhereUniqueInput[]
-    update?: DocumentUpdateWithWhereUniqueWithoutIntegrationInput | DocumentUpdateWithWhereUniqueWithoutIntegrationInput[]
-    updateMany?: DocumentUpdateManyWithWhereWithoutIntegrationInput | DocumentUpdateManyWithWhereWithoutIntegrationInput[]
-    deleteMany?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
+  export type IntegrationDocumentUncheckedUpdateManyWithoutIntegrationNestedInput = {
+    create?: XOR<IntegrationDocumentCreateWithoutIntegrationInput, IntegrationDocumentUncheckedCreateWithoutIntegrationInput> | IntegrationDocumentCreateWithoutIntegrationInput[] | IntegrationDocumentUncheckedCreateWithoutIntegrationInput[]
+    connectOrCreate?: IntegrationDocumentCreateOrConnectWithoutIntegrationInput | IntegrationDocumentCreateOrConnectWithoutIntegrationInput[]
+    upsert?: IntegrationDocumentUpsertWithWhereUniqueWithoutIntegrationInput | IntegrationDocumentUpsertWithWhereUniqueWithoutIntegrationInput[]
+    createMany?: IntegrationDocumentCreateManyIntegrationInputEnvelope
+    set?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    disconnect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    delete?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    connect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
+    update?: IntegrationDocumentUpdateWithWhereUniqueWithoutIntegrationInput | IntegrationDocumentUpdateWithWhereUniqueWithoutIntegrationInput[]
+    updateMany?: IntegrationDocumentUpdateManyWithWhereWithoutIntegrationInput | IntegrationDocumentUpdateManyWithWhereWithoutIntegrationInput[]
+    deleteMany?: IntegrationDocumentScalarWhereInput | IntegrationDocumentScalarWhereInput[]
+  }
+
+  export type IntegrationCreateNestedOneWithoutDocumentLinksInput = {
+    create?: XOR<IntegrationCreateWithoutDocumentLinksInput, IntegrationUncheckedCreateWithoutDocumentLinksInput>
+    connectOrCreate?: IntegrationCreateOrConnectWithoutDocumentLinksInput
+    connect?: IntegrationWhereUniqueInput
+  }
+
+  export type DocumentCreateNestedOneWithoutIntegrationLinksInput = {
+    create?: XOR<DocumentCreateWithoutIntegrationLinksInput, DocumentUncheckedCreateWithoutIntegrationLinksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutIntegrationLinksInput
+    connect?: DocumentWhereUniqueInput
+  }
+
+  export type IntegrationUpdateOneRequiredWithoutDocumentLinksNestedInput = {
+    create?: XOR<IntegrationCreateWithoutDocumentLinksInput, IntegrationUncheckedCreateWithoutDocumentLinksInput>
+    connectOrCreate?: IntegrationCreateOrConnectWithoutDocumentLinksInput
+    upsert?: IntegrationUpsertWithoutDocumentLinksInput
+    connect?: IntegrationWhereUniqueInput
+    update?: XOR<XOR<IntegrationUpdateToOneWithWhereWithoutDocumentLinksInput, IntegrationUpdateWithoutDocumentLinksInput>, IntegrationUncheckedUpdateWithoutDocumentLinksInput>
+  }
+
+  export type DocumentUpdateOneRequiredWithoutIntegrationLinksNestedInput = {
+    create?: XOR<DocumentCreateWithoutIntegrationLinksInput, DocumentUncheckedCreateWithoutIntegrationLinksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutIntegrationLinksInput
+    upsert?: DocumentUpsertWithoutIntegrationLinksInput
+    connect?: DocumentWhereUniqueInput
+    update?: XOR<XOR<DocumentUpdateToOneWithWhereWithoutIntegrationLinksInput, DocumentUpdateWithoutIntegrationLinksInput>, DocumentUncheckedUpdateWithoutIntegrationLinksInput>
   }
 
   export type FranchiseCreateNestedOneWithoutIntegrationsInput = {
@@ -19193,6 +23162,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DocumentCreateWithoutUploadedByInput = {
+    id?: string
+    filePath: string
+    nameFile: string
+    version?: number
+    uploadedAt?: Date | string
+    updatedAt?: Date | string
+    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedDocumentsInput
+    ruleLinks?: RuleDocumentCreateNestedManyWithoutDocumentInput
+    customizationLinks?: CustomizationDocumentCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentCreateNestedManyWithoutDocumentInput
+  }
+
+  export type DocumentUncheckedCreateWithoutUploadedByInput = {
+    id?: string
+    filePath: string
+    nameFile: string
+    version?: number
+    uploadedAt?: Date | string
+    updatedAt?: Date | string
+    updatedById?: string | null
+    ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
+    customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
+  }
+
+  export type DocumentCreateOrConnectWithoutUploadedByInput = {
+    where: DocumentWhereUniqueInput
+    create: XOR<DocumentCreateWithoutUploadedByInput, DocumentUncheckedCreateWithoutUploadedByInput>
+  }
+
+  export type DocumentCreateManyUploadedByInputEnvelope = {
+    data: DocumentCreateManyUploadedByInput | DocumentCreateManyUploadedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type FranchiseCreateWithoutLastUpdatedByInput = {
     id?: string
     name: string
@@ -19203,7 +23208,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
@@ -19219,7 +23223,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
@@ -19277,7 +23280,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     franchise: FranchiseCreateNestedOneWithoutRulesInput
-    documents?: DocumentCreateNestedManyWithoutRuleInput
+    documentLinks?: RuleDocumentCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleUncheckedCreateWithoutLastUpdatedByInput = {
@@ -19288,7 +23291,7 @@ export namespace Prisma {
     content?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    documents?: DocumentUncheckedCreateNestedManyWithoutRuleInput
+    documentLinks?: RuleDocumentUncheckedCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleCreateOrConnectWithoutLastUpdatedByInput = {
@@ -19304,25 +23307,27 @@ export namespace Prisma {
   export type DocumentCreateWithoutLastUpdatedByInput = {
     id?: string
     filePath: string
+    nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    franchise: FranchiseCreateNestedOneWithoutDocumentsInput
-    rule?: BusinessRuleCreateNestedOneWithoutDocumentsInput
-    customization?: CustomizationCreateNestedOneWithoutDocumentsInput
-    integration?: IntegrationCreateNestedOneWithoutDocumentsInput
+    uploadedBy: AnalystCreateNestedOneWithoutUploadedDocumentsInput
+    ruleLinks?: RuleDocumentCreateNestedManyWithoutDocumentInput
+    customizationLinks?: CustomizationDocumentCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUncheckedCreateWithoutLastUpdatedByInput = {
     id?: string
-    franchiseId: string
-    ruleId?: string | null
-    customizationId?: string | null
-    integrationId?: string | null
     filePath: string
+    nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
+    uploadedById: string
+    ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
+    customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentCreateOrConnectWithoutLastUpdatedByInput = {
@@ -19343,7 +23348,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     franchises?: FranchiseCustomizationCreateNestedManyWithoutCustomizationInput
-    documents?: DocumentCreateNestedManyWithoutCustomizationInput
+    documentLinks?: CustomizationDocumentCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationUncheckedCreateWithoutAuthorInput = {
@@ -19354,7 +23359,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     franchises?: FranchiseCustomizationUncheckedCreateNestedManyWithoutCustomizationInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutCustomizationInput
+    documentLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationCreateOrConnectWithoutAuthorInput = {
@@ -19374,7 +23379,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     franchises?: FranchiseIntegrationCreateNestedManyWithoutIntegrationInput
-    documents?: DocumentCreateNestedManyWithoutIntegrationInput
+    documentLinks?: IntegrationDocumentCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationUncheckedCreateWithoutAuthorInput = {
@@ -19384,7 +23389,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     franchises?: FranchiseIntegrationUncheckedCreateNestedManyWithoutIntegrationInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutIntegrationInput
+    documentLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationCreateOrConnectWithoutAuthorInput = {
@@ -19469,6 +23474,36 @@ export namespace Prisma {
     content?: StringFilter<"FranchiseNote"> | string
     createdAt?: DateTimeFilter<"FranchiseNote"> | Date | string
     updatedAt?: DateTimeFilter<"FranchiseNote"> | Date | string
+  }
+
+  export type DocumentUpsertWithWhereUniqueWithoutUploadedByInput = {
+    where: DocumentWhereUniqueInput
+    update: XOR<DocumentUpdateWithoutUploadedByInput, DocumentUncheckedUpdateWithoutUploadedByInput>
+    create: XOR<DocumentCreateWithoutUploadedByInput, DocumentUncheckedCreateWithoutUploadedByInput>
+  }
+
+  export type DocumentUpdateWithWhereUniqueWithoutUploadedByInput = {
+    where: DocumentWhereUniqueInput
+    data: XOR<DocumentUpdateWithoutUploadedByInput, DocumentUncheckedUpdateWithoutUploadedByInput>
+  }
+
+  export type DocumentUpdateManyWithWhereWithoutUploadedByInput = {
+    where: DocumentScalarWhereInput
+    data: XOR<DocumentUpdateManyMutationInput, DocumentUncheckedUpdateManyWithoutUploadedByInput>
+  }
+
+  export type DocumentScalarWhereInput = {
+    AND?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
+    OR?: DocumentScalarWhereInput[]
+    NOT?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
+    id?: StringFilter<"Document"> | string
+    filePath?: StringFilter<"Document"> | string
+    nameFile?: StringFilter<"Document"> | string
+    version?: IntFilter<"Document"> | number
+    uploadedAt?: DateTimeFilter<"Document"> | Date | string
+    updatedAt?: DateTimeFilter<"Document"> | Date | string
+    uploadedById?: StringFilter<"Document"> | string
+    updatedById?: StringNullableFilter<"Document"> | string | null
   }
 
   export type FranchiseUpsertWithWhereUniqueWithoutLastUpdatedByInput = {
@@ -19578,22 +23613,6 @@ export namespace Prisma {
     data: XOR<DocumentUpdateManyMutationInput, DocumentUncheckedUpdateManyWithoutLastUpdatedByInput>
   }
 
-  export type DocumentScalarWhereInput = {
-    AND?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
-    OR?: DocumentScalarWhereInput[]
-    NOT?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
-    id?: StringFilter<"Document"> | string
-    franchiseId?: StringFilter<"Document"> | string
-    ruleId?: StringNullableFilter<"Document"> | string | null
-    customizationId?: StringNullableFilter<"Document"> | string | null
-    integrationId?: StringNullableFilter<"Document"> | string | null
-    filePath?: StringFilter<"Document"> | string
-    version?: IntFilter<"Document"> | number
-    uploadedAt?: DateTimeFilter<"Document"> | Date | string
-    updatedAt?: DateTimeFilter<"Document"> | Date | string
-    updatedById?: StringNullableFilter<"Document"> | string | null
-  }
-
   export type CustomizationUpsertWithWhereUniqueWithoutAuthorInput = {
     where: CustomizationWhereUniqueInput
     update: XOR<CustomizationUpdateWithoutAuthorInput, CustomizationUncheckedUpdateWithoutAuthorInput>
@@ -19663,6 +23682,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
@@ -19682,6 +23702,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -19766,7 +23787,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedRulesInput
-    documents?: DocumentCreateNestedManyWithoutRuleInput
+    documentLinks?: RuleDocumentCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleUncheckedCreateWithoutFranchiseInput = {
@@ -19777,7 +23798,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     updatedById?: string | null
-    documents?: DocumentUncheckedCreateNestedManyWithoutRuleInput
+    documentLinks?: RuleDocumentUncheckedCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleCreateOrConnectWithoutFranchiseInput = {
@@ -19787,40 +23808,6 @@ export namespace Prisma {
 
   export type BusinessRuleCreateManyFranchiseInputEnvelope = {
     data: BusinessRuleCreateManyFranchiseInput | BusinessRuleCreateManyFranchiseInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type DocumentCreateWithoutFranchiseInput = {
-    id?: string
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedDocumentsInput
-    rule?: BusinessRuleCreateNestedOneWithoutDocumentsInput
-    customization?: CustomizationCreateNestedOneWithoutDocumentsInput
-    integration?: IntegrationCreateNestedOneWithoutDocumentsInput
-  }
-
-  export type DocumentUncheckedCreateWithoutFranchiseInput = {
-    id?: string
-    ruleId?: string | null
-    customizationId?: string | null
-    integrationId?: string | null
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
-  }
-
-  export type DocumentCreateOrConnectWithoutFranchiseInput = {
-    where: DocumentWhereUniqueInput
-    create: XOR<DocumentCreateWithoutFranchiseInput, DocumentUncheckedCreateWithoutFranchiseInput>
-  }
-
-  export type DocumentCreateManyFranchiseInputEnvelope = {
-    data: DocumentCreateManyFranchiseInput | DocumentCreateManyFranchiseInput[]
     skipDuplicates?: boolean
   }
 
@@ -19929,6 +23916,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
@@ -19948,6 +23936,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -20001,22 +23990,6 @@ export namespace Prisma {
   export type BusinessRuleUpdateManyWithWhereWithoutFranchiseInput = {
     where: BusinessRuleScalarWhereInput
     data: XOR<BusinessRuleUpdateManyMutationInput, BusinessRuleUncheckedUpdateManyWithoutFranchiseInput>
-  }
-
-  export type DocumentUpsertWithWhereUniqueWithoutFranchiseInput = {
-    where: DocumentWhereUniqueInput
-    update: XOR<DocumentUpdateWithoutFranchiseInput, DocumentUncheckedUpdateWithoutFranchiseInput>
-    create: XOR<DocumentCreateWithoutFranchiseInput, DocumentUncheckedCreateWithoutFranchiseInput>
-  }
-
-  export type DocumentUpdateWithWhereUniqueWithoutFranchiseInput = {
-    where: DocumentWhereUniqueInput
-    data: XOR<DocumentUpdateWithoutFranchiseInput, DocumentUncheckedUpdateWithoutFranchiseInput>
-  }
-
-  export type DocumentUpdateManyWithWhereWithoutFranchiseInput = {
-    where: DocumentScalarWhereInput
-    data: XOR<DocumentUpdateManyMutationInput, DocumentUncheckedUpdateManyWithoutFranchiseInput>
   }
 
   export type FranchiseCustomizationUpsertWithWhereUniqueWithoutFranchiseInput = {
@@ -20103,7 +24076,6 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
@@ -20119,7 +24091,6 @@ export namespace Prisma {
     updatedById?: string | null
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
@@ -20141,6 +24112,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
@@ -20160,6 +24132,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -20184,6 +24157,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
@@ -20203,6 +24177,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -20237,7 +24212,6 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
@@ -20253,7 +24227,6 @@ export namespace Prisma {
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -20281,6 +24254,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
@@ -20300,6 +24274,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -20330,6 +24305,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
@@ -20349,6 +24325,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -20369,6 +24346,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
@@ -20388,6 +24366,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -20410,7 +24389,6 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
@@ -20426,7 +24404,6 @@ export namespace Prisma {
     updatedById?: string | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
@@ -20460,6 +24437,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
@@ -20479,6 +24457,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -20507,7 +24486,6 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
@@ -20523,7 +24501,6 @@ export namespace Prisma {
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -20541,6 +24518,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
@@ -20560,6 +24538,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -20582,7 +24561,6 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
@@ -20598,7 +24576,6 @@ export namespace Prisma {
     updatedById?: string | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
@@ -20609,37 +24586,23 @@ export namespace Prisma {
     create: XOR<FranchiseCreateWithoutRulesInput, FranchiseUncheckedCreateWithoutRulesInput>
   }
 
-  export type DocumentCreateWithoutRuleInput = {
-    id?: string
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedDocumentsInput
-    franchise: FranchiseCreateNestedOneWithoutDocumentsInput
-    customization?: CustomizationCreateNestedOneWithoutDocumentsInput
-    integration?: IntegrationCreateNestedOneWithoutDocumentsInput
+  export type RuleDocumentCreateWithoutRuleInput = {
+    linkedAt?: Date | string
+    document: DocumentCreateNestedOneWithoutRuleLinksInput
   }
 
-  export type DocumentUncheckedCreateWithoutRuleInput = {
-    id?: string
-    franchiseId: string
-    customizationId?: string | null
-    integrationId?: string | null
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
+  export type RuleDocumentUncheckedCreateWithoutRuleInput = {
+    documentId: string
+    linkedAt?: Date | string
   }
 
-  export type DocumentCreateOrConnectWithoutRuleInput = {
-    where: DocumentWhereUniqueInput
-    create: XOR<DocumentCreateWithoutRuleInput, DocumentUncheckedCreateWithoutRuleInput>
+  export type RuleDocumentCreateOrConnectWithoutRuleInput = {
+    where: RuleDocumentWhereUniqueInput
+    create: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput>
   }
 
-  export type DocumentCreateManyRuleInputEnvelope = {
-    data: DocumentCreateManyRuleInput | DocumentCreateManyRuleInput[]
+  export type RuleDocumentCreateManyRuleInputEnvelope = {
+    data: RuleDocumentCreateManyRuleInput | RuleDocumentCreateManyRuleInput[]
     skipDuplicates?: boolean
   }
 
@@ -20666,6 +24629,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
@@ -20685,6 +24649,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -20713,7 +24678,6 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
@@ -20729,26 +24693,207 @@ export namespace Prisma {
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
   }
 
-  export type DocumentUpsertWithWhereUniqueWithoutRuleInput = {
-    where: DocumentWhereUniqueInput
-    update: XOR<DocumentUpdateWithoutRuleInput, DocumentUncheckedUpdateWithoutRuleInput>
-    create: XOR<DocumentCreateWithoutRuleInput, DocumentUncheckedCreateWithoutRuleInput>
+  export type RuleDocumentUpsertWithWhereUniqueWithoutRuleInput = {
+    where: RuleDocumentWhereUniqueInput
+    update: XOR<RuleDocumentUpdateWithoutRuleInput, RuleDocumentUncheckedUpdateWithoutRuleInput>
+    create: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput>
   }
 
-  export type DocumentUpdateWithWhereUniqueWithoutRuleInput = {
-    where: DocumentWhereUniqueInput
-    data: XOR<DocumentUpdateWithoutRuleInput, DocumentUncheckedUpdateWithoutRuleInput>
+  export type RuleDocumentUpdateWithWhereUniqueWithoutRuleInput = {
+    where: RuleDocumentWhereUniqueInput
+    data: XOR<RuleDocumentUpdateWithoutRuleInput, RuleDocumentUncheckedUpdateWithoutRuleInput>
   }
 
-  export type DocumentUpdateManyWithWhereWithoutRuleInput = {
-    where: DocumentScalarWhereInput
-    data: XOR<DocumentUpdateManyMutationInput, DocumentUncheckedUpdateManyWithoutRuleInput>
+  export type RuleDocumentUpdateManyWithWhereWithoutRuleInput = {
+    where: RuleDocumentScalarWhereInput
+    data: XOR<RuleDocumentUpdateManyMutationInput, RuleDocumentUncheckedUpdateManyWithoutRuleInput>
+  }
+
+  export type RuleDocumentScalarWhereInput = {
+    AND?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
+    OR?: RuleDocumentScalarWhereInput[]
+    NOT?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
+    ruleId?: StringFilter<"RuleDocument"> | string
+    documentId?: StringFilter<"RuleDocument"> | string
+    linkedAt?: DateTimeFilter<"RuleDocument"> | Date | string
+  }
+
+  export type BusinessRuleCreateWithoutDocumentLinksInput = {
+    id?: string
+    title: string
+    category?: string | null
+    content?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedRulesInput
+    franchise: FranchiseCreateNestedOneWithoutRulesInput
+  }
+
+  export type BusinessRuleUncheckedCreateWithoutDocumentLinksInput = {
+    id?: string
+    franchiseId: string
+    title: string
+    category?: string | null
+    content?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    updatedById?: string | null
+  }
+
+  export type BusinessRuleCreateOrConnectWithoutDocumentLinksInput = {
+    where: BusinessRuleWhereUniqueInput
+    create: XOR<BusinessRuleCreateWithoutDocumentLinksInput, BusinessRuleUncheckedCreateWithoutDocumentLinksInput>
+  }
+
+  export type DocumentCreateWithoutRuleLinksInput = {
+    id?: string
+    filePath: string
+    nameFile: string
+    version?: number
+    uploadedAt?: Date | string
+    updatedAt?: Date | string
+    uploadedBy: AnalystCreateNestedOneWithoutUploadedDocumentsInput
+    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedDocumentsInput
+    customizationLinks?: CustomizationDocumentCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentCreateNestedManyWithoutDocumentInput
+  }
+
+  export type DocumentUncheckedCreateWithoutRuleLinksInput = {
+    id?: string
+    filePath: string
+    nameFile: string
+    version?: number
+    uploadedAt?: Date | string
+    updatedAt?: Date | string
+    uploadedById: string
+    updatedById?: string | null
+    customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
+  }
+
+  export type DocumentCreateOrConnectWithoutRuleLinksInput = {
+    where: DocumentWhereUniqueInput
+    create: XOR<DocumentCreateWithoutRuleLinksInput, DocumentUncheckedCreateWithoutRuleLinksInput>
+  }
+
+  export type BusinessRuleUpsertWithoutDocumentLinksInput = {
+    update: XOR<BusinessRuleUpdateWithoutDocumentLinksInput, BusinessRuleUncheckedUpdateWithoutDocumentLinksInput>
+    create: XOR<BusinessRuleCreateWithoutDocumentLinksInput, BusinessRuleUncheckedCreateWithoutDocumentLinksInput>
+    where?: BusinessRuleWhereInput
+  }
+
+  export type BusinessRuleUpdateToOneWithWhereWithoutDocumentLinksInput = {
+    where?: BusinessRuleWhereInput
+    data: XOR<BusinessRuleUpdateWithoutDocumentLinksInput, BusinessRuleUncheckedUpdateWithoutDocumentLinksInput>
+  }
+
+  export type BusinessRuleUpdateWithoutDocumentLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedRulesNestedInput
+    franchise?: FranchiseUpdateOneRequiredWithoutRulesNestedInput
+  }
+
+  export type BusinessRuleUncheckedUpdateWithoutDocumentLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    franchiseId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DocumentUpsertWithoutRuleLinksInput = {
+    update: XOR<DocumentUpdateWithoutRuleLinksInput, DocumentUncheckedUpdateWithoutRuleLinksInput>
+    create: XOR<DocumentCreateWithoutRuleLinksInput, DocumentUncheckedCreateWithoutRuleLinksInput>
+    where?: DocumentWhereInput
+  }
+
+  export type DocumentUpdateToOneWithWhereWithoutRuleLinksInput = {
+    where?: DocumentWhereInput
+    data: XOR<DocumentUpdateWithoutRuleLinksInput, DocumentUncheckedUpdateWithoutRuleLinksInput>
+  }
+
+  export type DocumentUpdateWithoutRuleLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedBy?: AnalystUpdateOneRequiredWithoutUploadedDocumentsNestedInput
+    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedDocumentsNestedInput
+    customizationLinks?: CustomizationDocumentUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type DocumentUncheckedUpdateWithoutRuleLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type AnalystCreateWithoutUploadedDocumentsInput = {
+    id?: string
+    name: string
+    email: string
+    password?: string
+    role?: $Enums.Role
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
+    backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
+    authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
+    updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
+    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
+    createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
+    createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
+  }
+
+  export type AnalystUncheckedCreateWithoutUploadedDocumentsInput = {
+    id?: string
+    name: string
+    email: string
+    password?: string
+    role?: $Enums.Role
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
+    backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
+    authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
+    createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
+  }
+
+  export type AnalystCreateOrConnectWithoutUploadedDocumentsInput = {
+    where: AnalystWhereUniqueInput
+    create: XOR<AnalystCreateWithoutUploadedDocumentsInput, AnalystUncheckedCreateWithoutUploadedDocumentsInput>
   }
 
   export type AnalystCreateWithoutUpdatedDocumentsInput = {
@@ -20763,6 +24908,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
@@ -20782,6 +24928,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -20794,120 +24941,115 @@ export namespace Prisma {
     create: XOR<AnalystCreateWithoutUpdatedDocumentsInput, AnalystUncheckedCreateWithoutUpdatedDocumentsInput>
   }
 
-  export type FranchiseCreateWithoutDocumentsInput = {
-    id?: string
-    name: string
-    specialService?: boolean
-    active?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
-    responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
-    contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
-    customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
-    integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
-    notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
+  export type RuleDocumentCreateWithoutDocumentInput = {
+    linkedAt?: Date | string
+    rule: BusinessRuleCreateNestedOneWithoutDocumentLinksInput
   }
 
-  export type FranchiseUncheckedCreateWithoutDocumentsInput = {
-    id?: string
-    name: string
-    specialService?: boolean
-    active?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
-    responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
-    contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
-    customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
-    integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
-    notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
+  export type RuleDocumentUncheckedCreateWithoutDocumentInput = {
+    ruleId: string
+    linkedAt?: Date | string
   }
 
-  export type FranchiseCreateOrConnectWithoutDocumentsInput = {
-    where: FranchiseWhereUniqueInput
-    create: XOR<FranchiseCreateWithoutDocumentsInput, FranchiseUncheckedCreateWithoutDocumentsInput>
+  export type RuleDocumentCreateOrConnectWithoutDocumentInput = {
+    where: RuleDocumentWhereUniqueInput
+    create: XOR<RuleDocumentCreateWithoutDocumentInput, RuleDocumentUncheckedCreateWithoutDocumentInput>
   }
 
-  export type BusinessRuleCreateWithoutDocumentsInput = {
-    id?: string
-    title: string
-    category?: string | null
-    content?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedRulesInput
-    franchise: FranchiseCreateNestedOneWithoutRulesInput
+  export type RuleDocumentCreateManyDocumentInputEnvelope = {
+    data: RuleDocumentCreateManyDocumentInput | RuleDocumentCreateManyDocumentInput[]
+    skipDuplicates?: boolean
   }
 
-  export type BusinessRuleUncheckedCreateWithoutDocumentsInput = {
-    id?: string
-    franchiseId: string
-    title: string
-    category?: string | null
-    content?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
+  export type CustomizationDocumentCreateWithoutDocumentInput = {
+    linkedAt?: Date | string
+    customization: CustomizationCreateNestedOneWithoutDocumentLinksInput
   }
 
-  export type BusinessRuleCreateOrConnectWithoutDocumentsInput = {
-    where: BusinessRuleWhereUniqueInput
-    create: XOR<BusinessRuleCreateWithoutDocumentsInput, BusinessRuleUncheckedCreateWithoutDocumentsInput>
+  export type CustomizationDocumentUncheckedCreateWithoutDocumentInput = {
+    customizationId: string
+    linkedAt?: Date | string
   }
 
-  export type CustomizationCreateWithoutDocumentsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    active?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    author?: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
-    franchises?: FranchiseCustomizationCreateNestedManyWithoutCustomizationInput
+  export type CustomizationDocumentCreateOrConnectWithoutDocumentInput = {
+    where: CustomizationDocumentWhereUniqueInput
+    create: XOR<CustomizationDocumentCreateWithoutDocumentInput, CustomizationDocumentUncheckedCreateWithoutDocumentInput>
   }
 
-  export type CustomizationUncheckedCreateWithoutDocumentsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    active?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    authorId?: string
-    franchises?: FranchiseCustomizationUncheckedCreateNestedManyWithoutCustomizationInput
+  export type CustomizationDocumentCreateManyDocumentInputEnvelope = {
+    data: CustomizationDocumentCreateManyDocumentInput | CustomizationDocumentCreateManyDocumentInput[]
+    skipDuplicates?: boolean
   }
 
-  export type CustomizationCreateOrConnectWithoutDocumentsInput = {
-    where: CustomizationWhereUniqueInput
-    create: XOR<CustomizationCreateWithoutDocumentsInput, CustomizationUncheckedCreateWithoutDocumentsInput>
+  export type IntegrationDocumentCreateWithoutDocumentInput = {
+    linkedAt?: Date | string
+    integration: IntegrationCreateNestedOneWithoutDocumentLinksInput
   }
 
-  export type IntegrationCreateWithoutDocumentsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    author?: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
-    franchises?: FranchiseIntegrationCreateNestedManyWithoutIntegrationInput
+  export type IntegrationDocumentUncheckedCreateWithoutDocumentInput = {
+    integrationId: string
+    linkedAt?: Date | string
   }
 
-  export type IntegrationUncheckedCreateWithoutDocumentsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    authorId?: string
-    franchises?: FranchiseIntegrationUncheckedCreateNestedManyWithoutIntegrationInput
+  export type IntegrationDocumentCreateOrConnectWithoutDocumentInput = {
+    where: IntegrationDocumentWhereUniqueInput
+    create: XOR<IntegrationDocumentCreateWithoutDocumentInput, IntegrationDocumentUncheckedCreateWithoutDocumentInput>
   }
 
-  export type IntegrationCreateOrConnectWithoutDocumentsInput = {
-    where: IntegrationWhereUniqueInput
-    create: XOR<IntegrationCreateWithoutDocumentsInput, IntegrationUncheckedCreateWithoutDocumentsInput>
+  export type IntegrationDocumentCreateManyDocumentInputEnvelope = {
+    data: IntegrationDocumentCreateManyDocumentInput | IntegrationDocumentCreateManyDocumentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AnalystUpsertWithoutUploadedDocumentsInput = {
+    update: XOR<AnalystUpdateWithoutUploadedDocumentsInput, AnalystUncheckedUpdateWithoutUploadedDocumentsInput>
+    create: XOR<AnalystCreateWithoutUploadedDocumentsInput, AnalystUncheckedCreateWithoutUploadedDocumentsInput>
+    where?: AnalystWhereInput
+  }
+
+  export type AnalystUpdateToOneWithWhereWithoutUploadedDocumentsInput = {
+    where?: AnalystWhereInput
+    data: XOR<AnalystUpdateWithoutUploadedDocumentsInput, AnalystUncheckedUpdateWithoutUploadedDocumentsInput>
+  }
+
+  export type AnalystUpdateWithoutUploadedDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
+    backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
+    authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
+    updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
+    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
+    createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
+    createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
+  }
+
+  export type AnalystUncheckedUpdateWithoutUploadedDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
+    backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
+    authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
+    createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type AnalystUpsertWithoutUpdatedDocumentsInput = {
@@ -20933,6 +25075,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
@@ -20952,6 +25095,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -20959,144 +25103,70 @@ export namespace Prisma {
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
-  export type FranchiseUpsertWithoutDocumentsInput = {
-    update: XOR<FranchiseUpdateWithoutDocumentsInput, FranchiseUncheckedUpdateWithoutDocumentsInput>
-    create: XOR<FranchiseCreateWithoutDocumentsInput, FranchiseUncheckedCreateWithoutDocumentsInput>
-    where?: FranchiseWhereInput
+  export type RuleDocumentUpsertWithWhereUniqueWithoutDocumentInput = {
+    where: RuleDocumentWhereUniqueInput
+    update: XOR<RuleDocumentUpdateWithoutDocumentInput, RuleDocumentUncheckedUpdateWithoutDocumentInput>
+    create: XOR<RuleDocumentCreateWithoutDocumentInput, RuleDocumentUncheckedCreateWithoutDocumentInput>
   }
 
-  export type FranchiseUpdateToOneWithWhereWithoutDocumentsInput = {
-    where?: FranchiseWhereInput
-    data: XOR<FranchiseUpdateWithoutDocumentsInput, FranchiseUncheckedUpdateWithoutDocumentsInput>
+  export type RuleDocumentUpdateWithWhereUniqueWithoutDocumentInput = {
+    where: RuleDocumentWhereUniqueInput
+    data: XOR<RuleDocumentUpdateWithoutDocumentInput, RuleDocumentUncheckedUpdateWithoutDocumentInput>
   }
 
-  export type FranchiseUpdateWithoutDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    specialService?: BoolFieldUpdateOperationsInput | boolean
-    active?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
-    responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
-    contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
-    customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
-    integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
-    notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
+  export type RuleDocumentUpdateManyWithWhereWithoutDocumentInput = {
+    where: RuleDocumentScalarWhereInput
+    data: XOR<RuleDocumentUpdateManyMutationInput, RuleDocumentUncheckedUpdateManyWithoutDocumentInput>
   }
 
-  export type FranchiseUncheckedUpdateWithoutDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    specialService?: BoolFieldUpdateOperationsInput | boolean
-    active?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
-    contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
-    customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
-    integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
-    notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
+  export type CustomizationDocumentUpsertWithWhereUniqueWithoutDocumentInput = {
+    where: CustomizationDocumentWhereUniqueInput
+    update: XOR<CustomizationDocumentUpdateWithoutDocumentInput, CustomizationDocumentUncheckedUpdateWithoutDocumentInput>
+    create: XOR<CustomizationDocumentCreateWithoutDocumentInput, CustomizationDocumentUncheckedCreateWithoutDocumentInput>
   }
 
-  export type BusinessRuleUpsertWithoutDocumentsInput = {
-    update: XOR<BusinessRuleUpdateWithoutDocumentsInput, BusinessRuleUncheckedUpdateWithoutDocumentsInput>
-    create: XOR<BusinessRuleCreateWithoutDocumentsInput, BusinessRuleUncheckedCreateWithoutDocumentsInput>
-    where?: BusinessRuleWhereInput
+  export type CustomizationDocumentUpdateWithWhereUniqueWithoutDocumentInput = {
+    where: CustomizationDocumentWhereUniqueInput
+    data: XOR<CustomizationDocumentUpdateWithoutDocumentInput, CustomizationDocumentUncheckedUpdateWithoutDocumentInput>
   }
 
-  export type BusinessRuleUpdateToOneWithWhereWithoutDocumentsInput = {
-    where?: BusinessRuleWhereInput
-    data: XOR<BusinessRuleUpdateWithoutDocumentsInput, BusinessRuleUncheckedUpdateWithoutDocumentsInput>
+  export type CustomizationDocumentUpdateManyWithWhereWithoutDocumentInput = {
+    where: CustomizationDocumentScalarWhereInput
+    data: XOR<CustomizationDocumentUpdateManyMutationInput, CustomizationDocumentUncheckedUpdateManyWithoutDocumentInput>
   }
 
-  export type BusinessRuleUpdateWithoutDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    category?: NullableStringFieldUpdateOperationsInput | string | null
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedRulesNestedInput
-    franchise?: FranchiseUpdateOneRequiredWithoutRulesNestedInput
+  export type CustomizationDocumentScalarWhereInput = {
+    AND?: CustomizationDocumentScalarWhereInput | CustomizationDocumentScalarWhereInput[]
+    OR?: CustomizationDocumentScalarWhereInput[]
+    NOT?: CustomizationDocumentScalarWhereInput | CustomizationDocumentScalarWhereInput[]
+    customizationId?: StringFilter<"CustomizationDocument"> | string
+    documentId?: StringFilter<"CustomizationDocument"> | string
+    linkedAt?: DateTimeFilter<"CustomizationDocument"> | Date | string
   }
 
-  export type BusinessRuleUncheckedUpdateWithoutDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    category?: NullableStringFieldUpdateOperationsInput | string | null
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+  export type IntegrationDocumentUpsertWithWhereUniqueWithoutDocumentInput = {
+    where: IntegrationDocumentWhereUniqueInput
+    update: XOR<IntegrationDocumentUpdateWithoutDocumentInput, IntegrationDocumentUncheckedUpdateWithoutDocumentInput>
+    create: XOR<IntegrationDocumentCreateWithoutDocumentInput, IntegrationDocumentUncheckedCreateWithoutDocumentInput>
   }
 
-  export type CustomizationUpsertWithoutDocumentsInput = {
-    update: XOR<CustomizationUpdateWithoutDocumentsInput, CustomizationUncheckedUpdateWithoutDocumentsInput>
-    create: XOR<CustomizationCreateWithoutDocumentsInput, CustomizationUncheckedCreateWithoutDocumentsInput>
-    where?: CustomizationWhereInput
+  export type IntegrationDocumentUpdateWithWhereUniqueWithoutDocumentInput = {
+    where: IntegrationDocumentWhereUniqueInput
+    data: XOR<IntegrationDocumentUpdateWithoutDocumentInput, IntegrationDocumentUncheckedUpdateWithoutDocumentInput>
   }
 
-  export type CustomizationUpdateToOneWithWhereWithoutDocumentsInput = {
-    where?: CustomizationWhereInput
-    data: XOR<CustomizationUpdateWithoutDocumentsInput, CustomizationUncheckedUpdateWithoutDocumentsInput>
+  export type IntegrationDocumentUpdateManyWithWhereWithoutDocumentInput = {
+    where: IntegrationDocumentScalarWhereInput
+    data: XOR<IntegrationDocumentUpdateManyMutationInput, IntegrationDocumentUncheckedUpdateManyWithoutDocumentInput>
   }
 
-  export type CustomizationUpdateWithoutDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    active?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    author?: AnalystUpdateOneRequiredWithoutCreatedCustomizationsNestedInput
-    franchises?: FranchiseCustomizationUpdateManyWithoutCustomizationNestedInput
-  }
-
-  export type CustomizationUncheckedUpdateWithoutDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    active?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
-    franchises?: FranchiseCustomizationUncheckedUpdateManyWithoutCustomizationNestedInput
-  }
-
-  export type IntegrationUpsertWithoutDocumentsInput = {
-    update: XOR<IntegrationUpdateWithoutDocumentsInput, IntegrationUncheckedUpdateWithoutDocumentsInput>
-    create: XOR<IntegrationCreateWithoutDocumentsInput, IntegrationUncheckedCreateWithoutDocumentsInput>
-    where?: IntegrationWhereInput
-  }
-
-  export type IntegrationUpdateToOneWithWhereWithoutDocumentsInput = {
-    where?: IntegrationWhereInput
-    data: XOR<IntegrationUpdateWithoutDocumentsInput, IntegrationUncheckedUpdateWithoutDocumentsInput>
-  }
-
-  export type IntegrationUpdateWithoutDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    author?: AnalystUpdateOneRequiredWithoutCreatedIntegrationsNestedInput
-    franchises?: FranchiseIntegrationUpdateManyWithoutIntegrationNestedInput
-  }
-
-  export type IntegrationUncheckedUpdateWithoutDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
-    franchises?: FranchiseIntegrationUncheckedUpdateManyWithoutIntegrationNestedInput
+  export type IntegrationDocumentScalarWhereInput = {
+    AND?: IntegrationDocumentScalarWhereInput | IntegrationDocumentScalarWhereInput[]
+    OR?: IntegrationDocumentScalarWhereInput[]
+    NOT?: IntegrationDocumentScalarWhereInput | IntegrationDocumentScalarWhereInput[]
+    integrationId?: StringFilter<"IntegrationDocument"> | string
+    documentId?: StringFilter<"IntegrationDocument"> | string
+    linkedAt?: DateTimeFilter<"IntegrationDocument"> | Date | string
   }
 
   export type AnalystCreateWithoutCreatedCustomizationsInput = {
@@ -21111,6 +25181,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
@@ -21130,6 +25201,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -21170,37 +25242,23 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type DocumentCreateWithoutCustomizationInput = {
-    id?: string
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedDocumentsInput
-    franchise: FranchiseCreateNestedOneWithoutDocumentsInput
-    rule?: BusinessRuleCreateNestedOneWithoutDocumentsInput
-    integration?: IntegrationCreateNestedOneWithoutDocumentsInput
+  export type CustomizationDocumentCreateWithoutCustomizationInput = {
+    linkedAt?: Date | string
+    document: DocumentCreateNestedOneWithoutCustomizationLinksInput
   }
 
-  export type DocumentUncheckedCreateWithoutCustomizationInput = {
-    id?: string
-    franchiseId: string
-    ruleId?: string | null
-    integrationId?: string | null
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
+  export type CustomizationDocumentUncheckedCreateWithoutCustomizationInput = {
+    documentId: string
+    linkedAt?: Date | string
   }
 
-  export type DocumentCreateOrConnectWithoutCustomizationInput = {
-    where: DocumentWhereUniqueInput
-    create: XOR<DocumentCreateWithoutCustomizationInput, DocumentUncheckedCreateWithoutCustomizationInput>
+  export type CustomizationDocumentCreateOrConnectWithoutCustomizationInput = {
+    where: CustomizationDocumentWhereUniqueInput
+    create: XOR<CustomizationDocumentCreateWithoutCustomizationInput, CustomizationDocumentUncheckedCreateWithoutCustomizationInput>
   }
 
-  export type DocumentCreateManyCustomizationInputEnvelope = {
-    data: DocumentCreateManyCustomizationInput | DocumentCreateManyCustomizationInput[]
+  export type CustomizationDocumentCreateManyCustomizationInputEnvelope = {
+    data: CustomizationDocumentCreateManyCustomizationInput | CustomizationDocumentCreateManyCustomizationInput[]
     skipDuplicates?: boolean
   }
 
@@ -21227,6 +25285,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
@@ -21246,6 +25305,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -21269,20 +25329,148 @@ export namespace Prisma {
     data: XOR<FranchiseCustomizationUpdateManyMutationInput, FranchiseCustomizationUncheckedUpdateManyWithoutCustomizationInput>
   }
 
-  export type DocumentUpsertWithWhereUniqueWithoutCustomizationInput = {
-    where: DocumentWhereUniqueInput
-    update: XOR<DocumentUpdateWithoutCustomizationInput, DocumentUncheckedUpdateWithoutCustomizationInput>
-    create: XOR<DocumentCreateWithoutCustomizationInput, DocumentUncheckedCreateWithoutCustomizationInput>
+  export type CustomizationDocumentUpsertWithWhereUniqueWithoutCustomizationInput = {
+    where: CustomizationDocumentWhereUniqueInput
+    update: XOR<CustomizationDocumentUpdateWithoutCustomizationInput, CustomizationDocumentUncheckedUpdateWithoutCustomizationInput>
+    create: XOR<CustomizationDocumentCreateWithoutCustomizationInput, CustomizationDocumentUncheckedCreateWithoutCustomizationInput>
   }
 
-  export type DocumentUpdateWithWhereUniqueWithoutCustomizationInput = {
-    where: DocumentWhereUniqueInput
-    data: XOR<DocumentUpdateWithoutCustomizationInput, DocumentUncheckedUpdateWithoutCustomizationInput>
+  export type CustomizationDocumentUpdateWithWhereUniqueWithoutCustomizationInput = {
+    where: CustomizationDocumentWhereUniqueInput
+    data: XOR<CustomizationDocumentUpdateWithoutCustomizationInput, CustomizationDocumentUncheckedUpdateWithoutCustomizationInput>
   }
 
-  export type DocumentUpdateManyWithWhereWithoutCustomizationInput = {
-    where: DocumentScalarWhereInput
-    data: XOR<DocumentUpdateManyMutationInput, DocumentUncheckedUpdateManyWithoutCustomizationInput>
+  export type CustomizationDocumentUpdateManyWithWhereWithoutCustomizationInput = {
+    where: CustomizationDocumentScalarWhereInput
+    data: XOR<CustomizationDocumentUpdateManyMutationInput, CustomizationDocumentUncheckedUpdateManyWithoutCustomizationInput>
+  }
+
+  export type CustomizationCreateWithoutDocumentLinksInput = {
+    id?: string
+    name: string
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    author?: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
+    franchises?: FranchiseCustomizationCreateNestedManyWithoutCustomizationInput
+  }
+
+  export type CustomizationUncheckedCreateWithoutDocumentLinksInput = {
+    id?: string
+    name: string
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    authorId?: string
+    franchises?: FranchiseCustomizationUncheckedCreateNestedManyWithoutCustomizationInput
+  }
+
+  export type CustomizationCreateOrConnectWithoutDocumentLinksInput = {
+    where: CustomizationWhereUniqueInput
+    create: XOR<CustomizationCreateWithoutDocumentLinksInput, CustomizationUncheckedCreateWithoutDocumentLinksInput>
+  }
+
+  export type DocumentCreateWithoutCustomizationLinksInput = {
+    id?: string
+    filePath: string
+    nameFile: string
+    version?: number
+    uploadedAt?: Date | string
+    updatedAt?: Date | string
+    uploadedBy: AnalystCreateNestedOneWithoutUploadedDocumentsInput
+    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedDocumentsInput
+    ruleLinks?: RuleDocumentCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentCreateNestedManyWithoutDocumentInput
+  }
+
+  export type DocumentUncheckedCreateWithoutCustomizationLinksInput = {
+    id?: string
+    filePath: string
+    nameFile: string
+    version?: number
+    uploadedAt?: Date | string
+    updatedAt?: Date | string
+    uploadedById: string
+    updatedById?: string | null
+    ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
+    integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
+  }
+
+  export type DocumentCreateOrConnectWithoutCustomizationLinksInput = {
+    where: DocumentWhereUniqueInput
+    create: XOR<DocumentCreateWithoutCustomizationLinksInput, DocumentUncheckedCreateWithoutCustomizationLinksInput>
+  }
+
+  export type CustomizationUpsertWithoutDocumentLinksInput = {
+    update: XOR<CustomizationUpdateWithoutDocumentLinksInput, CustomizationUncheckedUpdateWithoutDocumentLinksInput>
+    create: XOR<CustomizationCreateWithoutDocumentLinksInput, CustomizationUncheckedCreateWithoutDocumentLinksInput>
+    where?: CustomizationWhereInput
+  }
+
+  export type CustomizationUpdateToOneWithWhereWithoutDocumentLinksInput = {
+    where?: CustomizationWhereInput
+    data: XOR<CustomizationUpdateWithoutDocumentLinksInput, CustomizationUncheckedUpdateWithoutDocumentLinksInput>
+  }
+
+  export type CustomizationUpdateWithoutDocumentLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    author?: AnalystUpdateOneRequiredWithoutCreatedCustomizationsNestedInput
+    franchises?: FranchiseCustomizationUpdateManyWithoutCustomizationNestedInput
+  }
+
+  export type CustomizationUncheckedUpdateWithoutDocumentLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authorId?: StringFieldUpdateOperationsInput | string
+    franchises?: FranchiseCustomizationUncheckedUpdateManyWithoutCustomizationNestedInput
+  }
+
+  export type DocumentUpsertWithoutCustomizationLinksInput = {
+    update: XOR<DocumentUpdateWithoutCustomizationLinksInput, DocumentUncheckedUpdateWithoutCustomizationLinksInput>
+    create: XOR<DocumentCreateWithoutCustomizationLinksInput, DocumentUncheckedCreateWithoutCustomizationLinksInput>
+    where?: DocumentWhereInput
+  }
+
+  export type DocumentUpdateToOneWithWhereWithoutCustomizationLinksInput = {
+    where?: DocumentWhereInput
+    data: XOR<DocumentUpdateWithoutCustomizationLinksInput, DocumentUncheckedUpdateWithoutCustomizationLinksInput>
+  }
+
+  export type DocumentUpdateWithoutCustomizationLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedBy?: AnalystUpdateOneRequiredWithoutUploadedDocumentsNestedInput
+    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedDocumentsNestedInput
+    ruleLinks?: RuleDocumentUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type DocumentUncheckedUpdateWithoutCustomizationLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type FranchiseCreateWithoutCustomizationsInput = {
@@ -21296,7 +25484,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
   }
@@ -21312,7 +25499,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
   }
@@ -21330,7 +25516,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     author?: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
-    documents?: DocumentCreateNestedManyWithoutCustomizationInput
+    documentLinks?: CustomizationDocumentCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationUncheckedCreateWithoutFranchisesInput = {
@@ -21341,7 +25527,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     authorId?: string
-    documents?: DocumentUncheckedCreateNestedManyWithoutCustomizationInput
+    documentLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationCreateOrConnectWithoutFranchisesInput = {
@@ -21371,7 +25557,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
   }
@@ -21387,7 +25572,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
   }
@@ -21411,7 +25595,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     author?: AnalystUpdateOneRequiredWithoutCreatedCustomizationsNestedInput
-    documents?: DocumentUpdateManyWithoutCustomizationNestedInput
+    documentLinks?: CustomizationDocumentUpdateManyWithoutCustomizationNestedInput
   }
 
   export type CustomizationUncheckedUpdateWithoutFranchisesInput = {
@@ -21422,7 +25606,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorId?: StringFieldUpdateOperationsInput | string
-    documents?: DocumentUncheckedUpdateManyWithoutCustomizationNestedInput
+    documentLinks?: CustomizationDocumentUncheckedUpdateManyWithoutCustomizationNestedInput
   }
 
   export type AnalystCreateWithoutCreatedIntegrationsInput = {
@@ -21437,6 +25621,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
@@ -21456,6 +25641,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -21496,37 +25682,23 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type DocumentCreateWithoutIntegrationInput = {
-    id?: string
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedDocumentsInput
-    franchise: FranchiseCreateNestedOneWithoutDocumentsInput
-    rule?: BusinessRuleCreateNestedOneWithoutDocumentsInput
-    customization?: CustomizationCreateNestedOneWithoutDocumentsInput
+  export type IntegrationDocumentCreateWithoutIntegrationInput = {
+    linkedAt?: Date | string
+    document: DocumentCreateNestedOneWithoutIntegrationLinksInput
   }
 
-  export type DocumentUncheckedCreateWithoutIntegrationInput = {
-    id?: string
-    franchiseId: string
-    ruleId?: string | null
-    customizationId?: string | null
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
+  export type IntegrationDocumentUncheckedCreateWithoutIntegrationInput = {
+    documentId: string
+    linkedAt?: Date | string
   }
 
-  export type DocumentCreateOrConnectWithoutIntegrationInput = {
-    where: DocumentWhereUniqueInput
-    create: XOR<DocumentCreateWithoutIntegrationInput, DocumentUncheckedCreateWithoutIntegrationInput>
+  export type IntegrationDocumentCreateOrConnectWithoutIntegrationInput = {
+    where: IntegrationDocumentWhereUniqueInput
+    create: XOR<IntegrationDocumentCreateWithoutIntegrationInput, IntegrationDocumentUncheckedCreateWithoutIntegrationInput>
   }
 
-  export type DocumentCreateManyIntegrationInputEnvelope = {
-    data: DocumentCreateManyIntegrationInput | DocumentCreateManyIntegrationInput[]
+  export type IntegrationDocumentCreateManyIntegrationInputEnvelope = {
+    data: IntegrationDocumentCreateManyIntegrationInput | IntegrationDocumentCreateManyIntegrationInput[]
     skipDuplicates?: boolean
   }
 
@@ -21553,6 +25725,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
@@ -21572,6 +25745,7 @@ export namespace Prisma {
     mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -21595,20 +25769,144 @@ export namespace Prisma {
     data: XOR<FranchiseIntegrationUpdateManyMutationInput, FranchiseIntegrationUncheckedUpdateManyWithoutIntegrationInput>
   }
 
-  export type DocumentUpsertWithWhereUniqueWithoutIntegrationInput = {
-    where: DocumentWhereUniqueInput
-    update: XOR<DocumentUpdateWithoutIntegrationInput, DocumentUncheckedUpdateWithoutIntegrationInput>
-    create: XOR<DocumentCreateWithoutIntegrationInput, DocumentUncheckedCreateWithoutIntegrationInput>
+  export type IntegrationDocumentUpsertWithWhereUniqueWithoutIntegrationInput = {
+    where: IntegrationDocumentWhereUniqueInput
+    update: XOR<IntegrationDocumentUpdateWithoutIntegrationInput, IntegrationDocumentUncheckedUpdateWithoutIntegrationInput>
+    create: XOR<IntegrationDocumentCreateWithoutIntegrationInput, IntegrationDocumentUncheckedCreateWithoutIntegrationInput>
   }
 
-  export type DocumentUpdateWithWhereUniqueWithoutIntegrationInput = {
-    where: DocumentWhereUniqueInput
-    data: XOR<DocumentUpdateWithoutIntegrationInput, DocumentUncheckedUpdateWithoutIntegrationInput>
+  export type IntegrationDocumentUpdateWithWhereUniqueWithoutIntegrationInput = {
+    where: IntegrationDocumentWhereUniqueInput
+    data: XOR<IntegrationDocumentUpdateWithoutIntegrationInput, IntegrationDocumentUncheckedUpdateWithoutIntegrationInput>
   }
 
-  export type DocumentUpdateManyWithWhereWithoutIntegrationInput = {
-    where: DocumentScalarWhereInput
-    data: XOR<DocumentUpdateManyMutationInput, DocumentUncheckedUpdateManyWithoutIntegrationInput>
+  export type IntegrationDocumentUpdateManyWithWhereWithoutIntegrationInput = {
+    where: IntegrationDocumentScalarWhereInput
+    data: XOR<IntegrationDocumentUpdateManyMutationInput, IntegrationDocumentUncheckedUpdateManyWithoutIntegrationInput>
+  }
+
+  export type IntegrationCreateWithoutDocumentLinksInput = {
+    id?: string
+    name: string
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    author?: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
+    franchises?: FranchiseIntegrationCreateNestedManyWithoutIntegrationInput
+  }
+
+  export type IntegrationUncheckedCreateWithoutDocumentLinksInput = {
+    id?: string
+    name: string
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    authorId?: string
+    franchises?: FranchiseIntegrationUncheckedCreateNestedManyWithoutIntegrationInput
+  }
+
+  export type IntegrationCreateOrConnectWithoutDocumentLinksInput = {
+    where: IntegrationWhereUniqueInput
+    create: XOR<IntegrationCreateWithoutDocumentLinksInput, IntegrationUncheckedCreateWithoutDocumentLinksInput>
+  }
+
+  export type DocumentCreateWithoutIntegrationLinksInput = {
+    id?: string
+    filePath: string
+    nameFile: string
+    version?: number
+    uploadedAt?: Date | string
+    updatedAt?: Date | string
+    uploadedBy: AnalystCreateNestedOneWithoutUploadedDocumentsInput
+    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedDocumentsInput
+    ruleLinks?: RuleDocumentCreateNestedManyWithoutDocumentInput
+    customizationLinks?: CustomizationDocumentCreateNestedManyWithoutDocumentInput
+  }
+
+  export type DocumentUncheckedCreateWithoutIntegrationLinksInput = {
+    id?: string
+    filePath: string
+    nameFile: string
+    version?: number
+    uploadedAt?: Date | string
+    updatedAt?: Date | string
+    uploadedById: string
+    updatedById?: string | null
+    ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
+    customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
+  }
+
+  export type DocumentCreateOrConnectWithoutIntegrationLinksInput = {
+    where: DocumentWhereUniqueInput
+    create: XOR<DocumentCreateWithoutIntegrationLinksInput, DocumentUncheckedCreateWithoutIntegrationLinksInput>
+  }
+
+  export type IntegrationUpsertWithoutDocumentLinksInput = {
+    update: XOR<IntegrationUpdateWithoutDocumentLinksInput, IntegrationUncheckedUpdateWithoutDocumentLinksInput>
+    create: XOR<IntegrationCreateWithoutDocumentLinksInput, IntegrationUncheckedCreateWithoutDocumentLinksInput>
+    where?: IntegrationWhereInput
+  }
+
+  export type IntegrationUpdateToOneWithWhereWithoutDocumentLinksInput = {
+    where?: IntegrationWhereInput
+    data: XOR<IntegrationUpdateWithoutDocumentLinksInput, IntegrationUncheckedUpdateWithoutDocumentLinksInput>
+  }
+
+  export type IntegrationUpdateWithoutDocumentLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    author?: AnalystUpdateOneRequiredWithoutCreatedIntegrationsNestedInput
+    franchises?: FranchiseIntegrationUpdateManyWithoutIntegrationNestedInput
+  }
+
+  export type IntegrationUncheckedUpdateWithoutDocumentLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authorId?: StringFieldUpdateOperationsInput | string
+    franchises?: FranchiseIntegrationUncheckedUpdateManyWithoutIntegrationNestedInput
+  }
+
+  export type DocumentUpsertWithoutIntegrationLinksInput = {
+    update: XOR<DocumentUpdateWithoutIntegrationLinksInput, DocumentUncheckedUpdateWithoutIntegrationLinksInput>
+    create: XOR<DocumentCreateWithoutIntegrationLinksInput, DocumentUncheckedCreateWithoutIntegrationLinksInput>
+    where?: DocumentWhereInput
+  }
+
+  export type DocumentUpdateToOneWithWhereWithoutIntegrationLinksInput = {
+    where?: DocumentWhereInput
+    data: XOR<DocumentUpdateWithoutIntegrationLinksInput, DocumentUncheckedUpdateWithoutIntegrationLinksInput>
+  }
+
+  export type DocumentUpdateWithoutIntegrationLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedBy?: AnalystUpdateOneRequiredWithoutUploadedDocumentsNestedInput
+    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedDocumentsNestedInput
+    ruleLinks?: RuleDocumentUpdateManyWithoutDocumentNestedInput
+    customizationLinks?: CustomizationDocumentUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type DocumentUncheckedUpdateWithoutIntegrationLinksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+    customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type FranchiseCreateWithoutIntegrationsInput = {
@@ -21622,7 +25920,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
   }
@@ -21638,7 +25935,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
   }
@@ -21655,7 +25951,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     author?: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
-    documents?: DocumentCreateNestedManyWithoutIntegrationInput
+    documentLinks?: IntegrationDocumentCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationUncheckedCreateWithoutFranchisesInput = {
@@ -21665,7 +25961,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     authorId?: string
-    documents?: DocumentUncheckedCreateNestedManyWithoutIntegrationInput
+    documentLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationCreateOrConnectWithoutFranchisesInput = {
@@ -21695,7 +25991,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
   }
@@ -21711,7 +26006,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
   }
@@ -21734,7 +26028,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     author?: AnalystUpdateOneRequiredWithoutCreatedIntegrationsNestedInput
-    documents?: DocumentUpdateManyWithoutIntegrationNestedInput
+    documentLinks?: IntegrationDocumentUpdateManyWithoutIntegrationNestedInput
   }
 
   export type IntegrationUncheckedUpdateWithoutFranchisesInput = {
@@ -21744,7 +26038,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorId?: StringFieldUpdateOperationsInput | string
-    documents?: DocumentUncheckedUpdateManyWithoutIntegrationNestedInput
+    documentLinks?: IntegrationDocumentUncheckedUpdateManyWithoutIntegrationNestedInput
   }
 
   export type FranchiseCreateWithoutNotesInput = {
@@ -21758,7 +26052,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
   }
@@ -21774,7 +26067,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
-    documents?: DocumentUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
   }
@@ -21795,6 +26087,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     mainResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityCreateNestedManyWithoutBackupAnalystInput
+    uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
@@ -21814,6 +26107,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     mainResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutMainAnalystInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutBackupAnalystInput
+    uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
@@ -21849,7 +26143,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
   }
@@ -21865,7 +26158,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
   }
@@ -21892,6 +26184,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
@@ -21911,6 +26204,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
     backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
@@ -21947,6 +26241,16 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type DocumentCreateManyUploadedByInput = {
+    id?: string
+    filePath: string
+    nameFile: string
+    version?: number
+    uploadedAt?: Date | string
+    updatedAt?: Date | string
+    updatedById?: string | null
+  }
+
   export type FranchiseCreateManyLastUpdatedByInput = {
     id?: string
     name: string
@@ -21980,14 +26284,12 @@ export namespace Prisma {
 
   export type DocumentCreateManyLastUpdatedByInput = {
     id?: string
-    franchiseId: string
-    ruleId?: string | null
-    customizationId?: string | null
-    integrationId?: string | null
     filePath: string
+    nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
+    uploadedById: string
   }
 
   export type CustomizationCreateManyAuthorInput = {
@@ -22091,6 +26393,42 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DocumentUpdateWithoutUploadedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedDocumentsNestedInput
+    ruleLinks?: RuleDocumentUpdateManyWithoutDocumentNestedInput
+    customizationLinks?: CustomizationDocumentUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type DocumentUncheckedUpdateWithoutUploadedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+    customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type DocumentUncheckedUpdateManyWithoutUploadedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type FranchiseUpdateWithoutLastUpdatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -22101,7 +26439,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
@@ -22117,7 +26454,6 @@ export namespace Prisma {
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -22176,7 +26512,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     franchise?: FranchiseUpdateOneRequiredWithoutRulesNestedInput
-    documents?: DocumentUpdateManyWithoutRuleNestedInput
+    documentLinks?: RuleDocumentUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleUncheckedUpdateWithoutLastUpdatedByInput = {
@@ -22187,7 +26523,7 @@ export namespace Prisma {
     content?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    documents?: DocumentUncheckedUpdateManyWithoutRuleNestedInput
+    documentLinks?: RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByInput = {
@@ -22203,37 +26539,37 @@ export namespace Prisma {
   export type DocumentUpdateWithoutLastUpdatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    franchise?: FranchiseUpdateOneRequiredWithoutDocumentsNestedInput
-    rule?: BusinessRuleUpdateOneWithoutDocumentsNestedInput
-    customization?: CustomizationUpdateOneWithoutDocumentsNestedInput
-    integration?: IntegrationUpdateOneWithoutDocumentsNestedInput
+    uploadedBy?: AnalystUpdateOneRequiredWithoutUploadedDocumentsNestedInput
+    ruleLinks?: RuleDocumentUpdateManyWithoutDocumentNestedInput
+    customizationLinks?: CustomizationDocumentUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateWithoutLastUpdatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
     filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+    customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
+    integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateManyWithoutLastUpdatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
     filePath?: StringFieldUpdateOperationsInput | string
+    nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedById?: StringFieldUpdateOperationsInput | string
   }
 
   export type CustomizationUpdateWithoutAuthorInput = {
@@ -22244,7 +26580,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     franchises?: FranchiseCustomizationUpdateManyWithoutCustomizationNestedInput
-    documents?: DocumentUpdateManyWithoutCustomizationNestedInput
+    documentLinks?: CustomizationDocumentUpdateManyWithoutCustomizationNestedInput
   }
 
   export type CustomizationUncheckedUpdateWithoutAuthorInput = {
@@ -22255,7 +26591,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     franchises?: FranchiseCustomizationUncheckedUpdateManyWithoutCustomizationNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutCustomizationNestedInput
+    documentLinks?: CustomizationDocumentUncheckedUpdateManyWithoutCustomizationNestedInput
   }
 
   export type CustomizationUncheckedUpdateManyWithoutAuthorInput = {
@@ -22274,7 +26610,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     franchises?: FranchiseIntegrationUpdateManyWithoutIntegrationNestedInput
-    documents?: DocumentUpdateManyWithoutIntegrationNestedInput
+    documentLinks?: IntegrationDocumentUpdateManyWithoutIntegrationNestedInput
   }
 
   export type IntegrationUncheckedUpdateWithoutAuthorInput = {
@@ -22284,7 +26620,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     franchises?: FranchiseIntegrationUncheckedUpdateManyWithoutIntegrationNestedInput
-    documents?: DocumentUncheckedUpdateManyWithoutIntegrationNestedInput
+    documentLinks?: IntegrationDocumentUncheckedUpdateManyWithoutIntegrationNestedInput
   }
 
   export type IntegrationUncheckedUpdateManyWithoutAuthorInput = {
@@ -22323,18 +26659,6 @@ export namespace Prisma {
     category?: string | null
     content?: string | null
     createdAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
-  }
-
-  export type DocumentCreateManyFranchiseInput = {
-    id?: string
-    ruleId?: string | null
-    customizationId?: string | null
-    integrationId?: string | null
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
     updatedAt?: Date | string
     updatedById?: string | null
   }
@@ -22439,7 +26763,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedRulesNestedInput
-    documents?: DocumentUpdateManyWithoutRuleNestedInput
+    documentLinks?: RuleDocumentUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleUncheckedUpdateWithoutFranchiseInput = {
@@ -22450,7 +26774,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    documents?: DocumentUncheckedUpdateManyWithoutRuleNestedInput
+    documentLinks?: RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleUncheckedUpdateManyWithoutFranchiseInput = {
@@ -22459,42 +26783,6 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type DocumentUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedDocumentsNestedInput
-    rule?: BusinessRuleUpdateOneWithoutDocumentsNestedInput
-    customization?: CustomizationUpdateOneWithoutDocumentsNestedInput
-    integration?: IntegrationUpdateOneWithoutDocumentsNestedInput
-  }
-
-  export type DocumentUncheckedUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type DocumentUncheckedUpdateManyWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
   }
@@ -22577,52 +26865,84 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type DocumentCreateManyRuleInput = {
-    id?: string
-    franchiseId: string
-    customizationId?: string | null
-    integrationId?: string | null
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
+  export type RuleDocumentCreateManyRuleInput = {
+    documentId: string
+    linkedAt?: Date | string
   }
 
-  export type DocumentUpdateWithoutRuleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedDocumentsNestedInput
-    franchise?: FranchiseUpdateOneRequiredWithoutDocumentsNestedInput
-    customization?: CustomizationUpdateOneWithoutDocumentsNestedInput
-    integration?: IntegrationUpdateOneWithoutDocumentsNestedInput
+  export type RuleDocumentUpdateWithoutRuleInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: DocumentUpdateOneRequiredWithoutRuleLinksNestedInput
   }
 
-  export type DocumentUncheckedUpdateWithoutRuleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+  export type RuleDocumentUncheckedUpdateWithoutRuleInput = {
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type DocumentUncheckedUpdateManyWithoutRuleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+  export type RuleDocumentUncheckedUpdateManyWithoutRuleInput = {
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RuleDocumentCreateManyDocumentInput = {
+    ruleId: string
+    linkedAt?: Date | string
+  }
+
+  export type CustomizationDocumentCreateManyDocumentInput = {
+    customizationId: string
+    linkedAt?: Date | string
+  }
+
+  export type IntegrationDocumentCreateManyDocumentInput = {
+    integrationId: string
+    linkedAt?: Date | string
+  }
+
+  export type RuleDocumentUpdateWithoutDocumentInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rule?: BusinessRuleUpdateOneRequiredWithoutDocumentLinksNestedInput
+  }
+
+  export type RuleDocumentUncheckedUpdateWithoutDocumentInput = {
+    ruleId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RuleDocumentUncheckedUpdateManyWithoutDocumentInput = {
+    ruleId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomizationDocumentUpdateWithoutDocumentInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customization?: CustomizationUpdateOneRequiredWithoutDocumentLinksNestedInput
+  }
+
+  export type CustomizationDocumentUncheckedUpdateWithoutDocumentInput = {
+    customizationId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomizationDocumentUncheckedUpdateManyWithoutDocumentInput = {
+    customizationId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationDocumentUpdateWithoutDocumentInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    integration?: IntegrationUpdateOneRequiredWithoutDocumentLinksNestedInput
+  }
+
+  export type IntegrationDocumentUncheckedUpdateWithoutDocumentInput = {
+    integrationId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationDocumentUncheckedUpdateManyWithoutDocumentInput = {
+    integrationId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseCustomizationCreateManyCustomizationInput = {
@@ -22634,16 +26954,9 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type DocumentCreateManyCustomizationInput = {
-    id?: string
-    franchiseId: string
-    ruleId?: string | null
-    integrationId?: string | null
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
+  export type CustomizationDocumentCreateManyCustomizationInput = {
+    documentId: string
+    linkedAt?: Date | string
   }
 
   export type FranchiseCustomizationUpdateWithoutCustomizationInput = {
@@ -22673,40 +26986,19 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type DocumentUpdateWithoutCustomizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedDocumentsNestedInput
-    franchise?: FranchiseUpdateOneRequiredWithoutDocumentsNestedInput
-    rule?: BusinessRuleUpdateOneWithoutDocumentsNestedInput
-    integration?: IntegrationUpdateOneWithoutDocumentsNestedInput
+  export type CustomizationDocumentUpdateWithoutCustomizationInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: DocumentUpdateOneRequiredWithoutCustomizationLinksNestedInput
   }
 
-  export type DocumentUncheckedUpdateWithoutCustomizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+  export type CustomizationDocumentUncheckedUpdateWithoutCustomizationInput = {
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type DocumentUncheckedUpdateManyWithoutCustomizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+  export type CustomizationDocumentUncheckedUpdateManyWithoutCustomizationInput = {
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseIntegrationCreateManyIntegrationInput = {
@@ -22718,16 +27010,9 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type DocumentCreateManyIntegrationInput = {
-    id?: string
-    franchiseId: string
-    ruleId?: string | null
-    customizationId?: string | null
-    filePath: string
-    version?: number
-    uploadedAt?: Date | string
-    updatedAt?: Date | string
-    updatedById?: string | null
+  export type IntegrationDocumentCreateManyIntegrationInput = {
+    documentId: string
+    linkedAt?: Date | string
   }
 
   export type FranchiseIntegrationUpdateWithoutIntegrationInput = {
@@ -22757,40 +27042,19 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type DocumentUpdateWithoutIntegrationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedDocumentsNestedInput
-    franchise?: FranchiseUpdateOneRequiredWithoutDocumentsNestedInput
-    rule?: BusinessRuleUpdateOneWithoutDocumentsNestedInput
-    customization?: CustomizationUpdateOneWithoutDocumentsNestedInput
+  export type IntegrationDocumentUpdateWithoutIntegrationInput = {
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: DocumentUpdateOneRequiredWithoutIntegrationLinksNestedInput
   }
 
-  export type DocumentUncheckedUpdateWithoutIntegrationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+  export type IntegrationDocumentUncheckedUpdateWithoutIntegrationInput = {
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type DocumentUncheckedUpdateManyWithoutIntegrationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    ruleId?: NullableStringFieldUpdateOperationsInput | string | null
-    customizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    filePath?: StringFieldUpdateOperationsInput | string
-    version?: IntFieldUpdateOperationsInput | number
-    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+  export type IntegrationDocumentUncheckedUpdateManyWithoutIntegrationInput = {
+    documentId?: StringFieldUpdateOperationsInput | string
+    linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
