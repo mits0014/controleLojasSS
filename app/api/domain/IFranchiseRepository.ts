@@ -1,3 +1,5 @@
+import { FranchiseResponseDTO } from "../dto/FranchiseDTO";
+
 export interface FranchiseEntity {
   id: string;
   name: string;
@@ -24,9 +26,10 @@ export interface UpdateFranchiseInput {
 }
 
 export interface IFranchiseRepository {
-  create(data: CreateFranchiseInput): Promise<FranchiseEntity>;
-  findAll(): Promise<FranchiseEntity[]>;
-  findById(id: string): Promise<FranchiseEntity | null>;
-  update(id: string, data: UpdateFranchiseInput): Promise<FranchiseEntity>;
-  deactivate(id: string, updatedById: string): Promise<FranchiseEntity>;
+  create(data: CreateFranchiseInput): Promise<FranchiseResponseDTO>;
+  findAll(): Promise<FranchiseResponseDTO[]>;
+  findById(id: string): Promise<FranchiseResponseDTO | null>;
+  findByName(name: string): Promise<FranchiseResponseDTO[]>;
+  update(id: string, data: UpdateFranchiseInput): Promise<FranchiseResponseDTO>;
+  deactivate(id: string, updatedById: string): Promise<FranchiseResponseDTO>;
 }

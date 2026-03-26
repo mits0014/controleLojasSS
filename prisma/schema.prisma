@@ -110,7 +110,7 @@ model RuleDocument {
   documentId String
   linkedAt   DateTime @default(now())
 
-  rule     BusinessRule @relation(fields: [ruleId], references: [id])
+  rule     BusinessRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
   document Document     @relation(fields: [documentId], references: [id])
 
   @@unique([ruleId, documentId])
@@ -156,7 +156,7 @@ model CustomizationDocument {
   documentId      String
   linkedAt        DateTime @default(now())
 
-  customization Customization @relation(fields: [customizationId], references: [id])
+  customization Customization @relation(fields: [customizationId], references: [id], onDelete: Cascade)
   document      Document      @relation(fields: [documentId], references: [id])
 
   @@unique([customizationId, documentId])
@@ -193,7 +193,7 @@ model IntegrationDocument {
   documentId    String
   linkedAt      DateTime @default(now())
 
-  integration Integration @relation(fields: [integrationId], references: [id])
+  integration Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
   document    Document    @relation(fields: [documentId], references: [id])
 
   @@unique([integrationId, documentId])

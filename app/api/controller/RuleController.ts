@@ -5,6 +5,18 @@ import { DomainError } from '../domain/errors';
 export class RuleController {
   constructor(private readonly ruleService: IRuleService) { }
 
+
+
+  getRules(request: NextRequest) {
+    const name = request.nextUrl.searchParams.get('name');
+    if (name) {
+      return this.getRulebyName(name);
+    }
+    return this.findAllRules(request);
+  }
+
+
+
   private handleApiError(error: unknown, context: string) {
     const message = error instanceof Error ? error.message : 'Unknown error';
 
@@ -21,12 +33,47 @@ export class RuleController {
     );
   }
 
-  async findAllRules(request: NextRequest) {
+  private async findAllRules(request: NextRequest) {
     try {
       const rules = await this.ruleService.findAllRules();
       return NextResponse.json({ success: true, data: rules });
     } catch (error) {
       return this.handleApiError(error, `GET /api/rules`);
+    }
+  }
+
+  private async getRulebyName(name: string) {
+    try {
+      const rule = await this.ruleService.findRuleByName(name);
+      return NextResponse.json({ success: true, data: rule });
+    } catch (error) {
+      return this.handleApiError(error, `GET /api/rules?name=${name}`);
+    }
+  }
+
+  async getRuleById(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+      const rule = await this.ruleService.findRuleById(params.id);
+      return NextResponse.json({ success: true, data: rule });
+    } catch (error) {
+      return this.handleApiError(error, `GET /api/rules/${params.id}`);
+    }
+  }
+
+
+  async createRule(request: NextRequest) {
+    try {
+      const body = await request.json();
+      const authorId = request.headers.get('x-user-id')
+
+       if (!authorId) {
+        return NextResponse.json({ error: 'User not authenticated' }, { status: 401 });
+      }
+
+      const newRule = await this.ruleService.createFranchiseRule('', body, authorId);
+      return NextResponse.json({ success: true, data: newRule }, { status: 201 });
+    } catch (error) {
+      return this.handleApiError(error, `POST /api/rules`);
     }
   }
 

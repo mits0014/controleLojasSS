@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ICustomizationService } from '../domain/ICustomizationService';
 import { DomainError } from '../domain/errors';
-import { CreateCustomizationDTO } from '../dto/CustomizationDTO';
+import { CreateCustomizationDTO, CustomizationResponseDTO } from '../dto/CustomizationDTO';
 
 export class CustomizationController {
   constructor(private readonly customizationService: ICustomizationService) {}
@@ -20,6 +20,40 @@ export class CustomizationController {
       { error: message || 'Internal server error', context },
       { status }
     );
+  }
+
+  async getCustomizationById(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+      const customization = await this.customizationService.findById(params.id);
+      if (!customization) {
+        return NextResponse.json({ success: false, message: 'Customization not found' }, { status: 404 });
+      }
+      return NextResponse.json({ success: true, data: customization });
+    } catch (error) {
+      return this.handleApiError(error, `GET /api/customizations/${params.id}`);
+    }
+  }
+
+  async getCustomization(request: NextRequest) {
+    const name = request.nextUrl.searchParams.get('name');
+    if (name) {
+      return this.getCustomizationByName(request);
+    }
+    return this.getAllCustomizations(request);
+  }
+
+  async getCustomizationByName(request: NextRequest) {
+    try {
+      const url = new URL(request.url);
+      const name = url.searchParams.get('name');
+      if (!name) {
+        return NextResponse.json({ success: false, message: 'Name query parameter is required' }, { status: 400 });
+      }
+      const customizations = await this.customizationService.getCustomizationByName(name);
+      return NextResponse.json({ success: true, data: customizations });
+    } catch (error) {
+      return this.handleApiError(error, 'GET /api/customizations?name={name}');
+    }
   }
 
   async getAllCustomizations(_request: NextRequest) {
@@ -59,6 +93,30 @@ export class CustomizationController {
       return NextResponse.json({ success: true, data: customization }, { status: 201 });
     } catch (error) {
       return this.handleApiError(error, `POST /api/franchises/${params.id}/customizations`);
+    }
+  }
+
+  async updateCustomization(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+      const data = await request.json() as Partial<CreateCustomizationDTO>;
+      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const updatedCustomization = await this.customizationService.updateCustomization(params.id, data, authorId);
+      return NextResponse.json({ success: true, data: updatedCustomization });
+    } catch (error) {
+      return this.handleApiError(error, `PUT /api/customizations/${params.id}`);
+    }
+  }
+
+  async deleteCustomization(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+      const authorId = request.headers.get('x-user-id');
+      if (!authorId) {
+        return NextResponse.json({ error: 'User not authenticated' }, { status: 401 });
+      }
+      await this.customizationService.deleteCustomization(params.id, authorId);
+      return NextResponse.json({ success: true, data: {} });
+    } catch (error) {
+      return this.handleApiError(error, `DELETE /api/customizations/${params.id}`);
     }
   }
 }

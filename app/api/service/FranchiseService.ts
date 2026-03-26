@@ -24,6 +24,14 @@ export class FranchiseService implements IFranchiseService {
     return franchises as FranchiseResponseDTO[];
   }
 
+  async searchFranchisesByName(name: string): Promise<FranchiseResponseDTO[]> {
+    if (!name || name.trim() === '') {
+      return [];
+    }
+    const results = await this.franchiseRepository.findByName(name);
+    return results;
+  }
+
   async getFranchiseById(id: string): Promise<FranchiseResponseDTO> {
     const franchise = await this.franchiseRepository.findById(id);
     if (!franchise) {

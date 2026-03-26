@@ -1,6 +1,6 @@
 import { prisma } from '../infra/prisma';
 import { IAnalystRepository, CreateAnalystInput, UpdateAnalystInput } from '../domain/IAnalystRepository';
-import { AnalystResponseDTO, CreateAnalystDTO, UpdateAnalystDTO } from '../dto/AnalystDTO';
+import { AnalystResponseDTO } from '../dto/AnalystDTO';
 
 export class AnalystRepository implements IAnalystRepository {
   async findAll(): Promise<AnalystResponseDTO[]> {

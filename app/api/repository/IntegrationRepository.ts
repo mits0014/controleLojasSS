@@ -3,8 +3,103 @@ import { IIntegrationRepository } from '../domain/IIntegrationRepository';
 import { CreateIntegrationDTO, IntegrationResponseDTO, FranchiseIntegrationDTO } from '../dto/IntegrationDTO';
 
 export class IntegrationRepository implements IIntegrationRepository {
+  async findById(id: string): Promise<IntegrationResponseDTO | null> {
+    const record = await prisma.integration.findUnique({
+      where: { id },
+      include: {
+        documentLinks: {
+          select: {
+            document: {
+              select: {
+                filePath: true
+              }
+            }
+          }
+        }
+      }
+    });
+
+    if (!record) return null;
+
+    return {
+      id: record.id,
+      name: record.name,
+      description: record.description,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      integrationDocuments: record.documentLinks.map(link => link.document.filePath),
+    };
+  }
+
+ async findByName(name: string): Promise<IntegrationResponseDTO[]> {
+    // 1. Limpar e preparar os termos de busca
+    const terms = name
+      .trim()
+      .split('%') // Divide por porcentagem
+      .filter(t => t.length > 2)
+      .map(t => `${t}:*`);
+
+    if (terms.length === 0) {
+      return [];
+    }
+
+    const searchQuery = terms.join(' | ');
+
+    const results = await prisma.$queryRaw<any[]>`
+  WITH SearchedIntegrations AS (
+    SELECT 
+      a."id",
+      a."name",
+      a."description",
+      a."authorId",
+      a."createdAt",
+      a."updatedAt",
+      ts_rank(
+        to_tsvector('portuguese', unaccent(a."name")), 
+        to_tsquery('portuguese', unaccent(${searchQuery}))
+      ) as relevance
+    FROM "Integration" a
+    WHERE 
+      to_tsvector('portuguese', unaccent(a."name")) @@ to_tsquery('portuguese', unaccent(${searchQuery}))
+    ORDER BY relevance DESC
+    LIMIT 50
+  )
+
+  SELECT 
+    sc.*,
+    COALESCE(
+      jsonb_agg(c."filePath") FILTER (WHERE c."filePath" IS NOT NULL), 
+      '[]'::jsonb
+    ) as "filePaths"
+  FROM SearchedIntegrations sc
+  LEFT JOIN "IntegrationDocument" b ON sc."id" = b."integrationId"
+  LEFT JOIN "Document" c ON b."documentId" = c."id"
+  GROUP BY 
+    sc."id", 
+    sc."name", 
+    sc."description", 
+    sc."authorId", 
+    sc."createdAt", 
+    sc."updatedAt", 
+    sc.relevance
+  ORDER BY sc.relevance DESC;
+`;
+
+    return results.map((doc) => ({
+      id: doc.id,
+      name: doc.name,
+      description: doc.description,
+      authorId: doc.authorId,
+      createdAt: doc.createdAt,
+      updatedAt: doc.updatedAt,
+      active: doc.active,
+      documentLinks: doc.filePaths,
+    }));
+  }
+
   async findAll(): Promise<IntegrationResponseDTO[]> {
-    return prisma.integration.findMany({
+    const records = await prisma.integration.findMany({
       orderBy: { name: 'asc' },
       include: {
         documentLinks: {
@@ -18,28 +113,75 @@ export class IntegrationRepository implements IIntegrationRepository {
         }
       }
     });
+
+    return records.map(record => ({
+      id: record.id,
+      name: record.name,
+      description: record.description,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      integrationDocuments: record.documentLinks.map(link => link.document.filePath),
+    }));
   }
 
   async create(data: CreateIntegrationDTO, authorId: string): Promise<IntegrationResponseDTO> {
-    return prisma.integration.create({
+    console.log("id dos documentos recebidos no repository:", data.documentIds);
+    const record = await prisma.integration.create({
       data: {
         name: data.name,
         description: data.description,
         authorId,
         documentLinks: {
-          create: data.documentIds?.map(documentId => ({
-            documentId,
+          create: (data.documentIds || []).map(documentId => ({
+            documentId
           })),
         },
       },
+      include: {
+        documentLinks: {
+          include: {
+            document: {
+              select: {
+                filePath: true
+              }
+            }
+          }
+        }
+      }
     });
+
+    return {
+      id: record.id,
+      name: record.name,
+      description: record.description,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      integrationDocuments: record.documentLinks.map(link => link.document.filePath),
+    };
   }
 
   async findFranchiseIntegrations(franchiseId: string): Promise<FranchiseIntegrationDTO[]> {
     const records = await prisma.franchiseIntegration.findMany({
       where: { franchiseId, active: true },
       include: {
-        integration: { select: { name: true } },
+        integration: {
+          select: {
+            name: true
+          },
+          include: {
+            documentLinks: {
+              include: {
+                document: {
+                  select: {
+                    filePath: true
+                  }
+                }
+              }
+            }
+          }
+        },
         franchise: { select: { name: true } },
       },
     });
@@ -54,7 +196,51 @@ export class IntegrationRepository implements IIntegrationRepository {
       activatedAt: record.activatedAt,
       deactivatedAt: record.deactivatedAt,
       updatedAt: record.updatedAt,
+      integrationDocuments: record.integration.documentLinks.map(link => link.document.filePath),
     }));
+  }
+
+  async update(id: string, data: Partial<CreateIntegrationDTO>): Promise<IntegrationResponseDTO> {
+    const record = await prisma.integration.update({
+      where: { id },
+      data: {
+        name: data.name,
+        description: data.description,
+        documentLinks: {
+          deleteMany: {}, // Remove links antigos
+          create: (data.documentIds || []).map(documentId => ({
+            documentId
+          })),
+        },
+      },
+      include: {
+        documentLinks: {
+          include: {
+            document: {
+              select: {
+                filePath: true
+              }
+            }
+          }
+        }
+      }
+    })
+    
+    return {
+      id: record.id,
+      name: record.name,
+      description: record.description,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      integrationDocuments: record.documentLinks.map(link => link.document.filePath),
+    };
+  }
+
+  async delete(id: string): Promise<void> {
+    await prisma.integration.delete({
+      where: { id },
+    });
   }
 
   async activateForFranchise(franchiseId: string, integrationId: string): Promise<FranchiseIntegrationDTO> {
@@ -64,7 +250,22 @@ export class IntegrationRepository implements IIntegrationRepository {
         integrationId,
       },
       include: {
-        integration: { select: { name: true } },
+        integration: {
+          select: {
+            name: true
+          },
+          include: {
+            documentLinks: {
+              include: {
+                document: {
+                  select: {
+                    filePath: true
+                  }
+                }
+              }
+            }
+          }
+        },
         franchise: { select: { name: true } },
       },
     });
@@ -79,6 +280,9 @@ export class IntegrationRepository implements IIntegrationRepository {
       activatedAt: record.activatedAt,
       deactivatedAt: record.deactivatedAt,
       updatedAt: record.updatedAt,
+      integrationDocuments: record.integration.documentLinks.map(
+        link => link.document.filePath
+      )
     };
   }
 }

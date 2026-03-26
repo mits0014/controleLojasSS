@@ -14,6 +14,7 @@ export async function proxy(request: NextRequest) {
   if (
     pathname === '/api/routes/auth/login' || 
     pathname === '/api/swagger' || 
+    pathname === '/api/routes/analysts' ||
     pathname.startsWith('/api-docs')
   ) {
     return NextResponse.next();
@@ -39,6 +40,8 @@ export async function proxy(request: NextRequest) {
     // 4. Verify token on Edge runtime with jose
     const secretKey = process.env.JWT_SECRET || 'super-secret-default-key';
     const secret = new TextEncoder().encode(secretKey);
+
+    console.log('Verifying JWT token with secret:', secretKey);
 
     const { payload } = await jwtVerify(token, secret);
 

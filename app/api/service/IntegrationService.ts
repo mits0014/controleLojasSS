@@ -1,13 +1,30 @@
 import { IIntegrationService } from '../domain/IIntegrationService';
-import { IIntegrationRepository, FranchiseIntegrationDTO } from '../domain/IIntegrationRepository';
-import { CreateIntegrationDTO, IntegrationResponseDTO } from '../dto/IntegrationDTO';
+import { IIntegrationRepository } from '../domain/IIntegrationRepository';
+import { CreateIntegrationDTO, IntegrationResponseDTO, FranchiseIntegrationDTO } from '../dto/IntegrationDTO';
 import { ValidationError } from '../domain/errors';
 
 export class IntegrationService implements IIntegrationService {
   constructor(private readonly integrationRepository: IIntegrationRepository) {}
+  async updateIntegration(id: string, data: Partial<CreateIntegrationDTO>): Promise<IntegrationResponseDTO> {
+    if (!data.name) {
+      throw new ValidationError('Integration name is required');
+    }
+    return this.integrationRepository.update(id, data);
+  }
+  async deleteIntegration(id: string): Promise<void> {
+    return this.integrationRepository.delete(id);
+  }
 
   async getAllIntegrations(): Promise<IntegrationResponseDTO[]> {
     return this.integrationRepository.findAll();
+  }
+
+  getIntegrationsByName(name: string): Promise<IntegrationResponseDTO[]> {
+    return this.integrationRepository.findByName(name);
+  }
+
+  getIntegrationById(id: string): Promise<IntegrationResponseDTO | null> {
+    return this.integrationRepository.findById(id);
   }
 
   async createIntegration(data: CreateIntegrationDTO, authorId: string): Promise<IntegrationResponseDTO> {

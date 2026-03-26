@@ -3,20 +3,171 @@ import { ICustomizationRepository } from '../domain/ICustomizationRepository';
 import { CreateCustomizationDTO, CustomizationResponseDTO, FranchiseCustomizationDTO } from '../dto/CustomizationDTO';
 
 export class CustomizationRepository implements ICustomizationRepository {
-  async findAll(): Promise<CustomizationResponseDTO[]> {
-    return prisma.customization.findMany({
-      orderBy: { name: 'asc' },
+async findById(id: string): Promise<CustomizationResponseDTO | null> {
+    const record = await prisma.customization.findUnique({
+      where: { id },
+      include: {
+        documentLinks: {
+          include: {
+            document: {
+              select: {
+                filePath: true
+              }
+            }
+          }
+        },
+      },
     });
+
+    if (!record) {
+      return null;
+    }
+
+    return {
+      id: record.id,
+      name: record.name,
+      description: record.description,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      active: record.active,
+      documentLinks: record.documentLinks.map(link => link.document.filePath),
+    };
+  }
+
+  async findAll(): Promise<CustomizationResponseDTO[]> {
+    console.log('Repository: Fetching all customizations');
+    const records = await prisma.customization.findMany({
+      orderBy: { name: 'asc' },
+      include: {
+        documentLinks: {
+          include: {
+            document: {
+              select: {
+                filePath: true
+              }
+            }
+          }
+        },
+      },
+    });
+
+    return records.map(record => ({
+      id: record.id,
+      name: record.name,
+      description: record.description,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      active: record.active,
+      documentLinks: record.documentLinks.map(link => link.document.filePath),
+    }));
+  }
+
+  async findByName(name: string): Promise<CustomizationResponseDTO[]> {
+    // 1. Limpar e preparar os termos de busca
+    const terms = name
+      .trim()
+      .split('%') // Divide por porcentagem
+      .filter(t => t.length > 2)
+      .map(t => `${t}:*`);
+
+    if (terms.length === 0) {
+      return [];
+    }
+
+    const searchQuery = terms.join(' | ');
+
+    const results = await prisma.$queryRaw<any[]>`
+  WITH SearchedCustomizations AS (
+    SELECT 
+      a."id",
+      a."name",
+      a."description",
+      a."authorId",
+      a."createdAt",
+      a."updatedAt",
+      a."active",
+      ts_rank(
+        to_tsvector('portuguese', unaccent(a."name")), 
+        to_tsquery('portuguese', unaccent(${searchQuery}))
+      ) as relevance
+    FROM "Customization" a
+    WHERE 
+      to_tsvector('portuguese', unaccent(a."name")) @@ to_tsquery('portuguese', unaccent(${searchQuery}))
+    ORDER BY relevance DESC
+    LIMIT 50
+  )
+
+  SELECT 
+    sc.*,
+    COALESCE(
+      jsonb_agg(c."filePath") FILTER (WHERE c."filePath" IS NOT NULL), 
+      '[]'::jsonb
+    ) as "filePaths"
+  FROM SearchedCustomizations sc
+  LEFT JOIN "CustomizationDocument" b ON sc."id" = b."customizationId"
+  LEFT JOIN "Document" c ON b."documentId" = c."id"
+  GROUP BY 
+    sc."id", 
+    sc."name", 
+    sc."description", 
+    sc."authorId", 
+    sc."createdAt", 
+    sc."updatedAt", 
+    sc."active", 
+    sc.relevance
+  ORDER BY sc.relevance DESC;
+`;
+
+    return results.map((doc) => ({
+      id: doc.id,
+      name: doc.name,
+      description: doc.description,
+      authorId: doc.authorId,
+      createdAt: doc.createdAt,
+      updatedAt: doc.updatedAt,
+      active: doc.active,
+      documentLinks: doc.filePaths,
+    }));
   }
 
   async create(data: CreateCustomizationDTO, authorId: string): Promise<CustomizationResponseDTO> {
-    return prisma.customization.create({
+    console.log("id dos documentos recebidos no repository:", data.documentIds);
+    const record = await prisma.customization.create({
       data: {
         name: data.name,
         description: data.description,
         authorId,
+        documentLinks: {
+          create: (data.documentIds || []).map(documentId => ({
+            documentId
+          })),
+        },
+      },
+      include: {
+        documentLinks: {
+          include: {
+            document: {
+              select: {
+                filePath: true
+              }
+            }
+          }
+        },
       },
     });
+
+    return {
+      id: record.id,
+      name: record.name,
+      description: record.description,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      active: record.active,
+      documentLinks: record.documentLinks.map(link => link.document.filePath),
+    };
   }
 
   async findFranchiseCustomizations(franchiseId: string): Promise<FranchiseCustomizationDTO[]> {
@@ -93,5 +244,45 @@ export class CustomizationRepository implements ICustomizationRepository {
       deactivatedAt: record.deactivatedAt,
       updatedAt: record.updatedAt,
     };
+  }
+
+   update(id: string, data: Partial<CreateCustomizationDTO>, authorId: string): Promise<CustomizationResponseDTO> {
+     return prisma.customization.update({
+      where: { id },
+      data: {
+        name: data.name,
+        description: data.description,
+        authorId,
+        documentLinks: data.documentIds ? {
+          deleteMany: {}, // Remove links antigos
+          create: data.documentIds.map(documentId => ({ documentId })) // Adiciona novos links
+        } : undefined,
+      },
+      include: {
+        documentLinks: {
+          include: {
+            document: {
+              select: {
+                filePath: true
+              }
+            }
+          }
+        },
+      },
+    }).then(record => ({
+      id: record.id,
+      name: record.name,
+      description: record.description,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      active: record.active,
+      documentLinks: record.documentLinks.map(link => link.document.filePath),
+    }));
+  }
+  delete(id: string, authorId: string): Promise<void> {
+    return prisma.customization.delete({
+      where: { id },
+    }).then(() => {});
   }
 }

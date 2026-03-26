@@ -18,7 +18,7 @@ export class AuthService {
     if (!email || !password) {
       throw new Error('Email e senha são obrigatórios.');
     }
-
+    
     const analyst = await this.analystRepository.findByEmail(email);
 
     if (!analyst) {

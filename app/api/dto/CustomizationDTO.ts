@@ -1,6 +1,7 @@
 export interface CreateCustomizationDTO {
   name: string;
   description?: string;
+  documentIds?: string[] | null;
 }
 
 export interface CustomizationResponseDTO {
@@ -11,6 +12,7 @@ export interface CustomizationResponseDTO {
   authorId: string;
   createdAt: Date;
   updatedAt: Date;
+  documentLinks?: string[] | null;
 }
 
 export interface FranchiseCustomizationDTO {
