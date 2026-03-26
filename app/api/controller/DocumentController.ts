@@ -86,8 +86,8 @@ export class DocumentController {
 
   async createDocument(request: NextRequest) {
     try {
-      const body = await request.json();
       const authorId = request.headers.get('x-user-id') || 'system-user';
+      const body = await request.json();
 
       const newDocument = await this.documentService.createDocument(body, authorId);
       return NextResponse.json({ success: true, data: newDocument }, { status: 201 });
@@ -98,8 +98,11 @@ export class DocumentController {
 
   async updateDocument(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
-      const body = await request.json();
-      const documentId = (await params).id;
+      const [body, resolvedParams] = await Promise.all([
+        request.json(),
+        params
+      ]);
+      const documentId = resolvedParams.id;
       const updatedDocument = await this.documentService.updateDocument(documentId, body);
       return NextResponse.json({ success: true, data: updatedDocument });
     } catch (error) {

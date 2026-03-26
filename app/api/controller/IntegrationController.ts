@@ -62,8 +62,8 @@ export class IntegrationController {
 
   async createIntegration(request: NextRequest) {
     try {
-      const data = await request.json();
       const authorId = request.headers.get('x-user-id') || 'system-user';
+      const data = await request.json();
       const newIntegration = await this.integrationService.createIntegration(data, authorId);
       return NextResponse.json({ success: true, data: newIntegration }, { status: 201 });
     } catch (error) {

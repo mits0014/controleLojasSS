@@ -32,8 +32,8 @@ export class NoteController {
 
   async createNote(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const body = await request.json();
       const authorId = request.headers.get('x-user-id') || 'system-user';
+      const body = await request.json();
       
       const newNote = await this.noteService.createNote(params.id, authorId, body);
       return NextResponse.json({ success: true, data: newNote }, { status: 201 });

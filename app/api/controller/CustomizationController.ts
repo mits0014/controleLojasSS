@@ -67,8 +67,8 @@ export class CustomizationController {
 
   async createCustomization(request: NextRequest) {
     try {
-      const data = await request.json() as CreateCustomizationDTO;
       const authorId = request.headers.get('x-user-id') || 'system-user';
+      const data = await request.json() as CreateCustomizationDTO;
       const customization = await this.customizationService.createCustomization(data, authorId);
       return NextResponse.json(customization, { status: 201 });
     } catch (error) {
@@ -98,8 +98,8 @@ export class CustomizationController {
 
   async updateCustomization(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const data = await request.json() as Partial<CreateCustomizationDTO>;
       const authorId = request.headers.get('x-user-id') || 'system-user';
+      const data = await request.json() as Partial<CreateCustomizationDTO>;
       const updatedCustomization = await this.customizationService.updateCustomization(params.id, data, authorId);
       return NextResponse.json({ success: true, data: updatedCustomization });
     } catch (error) {

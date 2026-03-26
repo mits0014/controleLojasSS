@@ -37,11 +37,10 @@ export class FranchiseController {
 
   async create(request: NextRequest) {
     try {
-      const body = await request.json();
-      
       // For MVP, we simulate an authorId since auth isn't wired yet. 
       // In a real scenario, this comes from the session/token.
       const authorId = request.headers.get('x-user-id') || 'system-user';
+      const body = await request.json();
       
       const newFranchise = await this.franchiseService.createFranchise(body, authorId);
       
@@ -62,8 +61,8 @@ export class FranchiseController {
 
   async update(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const body = await request.json();
       const authorId = request.headers.get('x-user-id') || 'system-user';
+      const body = await request.json();
       
       const updated = await this.franchiseService.updateFranchise(params.id, body, authorId);
       return NextResponse.json({ success: true, data: updated });

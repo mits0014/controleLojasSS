@@ -63,13 +63,13 @@ export class RuleController {
 
   async createRule(request: NextRequest) {
     try {
-      const body = await request.json();
-      const authorId = request.headers.get('x-user-id')
+      const authorId = request.headers.get('x-user-id');
 
-       if (!authorId) {
+      if (!authorId) {
         return NextResponse.json({ error: 'User not authenticated' }, { status: 401 });
       }
 
+      const body = await request.json();
       const newRule = await this.ruleService.createFranchiseRule('', body, authorId);
       return NextResponse.json({ success: true, data: newRule }, { status: 201 });
     } catch (error) {
@@ -89,14 +89,14 @@ export class RuleController {
 
   async createFranchiseRule(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const body = await request.json();
-      const authorId = request.headers.get('x-user-id')
+      const paramId = params.id;
+      const authorId = request.headers.get('x-user-id');
 
-       if (!authorId) {
+      if (!authorId) {
         return NextResponse.json({ error: 'User not authenticated' }, { status: 401 });
       }
 
-      const paramId = params.id;
+      const body = await request.json();
 
       const newRule = await this.ruleService.createFranchiseRule(paramId, body, authorId);
       return NextResponse.json({ success: true, data: newRule }, { status: 201 });
