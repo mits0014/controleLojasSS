@@ -47,7 +47,7 @@ export class DocumentController {
 
   async getDocumentById({ params }: { params: { id: string } }) {
     try {
-      const documentId = params.id;
+      const documentId = parseInt(params.id, 10);
 
       const document = await this.documentService.getDocumentById(documentId);
 
@@ -86,7 +86,7 @@ export class DocumentController {
 
   async createDocument(request: NextRequest) {
     try {
-      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
       const body = await request.json();
 
       const newDocument = await this.documentService.createDocument(body, authorId);
@@ -102,7 +102,7 @@ export class DocumentController {
         request.json(),
         params
       ]);
-      const documentId = resolvedParams.id;
+      const documentId = parseInt(resolvedParams.id, 10);
       const updatedDocument = await this.documentService.updateDocument(documentId, body);
       return NextResponse.json({ success: true, data: updatedDocument });
     } catch (error) {
@@ -112,9 +112,9 @@ export class DocumentController {
 
   async deleteDocument(request: NextRequest, params: Promise<{ id: string }>) {
     try {
-      const documentId = (await params).id;
+      const documentId = parseInt((await params).id, 10);
 
-      if (!documentId) {
+      if (isNaN(documentId)) {
         return NextResponse.json({ error: 'Document ID is required' }, { status: 400 });
       }
 
@@ -129,7 +129,7 @@ export class DocumentController {
 
   async getFranchiseDocuments(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const documents = await this.documentService.getFranchiseDocuments(params.id);
+      const documents = await this.documentService.getFranchiseDocuments(parseInt(params.id, 10));
       return NextResponse.json({ success: true, data: documents });
     } catch (error) {
       return this.handleApiError(error, `GET /api/franchises/${params.id}/documents`);
@@ -145,5 +145,33 @@ export class DocumentController {
       success: true,
       message: 'Direct upload should be used from the client to Supabase Storage. Use POST /api/documents to save the returned URL.'
     });
+  }
+
+  async generateUploadUrl(request: NextRequest) {
+    try {
+      const body = await request.json();
+      const { path } = body;
+      if (!path) {
+         return NextResponse.json({ error: 'Path is required' }, { status: 400 });
+      }
+      
+      const { supabase } = await import('../infra/supabase');
+      const { data, error } = await supabase.storage.from('documentos').createSignedUploadUrl(path);
+      
+      if (error || !data) {
+        throw new Error(error?.message || 'Failed to generate signed url');
+      }
+
+      return NextResponse.json({
+        success: true,
+        data: {
+          signedUrl: data.signedUrl,
+          token: data.token,
+          path: data.path
+        }
+      });
+    } catch (error) {
+      return this.handleApiError(error, 'POST /api/documents/file');
+    }
   }
 }

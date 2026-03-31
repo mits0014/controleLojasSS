@@ -3,7 +3,7 @@ import { INoteRepository } from '../domain/INoteRepository';
 import { CreateNoteDTO, NoteResponseDTO } from '../dto/NoteDTO';
 
 export class NoteRepository implements INoteRepository {
-  async findByFranchiseId(franchiseId: string): Promise<NoteResponseDTO[]> {
+  async findByFranchiseId(franchiseId: number): Promise<NoteResponseDTO[]> {
     const records = await prisma.franchiseNote.findMany({
       where: { franchiseId },
       orderBy: { createdAt: 'desc' },
@@ -26,7 +26,7 @@ export class NoteRepository implements INoteRepository {
 
   }
 
-  async create(franchiseId: string, authorId: string, data: CreateNoteDTO): Promise<NoteResponseDTO> {
+  async create(franchiseId: number, authorId: number, data: CreateNoteDTO): Promise<NoteResponseDTO> {
     const record = await prisma.franchiseNote.create({
       data: {
         franchiseId,

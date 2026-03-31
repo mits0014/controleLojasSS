@@ -6,7 +6,7 @@ export interface LoginDTO {
 export interface AuthResponseDTO {
   token: string;
   analyst: {
-    id: string;
+    id: number;
     name: string;
     email: string;
     role: 'ADMIN' | 'CONSULTA';
@@ -14,7 +14,7 @@ export interface AuthResponseDTO {
 }
 
 export interface JWTPayload {
-  id: string;
+  id: number;
   name: string;
   email: string;
   role: 'ADMIN' | 'CONSULTA';

@@ -2419,12 +2419,22 @@ export namespace Prisma {
 
   export type AggregateAnalyst = {
     _count: AnalystCountAggregateOutputType | null
+    _avg: AnalystAvgAggregateOutputType | null
+    _sum: AnalystSumAggregateOutputType | null
     _min: AnalystMinAggregateOutputType | null
     _max: AnalystMaxAggregateOutputType | null
   }
 
+  export type AnalystAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type AnalystSumAggregateOutputType = {
+    id: number | null
+  }
+
   export type AnalystMinAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
     email: string | null
     password: string | null
@@ -2435,7 +2445,7 @@ export namespace Prisma {
   }
 
   export type AnalystMaxAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
     email: string | null
     password: string | null
@@ -2457,6 +2467,14 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type AnalystAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type AnalystSumAggregateInputType = {
+    id?: true
+  }
 
   export type AnalystMinAggregateInputType = {
     id?: true
@@ -2530,6 +2548,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: AnalystAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AnalystSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AnalystMinAggregateInputType
@@ -2560,12 +2590,14 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: AnalystCountAggregateInputType | true
+    _avg?: AnalystAvgAggregateInputType
+    _sum?: AnalystSumAggregateInputType
     _min?: AnalystMinAggregateInputType
     _max?: AnalystMaxAggregateInputType
   }
 
   export type AnalystGroupByOutputType = {
-    id: string
+    id: number
     name: string
     email: string
     password: string
@@ -2574,6 +2606,8 @@ export namespace Prisma {
     createdAt: Date
     updatedAt: Date
     _count: AnalystCountAggregateOutputType | null
+    _avg: AnalystAvgAggregateOutputType | null
+    _sum: AnalystSumAggregateOutputType | null
     _min: AnalystMinAggregateOutputType | null
     _max: AnalystMaxAggregateOutputType | null
   }
@@ -2679,7 +2713,7 @@ export namespace Prisma {
       createdIntegrations: Prisma.$IntegrationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
+      id: number
       name: string
       email: string
       password: string
@@ -3120,7 +3154,7 @@ export namespace Prisma {
    * Fields of the Analyst model
    */
   interface AnalystFieldRefs {
-    readonly id: FieldRef<"Analyst", 'String'>
+    readonly id: FieldRef<"Analyst", 'Int'>
     readonly name: FieldRef<"Analyst", 'String'>
     readonly email: FieldRef<"Analyst", 'String'>
     readonly password: FieldRef<"Analyst", 'String'>
@@ -3785,28 +3819,40 @@ export namespace Prisma {
 
   export type AggregateFranchise = {
     _count: FranchiseCountAggregateOutputType | null
+    _avg: FranchiseAvgAggregateOutputType | null
+    _sum: FranchiseSumAggregateOutputType | null
     _min: FranchiseMinAggregateOutputType | null
     _max: FranchiseMaxAggregateOutputType | null
   }
 
+  export type FranchiseAvgAggregateOutputType = {
+    id: number | null
+    updatedById: number | null
+  }
+
+  export type FranchiseSumAggregateOutputType = {
+    id: number | null
+    updatedById: number | null
+  }
+
   export type FranchiseMinAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
     specialService: boolean | null
     active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    updatedById: string | null
+    updatedById: number | null
   }
 
   export type FranchiseMaxAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
     specialService: boolean | null
     active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    updatedById: string | null
+    updatedById: number | null
   }
 
   export type FranchiseCountAggregateOutputType = {
@@ -3820,6 +3866,16 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type FranchiseAvgAggregateInputType = {
+    id?: true
+    updatedById?: true
+  }
+
+  export type FranchiseSumAggregateInputType = {
+    id?: true
+    updatedById?: true
+  }
 
   export type FranchiseMinAggregateInputType = {
     id?: true
@@ -3890,6 +3946,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: FranchiseAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FranchiseSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: FranchiseMinAggregateInputType
@@ -3920,19 +3988,23 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: FranchiseCountAggregateInputType | true
+    _avg?: FranchiseAvgAggregateInputType
+    _sum?: FranchiseSumAggregateInputType
     _min?: FranchiseMinAggregateInputType
     _max?: FranchiseMaxAggregateInputType
   }
 
   export type FranchiseGroupByOutputType = {
-    id: string
+    id: number
     name: string
     specialService: boolean
     active: boolean
     createdAt: Date
     updatedAt: Date
-    updatedById: string | null
+    updatedById: number | null
     _count: FranchiseCountAggregateOutputType | null
+    _avg: FranchiseAvgAggregateOutputType | null
+    _sum: FranchiseSumAggregateOutputType | null
     _min: FranchiseMinAggregateOutputType | null
     _max: FranchiseMaxAggregateOutputType | null
   }
@@ -4031,13 +4103,13 @@ export namespace Prisma {
       notes: Prisma.$FranchiseNotePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
+      id: number
       name: string
       specialService: boolean
       active: boolean
       createdAt: Date
       updatedAt: Date
-      updatedById: string | null
+      updatedById: number | null
     }, ExtArgs["result"]["franchise"]>
     composites: {}
   }
@@ -4468,13 +4540,13 @@ export namespace Prisma {
    * Fields of the Franchise model
    */
   interface FranchiseFieldRefs {
-    readonly id: FieldRef<"Franchise", 'String'>
+    readonly id: FieldRef<"Franchise", 'Int'>
     readonly name: FieldRef<"Franchise", 'String'>
     readonly specialService: FieldRef<"Franchise", 'Boolean'>
     readonly active: FieldRef<"Franchise", 'Boolean'>
     readonly createdAt: FieldRef<"Franchise", 'DateTime'>
     readonly updatedAt: FieldRef<"Franchise", 'DateTime'>
-    readonly updatedById: FieldRef<"Franchise", 'String'>
+    readonly updatedById: FieldRef<"Franchise", 'Int'>
   }
     
 
@@ -5063,15 +5135,31 @@ export namespace Prisma {
 
   export type AggregateFranchiseResponsibility = {
     _count: FranchiseResponsibilityCountAggregateOutputType | null
+    _avg: FranchiseResponsibilityAvgAggregateOutputType | null
+    _sum: FranchiseResponsibilitySumAggregateOutputType | null
     _min: FranchiseResponsibilityMinAggregateOutputType | null
     _max: FranchiseResponsibilityMaxAggregateOutputType | null
   }
 
+  export type FranchiseResponsibilityAvgAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    mainAnalystId: number | null
+    backupAnalystId: number | null
+  }
+
+  export type FranchiseResponsibilitySumAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    mainAnalystId: number | null
+    backupAnalystId: number | null
+  }
+
   export type FranchiseResponsibilityMinAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
-    mainAnalystId: string | null
-    backupAnalystId: string | null
+    id: number | null
+    franchiseId: number | null
+    mainAnalystId: number | null
+    backupAnalystId: number | null
     startDate: Date | null
     endDate: Date | null
     active: boolean | null
@@ -5079,10 +5167,10 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityMaxAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
-    mainAnalystId: string | null
-    backupAnalystId: string | null
+    id: number | null
+    franchiseId: number | null
+    mainAnalystId: number | null
+    backupAnalystId: number | null
     startDate: Date | null
     endDate: Date | null
     active: boolean | null
@@ -5101,6 +5189,20 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type FranchiseResponsibilityAvgAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    mainAnalystId?: true
+    backupAnalystId?: true
+  }
+
+  export type FranchiseResponsibilitySumAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    mainAnalystId?: true
+    backupAnalystId?: true
+  }
 
   export type FranchiseResponsibilityMinAggregateInputType = {
     id?: true
@@ -5174,6 +5276,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: FranchiseResponsibilityAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FranchiseResponsibilitySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: FranchiseResponsibilityMinAggregateInputType
@@ -5204,20 +5318,24 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: FranchiseResponsibilityCountAggregateInputType | true
+    _avg?: FranchiseResponsibilityAvgAggregateInputType
+    _sum?: FranchiseResponsibilitySumAggregateInputType
     _min?: FranchiseResponsibilityMinAggregateInputType
     _max?: FranchiseResponsibilityMaxAggregateInputType
   }
 
   export type FranchiseResponsibilityGroupByOutputType = {
-    id: string
-    franchiseId: string
-    mainAnalystId: string
-    backupAnalystId: string | null
+    id: number
+    franchiseId: number
+    mainAnalystId: number
+    backupAnalystId: number | null
     startDate: Date
     endDate: Date | null
     active: boolean
     updatedAt: Date
     _count: FranchiseResponsibilityCountAggregateOutputType | null
+    _avg: FranchiseResponsibilityAvgAggregateOutputType | null
+    _sum: FranchiseResponsibilitySumAggregateOutputType | null
     _min: FranchiseResponsibilityMinAggregateOutputType | null
     _max: FranchiseResponsibilityMaxAggregateOutputType | null
   }
@@ -5314,10 +5432,10 @@ export namespace Prisma {
       backupAnalyst: Prisma.$AnalystPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
-      franchiseId: string
-      mainAnalystId: string
-      backupAnalystId: string | null
+      id: number
+      franchiseId: number
+      mainAnalystId: number
+      backupAnalystId: number | null
       startDate: Date
       endDate: Date | null
       active: boolean
@@ -5748,10 +5866,10 @@ export namespace Prisma {
    * Fields of the FranchiseResponsibility model
    */
   interface FranchiseResponsibilityFieldRefs {
-    readonly id: FieldRef<"FranchiseResponsibility", 'String'>
-    readonly franchiseId: FieldRef<"FranchiseResponsibility", 'String'>
-    readonly mainAnalystId: FieldRef<"FranchiseResponsibility", 'String'>
-    readonly backupAnalystId: FieldRef<"FranchiseResponsibility", 'String'>
+    readonly id: FieldRef<"FranchiseResponsibility", 'Int'>
+    readonly franchiseId: FieldRef<"FranchiseResponsibility", 'Int'>
+    readonly mainAnalystId: FieldRef<"FranchiseResponsibility", 'Int'>
+    readonly backupAnalystId: FieldRef<"FranchiseResponsibility", 'Int'>
     readonly startDate: FieldRef<"FranchiseResponsibility", 'DateTime'>
     readonly endDate: FieldRef<"FranchiseResponsibility", 'DateTime'>
     readonly active: FieldRef<"FranchiseResponsibility", 'Boolean'>
@@ -6200,13 +6318,27 @@ export namespace Prisma {
 
   export type AggregateFranchiseContact = {
     _count: FranchiseContactCountAggregateOutputType | null
+    _avg: FranchiseContactAvgAggregateOutputType | null
+    _sum: FranchiseContactSumAggregateOutputType | null
     _min: FranchiseContactMinAggregateOutputType | null
     _max: FranchiseContactMaxAggregateOutputType | null
   }
 
+  export type FranchiseContactAvgAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    updatedById: number | null
+  }
+
+  export type FranchiseContactSumAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    updatedById: number | null
+  }
+
   export type FranchiseContactMinAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
+    id: number | null
+    franchiseId: number | null
     name: string | null
     email: string | null
     phone: string | null
@@ -6214,12 +6346,12 @@ export namespace Prisma {
     active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    updatedById: string | null
+    updatedById: number | null
   }
 
   export type FranchiseContactMaxAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
+    id: number | null
+    franchiseId: number | null
     name: string | null
     email: string | null
     phone: string | null
@@ -6227,7 +6359,7 @@ export namespace Prisma {
     active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    updatedById: string | null
+    updatedById: number | null
   }
 
   export type FranchiseContactCountAggregateOutputType = {
@@ -6244,6 +6376,18 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type FranchiseContactAvgAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    updatedById?: true
+  }
+
+  export type FranchiseContactSumAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    updatedById?: true
+  }
 
   export type FranchiseContactMinAggregateInputType = {
     id?: true
@@ -6323,6 +6467,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: FranchiseContactAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FranchiseContactSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: FranchiseContactMinAggregateInputType
@@ -6353,13 +6509,15 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: FranchiseContactCountAggregateInputType | true
+    _avg?: FranchiseContactAvgAggregateInputType
+    _sum?: FranchiseContactSumAggregateInputType
     _min?: FranchiseContactMinAggregateInputType
     _max?: FranchiseContactMaxAggregateInputType
   }
 
   export type FranchiseContactGroupByOutputType = {
-    id: string
-    franchiseId: string
+    id: number
+    franchiseId: number
     name: string
     email: string | null
     phone: string | null
@@ -6367,8 +6525,10 @@ export namespace Prisma {
     active: boolean
     createdAt: Date
     updatedAt: Date
-    updatedById: string | null
+    updatedById: number | null
     _count: FranchiseContactCountAggregateOutputType | null
+    _avg: FranchiseContactAvgAggregateOutputType | null
+    _sum: FranchiseContactSumAggregateOutputType | null
     _min: FranchiseContactMinAggregateOutputType | null
     _max: FranchiseContactMaxAggregateOutputType | null
   }
@@ -6466,8 +6626,8 @@ export namespace Prisma {
       franchise: Prisma.$FranchisePayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
-      franchiseId: string
+      id: number
+      franchiseId: number
       name: string
       email: string | null
       phone: string | null
@@ -6475,7 +6635,7 @@ export namespace Prisma {
       active: boolean
       createdAt: Date
       updatedAt: Date
-      updatedById: string | null
+      updatedById: number | null
     }, ExtArgs["result"]["franchiseContact"]>
     composites: {}
   }
@@ -6901,8 +7061,8 @@ export namespace Prisma {
    * Fields of the FranchiseContact model
    */
   interface FranchiseContactFieldRefs {
-    readonly id: FieldRef<"FranchiseContact", 'String'>
-    readonly franchiseId: FieldRef<"FranchiseContact", 'String'>
+    readonly id: FieldRef<"FranchiseContact", 'Int'>
+    readonly franchiseId: FieldRef<"FranchiseContact", 'Int'>
     readonly name: FieldRef<"FranchiseContact", 'String'>
     readonly email: FieldRef<"FranchiseContact", 'String'>
     readonly phone: FieldRef<"FranchiseContact", 'String'>
@@ -6910,7 +7070,7 @@ export namespace Prisma {
     readonly active: FieldRef<"FranchiseContact", 'Boolean'>
     readonly createdAt: FieldRef<"FranchiseContact", 'DateTime'>
     readonly updatedAt: FieldRef<"FranchiseContact", 'DateTime'>
-    readonly updatedById: FieldRef<"FranchiseContact", 'String'>
+    readonly updatedById: FieldRef<"FranchiseContact", 'Int'>
   }
     
 
@@ -7355,30 +7515,44 @@ export namespace Prisma {
 
   export type AggregateBusinessRule = {
     _count: BusinessRuleCountAggregateOutputType | null
+    _avg: BusinessRuleAvgAggregateOutputType | null
+    _sum: BusinessRuleSumAggregateOutputType | null
     _min: BusinessRuleMinAggregateOutputType | null
     _max: BusinessRuleMaxAggregateOutputType | null
   }
 
+  export type BusinessRuleAvgAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    updatedById: number | null
+  }
+
+  export type BusinessRuleSumAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    updatedById: number | null
+  }
+
   export type BusinessRuleMinAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
+    id: number | null
+    franchiseId: number | null
     title: string | null
     category: string | null
     content: string | null
     createdAt: Date | null
     updatedAt: Date | null
-    updatedById: string | null
+    updatedById: number | null
   }
 
   export type BusinessRuleMaxAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
+    id: number | null
+    franchiseId: number | null
     title: string | null
     category: string | null
     content: string | null
     createdAt: Date | null
     updatedAt: Date | null
-    updatedById: string | null
+    updatedById: number | null
   }
 
   export type BusinessRuleCountAggregateOutputType = {
@@ -7393,6 +7567,18 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type BusinessRuleAvgAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    updatedById?: true
+  }
+
+  export type BusinessRuleSumAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    updatedById?: true
+  }
 
   export type BusinessRuleMinAggregateInputType = {
     id?: true
@@ -7466,6 +7652,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: BusinessRuleAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BusinessRuleSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: BusinessRuleMinAggregateInputType
@@ -7496,20 +7694,24 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: BusinessRuleCountAggregateInputType | true
+    _avg?: BusinessRuleAvgAggregateInputType
+    _sum?: BusinessRuleSumAggregateInputType
     _min?: BusinessRuleMinAggregateInputType
     _max?: BusinessRuleMaxAggregateInputType
   }
 
   export type BusinessRuleGroupByOutputType = {
-    id: string
-    franchiseId: string
+    id: number
+    franchiseId: number
     title: string
     category: string | null
     content: string | null
     createdAt: Date
     updatedAt: Date
-    updatedById: string | null
+    updatedById: number | null
     _count: BusinessRuleCountAggregateOutputType | null
+    _avg: BusinessRuleAvgAggregateOutputType | null
+    _sum: BusinessRuleSumAggregateOutputType | null
     _min: BusinessRuleMinAggregateOutputType | null
     _max: BusinessRuleMaxAggregateOutputType | null
   }
@@ -7604,14 +7806,14 @@ export namespace Prisma {
       documentLinks: Prisma.$RuleDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
-      franchiseId: string
+      id: number
+      franchiseId: number
       title: string
       category: string | null
       content: string | null
       createdAt: Date
       updatedAt: Date
-      updatedById: string | null
+      updatedById: number | null
     }, ExtArgs["result"]["businessRule"]>
     composites: {}
   }
@@ -8038,14 +8240,14 @@ export namespace Prisma {
    * Fields of the BusinessRule model
    */
   interface BusinessRuleFieldRefs {
-    readonly id: FieldRef<"BusinessRule", 'String'>
-    readonly franchiseId: FieldRef<"BusinessRule", 'String'>
+    readonly id: FieldRef<"BusinessRule", 'Int'>
+    readonly franchiseId: FieldRef<"BusinessRule", 'Int'>
     readonly title: FieldRef<"BusinessRule", 'String'>
     readonly category: FieldRef<"BusinessRule", 'String'>
     readonly content: FieldRef<"BusinessRule", 'String'>
     readonly createdAt: FieldRef<"BusinessRule", 'DateTime'>
     readonly updatedAt: FieldRef<"BusinessRule", 'DateTime'>
-    readonly updatedById: FieldRef<"BusinessRule", 'String'>
+    readonly updatedById: FieldRef<"BusinessRule", 'Int'>
   }
     
 
@@ -8514,19 +8716,31 @@ export namespace Prisma {
 
   export type AggregateRuleDocument = {
     _count: RuleDocumentCountAggregateOutputType | null
+    _avg: RuleDocumentAvgAggregateOutputType | null
+    _sum: RuleDocumentSumAggregateOutputType | null
     _min: RuleDocumentMinAggregateOutputType | null
     _max: RuleDocumentMaxAggregateOutputType | null
   }
 
+  export type RuleDocumentAvgAggregateOutputType = {
+    ruleId: number | null
+    documentId: number | null
+  }
+
+  export type RuleDocumentSumAggregateOutputType = {
+    ruleId: number | null
+    documentId: number | null
+  }
+
   export type RuleDocumentMinAggregateOutputType = {
-    ruleId: string | null
-    documentId: string | null
+    ruleId: number | null
+    documentId: number | null
     linkedAt: Date | null
   }
 
   export type RuleDocumentMaxAggregateOutputType = {
-    ruleId: string | null
-    documentId: string | null
+    ruleId: number | null
+    documentId: number | null
     linkedAt: Date | null
   }
 
@@ -8537,6 +8751,16 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type RuleDocumentAvgAggregateInputType = {
+    ruleId?: true
+    documentId?: true
+  }
+
+  export type RuleDocumentSumAggregateInputType = {
+    ruleId?: true
+    documentId?: true
+  }
 
   export type RuleDocumentMinAggregateInputType = {
     ruleId?: true
@@ -8595,6 +8819,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: RuleDocumentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RuleDocumentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: RuleDocumentMinAggregateInputType
@@ -8625,15 +8861,19 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: RuleDocumentCountAggregateInputType | true
+    _avg?: RuleDocumentAvgAggregateInputType
+    _sum?: RuleDocumentSumAggregateInputType
     _min?: RuleDocumentMinAggregateInputType
     _max?: RuleDocumentMaxAggregateInputType
   }
 
   export type RuleDocumentGroupByOutputType = {
-    ruleId: string
-    documentId: string
+    ruleId: number
+    documentId: number
     linkedAt: Date
     _count: RuleDocumentCountAggregateOutputType | null
+    _avg: RuleDocumentAvgAggregateOutputType | null
+    _sum: RuleDocumentSumAggregateOutputType | null
     _min: RuleDocumentMinAggregateOutputType | null
     _max: RuleDocumentMaxAggregateOutputType | null
   }
@@ -8703,8 +8943,8 @@ export namespace Prisma {
       document: Prisma.$DocumentPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      ruleId: string
-      documentId: string
+      ruleId: number
+      documentId: number
       linkedAt: Date
     }, ExtArgs["result"]["ruleDocument"]>
     composites: {}
@@ -9131,8 +9371,8 @@ export namespace Prisma {
    * Fields of the RuleDocument model
    */
   interface RuleDocumentFieldRefs {
-    readonly ruleId: FieldRef<"RuleDocument", 'String'>
-    readonly documentId: FieldRef<"RuleDocument", 'String'>
+    readonly ruleId: FieldRef<"RuleDocument", 'Int'>
+    readonly documentId: FieldRef<"RuleDocument", 'Int'>
     readonly linkedAt: FieldRef<"RuleDocument", 'DateTime'>
   }
     
@@ -9566,33 +9806,39 @@ export namespace Prisma {
   }
 
   export type DocumentAvgAggregateOutputType = {
+    id: number | null
     version: number | null
+    uploadedById: number | null
+    updatedById: number | null
   }
 
   export type DocumentSumAggregateOutputType = {
+    id: number | null
     version: number | null
+    uploadedById: number | null
+    updatedById: number | null
   }
 
   export type DocumentMinAggregateOutputType = {
-    id: string | null
+    id: number | null
     filePath: string | null
     nameFile: string | null
     version: number | null
     uploadedAt: Date | null
     updatedAt: Date | null
-    uploadedById: string | null
-    updatedById: string | null
+    uploadedById: number | null
+    updatedById: number | null
   }
 
   export type DocumentMaxAggregateOutputType = {
-    id: string | null
+    id: number | null
     filePath: string | null
     nameFile: string | null
     version: number | null
     uploadedAt: Date | null
     updatedAt: Date | null
-    uploadedById: string | null
-    updatedById: string | null
+    uploadedById: number | null
+    updatedById: number | null
   }
 
   export type DocumentCountAggregateOutputType = {
@@ -9609,11 +9855,17 @@ export namespace Prisma {
 
 
   export type DocumentAvgAggregateInputType = {
+    id?: true
     version?: true
+    uploadedById?: true
+    updatedById?: true
   }
 
   export type DocumentSumAggregateInputType = {
+    id?: true
     version?: true
+    uploadedById?: true
+    updatedById?: true
   }
 
   export type DocumentMinAggregateInputType = {
@@ -9737,14 +9989,14 @@ export namespace Prisma {
   }
 
   export type DocumentGroupByOutputType = {
-    id: string
+    id: number
     filePath: string
     nameFile: string
     version: number
     uploadedAt: Date
     updatedAt: Date
-    uploadedById: string
-    updatedById: string | null
+    uploadedById: number
+    updatedById: number | null
     _count: DocumentCountAggregateOutputType | null
     _avg: DocumentAvgAggregateOutputType | null
     _sum: DocumentSumAggregateOutputType | null
@@ -9848,14 +10100,14 @@ export namespace Prisma {
       integrationLinks: Prisma.$IntegrationDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
+      id: number
       filePath: string
       nameFile: string
       version: number
       uploadedAt: Date
       updatedAt: Date
-      uploadedById: string
-      updatedById: string | null
+      uploadedById: number
+      updatedById: number | null
     }, ExtArgs["result"]["document"]>
     composites: {}
   }
@@ -10284,14 +10536,14 @@ export namespace Prisma {
    * Fields of the Document model
    */
   interface DocumentFieldRefs {
-    readonly id: FieldRef<"Document", 'String'>
+    readonly id: FieldRef<"Document", 'Int'>
     readonly filePath: FieldRef<"Document", 'String'>
     readonly nameFile: FieldRef<"Document", 'String'>
     readonly version: FieldRef<"Document", 'Int'>
     readonly uploadedAt: FieldRef<"Document", 'DateTime'>
     readonly updatedAt: FieldRef<"Document", 'DateTime'>
-    readonly uploadedById: FieldRef<"Document", 'String'>
-    readonly updatedById: FieldRef<"Document", 'String'>
+    readonly uploadedById: FieldRef<"Document", 'Int'>
+    readonly updatedById: FieldRef<"Document", 'Int'>
   }
     
 
@@ -10808,28 +11060,40 @@ export namespace Prisma {
 
   export type AggregateCustomization = {
     _count: CustomizationCountAggregateOutputType | null
+    _avg: CustomizationAvgAggregateOutputType | null
+    _sum: CustomizationSumAggregateOutputType | null
     _min: CustomizationMinAggregateOutputType | null
     _max: CustomizationMaxAggregateOutputType | null
   }
 
+  export type CustomizationAvgAggregateOutputType = {
+    id: number | null
+    authorId: number | null
+  }
+
+  export type CustomizationSumAggregateOutputType = {
+    id: number | null
+    authorId: number | null
+  }
+
   export type CustomizationMinAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
     description: string | null
     active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    authorId: string | null
+    authorId: number | null
   }
 
   export type CustomizationMaxAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
     description: string | null
     active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    authorId: string | null
+    authorId: number | null
   }
 
   export type CustomizationCountAggregateOutputType = {
@@ -10843,6 +11107,16 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type CustomizationAvgAggregateInputType = {
+    id?: true
+    authorId?: true
+  }
+
+  export type CustomizationSumAggregateInputType = {
+    id?: true
+    authorId?: true
+  }
 
   export type CustomizationMinAggregateInputType = {
     id?: true
@@ -10913,6 +11187,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: CustomizationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CustomizationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: CustomizationMinAggregateInputType
@@ -10943,19 +11229,23 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: CustomizationCountAggregateInputType | true
+    _avg?: CustomizationAvgAggregateInputType
+    _sum?: CustomizationSumAggregateInputType
     _min?: CustomizationMinAggregateInputType
     _max?: CustomizationMaxAggregateInputType
   }
 
   export type CustomizationGroupByOutputType = {
-    id: string
+    id: number
     name: string
     description: string | null
     active: boolean
     createdAt: Date
     updatedAt: Date
-    authorId: string
+    authorId: number
     _count: CustomizationCountAggregateOutputType | null
+    _avg: CustomizationAvgAggregateOutputType | null
+    _sum: CustomizationSumAggregateOutputType | null
     _min: CustomizationMinAggregateOutputType | null
     _max: CustomizationMaxAggregateOutputType | null
   }
@@ -11042,13 +11332,13 @@ export namespace Prisma {
       documentLinks: Prisma.$CustomizationDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
+      id: number
       name: string
       description: string | null
       active: boolean
       createdAt: Date
       updatedAt: Date
-      authorId: string
+      authorId: number
     }, ExtArgs["result"]["customization"]>
     composites: {}
   }
@@ -11475,13 +11765,13 @@ export namespace Prisma {
    * Fields of the Customization model
    */
   interface CustomizationFieldRefs {
-    readonly id: FieldRef<"Customization", 'String'>
+    readonly id: FieldRef<"Customization", 'Int'>
     readonly name: FieldRef<"Customization", 'String'>
     readonly description: FieldRef<"Customization", 'String'>
     readonly active: FieldRef<"Customization", 'Boolean'>
     readonly createdAt: FieldRef<"Customization", 'DateTime'>
     readonly updatedAt: FieldRef<"Customization", 'DateTime'>
-    readonly authorId: FieldRef<"Customization", 'String'>
+    readonly authorId: FieldRef<"Customization", 'Int'>
   }
     
 
@@ -11955,19 +12245,31 @@ export namespace Prisma {
 
   export type AggregateCustomizationDocument = {
     _count: CustomizationDocumentCountAggregateOutputType | null
+    _avg: CustomizationDocumentAvgAggregateOutputType | null
+    _sum: CustomizationDocumentSumAggregateOutputType | null
     _min: CustomizationDocumentMinAggregateOutputType | null
     _max: CustomizationDocumentMaxAggregateOutputType | null
   }
 
+  export type CustomizationDocumentAvgAggregateOutputType = {
+    customizationId: number | null
+    documentId: number | null
+  }
+
+  export type CustomizationDocumentSumAggregateOutputType = {
+    customizationId: number | null
+    documentId: number | null
+  }
+
   export type CustomizationDocumentMinAggregateOutputType = {
-    customizationId: string | null
-    documentId: string | null
+    customizationId: number | null
+    documentId: number | null
     linkedAt: Date | null
   }
 
   export type CustomizationDocumentMaxAggregateOutputType = {
-    customizationId: string | null
-    documentId: string | null
+    customizationId: number | null
+    documentId: number | null
     linkedAt: Date | null
   }
 
@@ -11978,6 +12280,16 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type CustomizationDocumentAvgAggregateInputType = {
+    customizationId?: true
+    documentId?: true
+  }
+
+  export type CustomizationDocumentSumAggregateInputType = {
+    customizationId?: true
+    documentId?: true
+  }
 
   export type CustomizationDocumentMinAggregateInputType = {
     customizationId?: true
@@ -12036,6 +12348,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: CustomizationDocumentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CustomizationDocumentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: CustomizationDocumentMinAggregateInputType
@@ -12066,15 +12390,19 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: CustomizationDocumentCountAggregateInputType | true
+    _avg?: CustomizationDocumentAvgAggregateInputType
+    _sum?: CustomizationDocumentSumAggregateInputType
     _min?: CustomizationDocumentMinAggregateInputType
     _max?: CustomizationDocumentMaxAggregateInputType
   }
 
   export type CustomizationDocumentGroupByOutputType = {
-    customizationId: string
-    documentId: string
+    customizationId: number
+    documentId: number
     linkedAt: Date
     _count: CustomizationDocumentCountAggregateOutputType | null
+    _avg: CustomizationDocumentAvgAggregateOutputType | null
+    _sum: CustomizationDocumentSumAggregateOutputType | null
     _min: CustomizationDocumentMinAggregateOutputType | null
     _max: CustomizationDocumentMaxAggregateOutputType | null
   }
@@ -12144,8 +12472,8 @@ export namespace Prisma {
       document: Prisma.$DocumentPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      customizationId: string
-      documentId: string
+      customizationId: number
+      documentId: number
       linkedAt: Date
     }, ExtArgs["result"]["customizationDocument"]>
     composites: {}
@@ -12572,8 +12900,8 @@ export namespace Prisma {
    * Fields of the CustomizationDocument model
    */
   interface CustomizationDocumentFieldRefs {
-    readonly customizationId: FieldRef<"CustomizationDocument", 'String'>
-    readonly documentId: FieldRef<"CustomizationDocument", 'String'>
+    readonly customizationId: FieldRef<"CustomizationDocument", 'Int'>
+    readonly documentId: FieldRef<"CustomizationDocument", 'Int'>
     readonly linkedAt: FieldRef<"CustomizationDocument", 'DateTime'>
   }
     
@@ -13000,14 +13328,28 @@ export namespace Prisma {
 
   export type AggregateFranchiseCustomization = {
     _count: FranchiseCustomizationCountAggregateOutputType | null
+    _avg: FranchiseCustomizationAvgAggregateOutputType | null
+    _sum: FranchiseCustomizationSumAggregateOutputType | null
     _min: FranchiseCustomizationMinAggregateOutputType | null
     _max: FranchiseCustomizationMaxAggregateOutputType | null
   }
 
+  export type FranchiseCustomizationAvgAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    customizationId: number | null
+  }
+
+  export type FranchiseCustomizationSumAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    customizationId: number | null
+  }
+
   export type FranchiseCustomizationMinAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
-    customizationId: string | null
+    id: number | null
+    franchiseId: number | null
+    customizationId: number | null
     active: boolean | null
     activatedAt: Date | null
     deactivatedAt: Date | null
@@ -13015,9 +13357,9 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationMaxAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
-    customizationId: string | null
+    id: number | null
+    franchiseId: number | null
+    customizationId: number | null
     active: boolean | null
     activatedAt: Date | null
     deactivatedAt: Date | null
@@ -13035,6 +13377,18 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type FranchiseCustomizationAvgAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    customizationId?: true
+  }
+
+  export type FranchiseCustomizationSumAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    customizationId?: true
+  }
 
   export type FranchiseCustomizationMinAggregateInputType = {
     id?: true
@@ -13105,6 +13459,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: FranchiseCustomizationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FranchiseCustomizationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: FranchiseCustomizationMinAggregateInputType
@@ -13135,19 +13501,23 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: FranchiseCustomizationCountAggregateInputType | true
+    _avg?: FranchiseCustomizationAvgAggregateInputType
+    _sum?: FranchiseCustomizationSumAggregateInputType
     _min?: FranchiseCustomizationMinAggregateInputType
     _max?: FranchiseCustomizationMaxAggregateInputType
   }
 
   export type FranchiseCustomizationGroupByOutputType = {
-    id: string
-    franchiseId: string
-    customizationId: string
+    id: number
+    franchiseId: number
+    customizationId: number
     active: boolean
     activatedAt: Date
     deactivatedAt: Date | null
     updatedAt: Date
     _count: FranchiseCustomizationCountAggregateOutputType | null
+    _avg: FranchiseCustomizationAvgAggregateOutputType | null
+    _sum: FranchiseCustomizationSumAggregateOutputType | null
     _min: FranchiseCustomizationMinAggregateOutputType | null
     _max: FranchiseCustomizationMaxAggregateOutputType | null
   }
@@ -13233,9 +13603,9 @@ export namespace Prisma {
       customization: Prisma.$CustomizationPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
-      franchiseId: string
-      customizationId: string
+      id: number
+      franchiseId: number
+      customizationId: number
       active: boolean
       activatedAt: Date
       deactivatedAt: Date | null
@@ -13665,9 +14035,9 @@ export namespace Prisma {
    * Fields of the FranchiseCustomization model
    */
   interface FranchiseCustomizationFieldRefs {
-    readonly id: FieldRef<"FranchiseCustomization", 'String'>
-    readonly franchiseId: FieldRef<"FranchiseCustomization", 'String'>
-    readonly customizationId: FieldRef<"FranchiseCustomization", 'String'>
+    readonly id: FieldRef<"FranchiseCustomization", 'Int'>
+    readonly franchiseId: FieldRef<"FranchiseCustomization", 'Int'>
+    readonly customizationId: FieldRef<"FranchiseCustomization", 'Int'>
     readonly active: FieldRef<"FranchiseCustomization", 'Boolean'>
     readonly activatedAt: FieldRef<"FranchiseCustomization", 'DateTime'>
     readonly deactivatedAt: FieldRef<"FranchiseCustomization", 'DateTime'>
@@ -14097,26 +14467,38 @@ export namespace Prisma {
 
   export type AggregateIntegration = {
     _count: IntegrationCountAggregateOutputType | null
+    _avg: IntegrationAvgAggregateOutputType | null
+    _sum: IntegrationSumAggregateOutputType | null
     _min: IntegrationMinAggregateOutputType | null
     _max: IntegrationMaxAggregateOutputType | null
   }
 
+  export type IntegrationAvgAggregateOutputType = {
+    id: number | null
+    authorId: number | null
+  }
+
+  export type IntegrationSumAggregateOutputType = {
+    id: number | null
+    authorId: number | null
+  }
+
   export type IntegrationMinAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
     description: string | null
     createdAt: Date | null
     updatedAt: Date | null
-    authorId: string | null
+    authorId: number | null
   }
 
   export type IntegrationMaxAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
     description: string | null
     createdAt: Date | null
     updatedAt: Date | null
-    authorId: string | null
+    authorId: number | null
   }
 
   export type IntegrationCountAggregateOutputType = {
@@ -14129,6 +14511,16 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type IntegrationAvgAggregateInputType = {
+    id?: true
+    authorId?: true
+  }
+
+  export type IntegrationSumAggregateInputType = {
+    id?: true
+    authorId?: true
+  }
 
   export type IntegrationMinAggregateInputType = {
     id?: true
@@ -14196,6 +14588,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: IntegrationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: IntegrationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: IntegrationMinAggregateInputType
@@ -14226,18 +14630,22 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: IntegrationCountAggregateInputType | true
+    _avg?: IntegrationAvgAggregateInputType
+    _sum?: IntegrationSumAggregateInputType
     _min?: IntegrationMinAggregateInputType
     _max?: IntegrationMaxAggregateInputType
   }
 
   export type IntegrationGroupByOutputType = {
-    id: string
+    id: number
     name: string
     description: string | null
     createdAt: Date
     updatedAt: Date
-    authorId: string
+    authorId: number
     _count: IntegrationCountAggregateOutputType | null
+    _avg: IntegrationAvgAggregateOutputType | null
+    _sum: IntegrationSumAggregateOutputType | null
     _min: IntegrationMinAggregateOutputType | null
     _max: IntegrationMaxAggregateOutputType | null
   }
@@ -14320,12 +14728,12 @@ export namespace Prisma {
       documentLinks: Prisma.$IntegrationDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
+      id: number
       name: string
       description: string | null
       createdAt: Date
       updatedAt: Date
-      authorId: string
+      authorId: number
     }, ExtArgs["result"]["integration"]>
     composites: {}
   }
@@ -14752,12 +15160,12 @@ export namespace Prisma {
    * Fields of the Integration model
    */
   interface IntegrationFieldRefs {
-    readonly id: FieldRef<"Integration", 'String'>
+    readonly id: FieldRef<"Integration", 'Int'>
     readonly name: FieldRef<"Integration", 'String'>
     readonly description: FieldRef<"Integration", 'String'>
     readonly createdAt: FieldRef<"Integration", 'DateTime'>
     readonly updatedAt: FieldRef<"Integration", 'DateTime'>
-    readonly authorId: FieldRef<"Integration", 'String'>
+    readonly authorId: FieldRef<"Integration", 'Int'>
   }
     
 
@@ -15231,19 +15639,31 @@ export namespace Prisma {
 
   export type AggregateIntegrationDocument = {
     _count: IntegrationDocumentCountAggregateOutputType | null
+    _avg: IntegrationDocumentAvgAggregateOutputType | null
+    _sum: IntegrationDocumentSumAggregateOutputType | null
     _min: IntegrationDocumentMinAggregateOutputType | null
     _max: IntegrationDocumentMaxAggregateOutputType | null
   }
 
+  export type IntegrationDocumentAvgAggregateOutputType = {
+    integrationId: number | null
+    documentId: number | null
+  }
+
+  export type IntegrationDocumentSumAggregateOutputType = {
+    integrationId: number | null
+    documentId: number | null
+  }
+
   export type IntegrationDocumentMinAggregateOutputType = {
-    integrationId: string | null
-    documentId: string | null
+    integrationId: number | null
+    documentId: number | null
     linkedAt: Date | null
   }
 
   export type IntegrationDocumentMaxAggregateOutputType = {
-    integrationId: string | null
-    documentId: string | null
+    integrationId: number | null
+    documentId: number | null
     linkedAt: Date | null
   }
 
@@ -15254,6 +15674,16 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type IntegrationDocumentAvgAggregateInputType = {
+    integrationId?: true
+    documentId?: true
+  }
+
+  export type IntegrationDocumentSumAggregateInputType = {
+    integrationId?: true
+    documentId?: true
+  }
 
   export type IntegrationDocumentMinAggregateInputType = {
     integrationId?: true
@@ -15312,6 +15742,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: IntegrationDocumentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: IntegrationDocumentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: IntegrationDocumentMinAggregateInputType
@@ -15342,15 +15784,19 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: IntegrationDocumentCountAggregateInputType | true
+    _avg?: IntegrationDocumentAvgAggregateInputType
+    _sum?: IntegrationDocumentSumAggregateInputType
     _min?: IntegrationDocumentMinAggregateInputType
     _max?: IntegrationDocumentMaxAggregateInputType
   }
 
   export type IntegrationDocumentGroupByOutputType = {
-    integrationId: string
-    documentId: string
+    integrationId: number
+    documentId: number
     linkedAt: Date
     _count: IntegrationDocumentCountAggregateOutputType | null
+    _avg: IntegrationDocumentAvgAggregateOutputType | null
+    _sum: IntegrationDocumentSumAggregateOutputType | null
     _min: IntegrationDocumentMinAggregateOutputType | null
     _max: IntegrationDocumentMaxAggregateOutputType | null
   }
@@ -15420,8 +15866,8 @@ export namespace Prisma {
       document: Prisma.$DocumentPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      integrationId: string
-      documentId: string
+      integrationId: number
+      documentId: number
       linkedAt: Date
     }, ExtArgs["result"]["integrationDocument"]>
     composites: {}
@@ -15848,8 +16294,8 @@ export namespace Prisma {
    * Fields of the IntegrationDocument model
    */
   interface IntegrationDocumentFieldRefs {
-    readonly integrationId: FieldRef<"IntegrationDocument", 'String'>
-    readonly documentId: FieldRef<"IntegrationDocument", 'String'>
+    readonly integrationId: FieldRef<"IntegrationDocument", 'Int'>
+    readonly documentId: FieldRef<"IntegrationDocument", 'Int'>
     readonly linkedAt: FieldRef<"IntegrationDocument", 'DateTime'>
   }
     
@@ -16276,14 +16722,28 @@ export namespace Prisma {
 
   export type AggregateFranchiseIntegration = {
     _count: FranchiseIntegrationCountAggregateOutputType | null
+    _avg: FranchiseIntegrationAvgAggregateOutputType | null
+    _sum: FranchiseIntegrationSumAggregateOutputType | null
     _min: FranchiseIntegrationMinAggregateOutputType | null
     _max: FranchiseIntegrationMaxAggregateOutputType | null
   }
 
+  export type FranchiseIntegrationAvgAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    integrationId: number | null
+  }
+
+  export type FranchiseIntegrationSumAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    integrationId: number | null
+  }
+
   export type FranchiseIntegrationMinAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
-    integrationId: string | null
+    id: number | null
+    franchiseId: number | null
+    integrationId: number | null
     active: boolean | null
     activatedAt: Date | null
     deactivatedAt: Date | null
@@ -16291,9 +16751,9 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationMaxAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
-    integrationId: string | null
+    id: number | null
+    franchiseId: number | null
+    integrationId: number | null
     active: boolean | null
     activatedAt: Date | null
     deactivatedAt: Date | null
@@ -16311,6 +16771,18 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type FranchiseIntegrationAvgAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    integrationId?: true
+  }
+
+  export type FranchiseIntegrationSumAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    integrationId?: true
+  }
 
   export type FranchiseIntegrationMinAggregateInputType = {
     id?: true
@@ -16381,6 +16853,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: FranchiseIntegrationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FranchiseIntegrationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: FranchiseIntegrationMinAggregateInputType
@@ -16411,19 +16895,23 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: FranchiseIntegrationCountAggregateInputType | true
+    _avg?: FranchiseIntegrationAvgAggregateInputType
+    _sum?: FranchiseIntegrationSumAggregateInputType
     _min?: FranchiseIntegrationMinAggregateInputType
     _max?: FranchiseIntegrationMaxAggregateInputType
   }
 
   export type FranchiseIntegrationGroupByOutputType = {
-    id: string
-    franchiseId: string
-    integrationId: string
+    id: number
+    franchiseId: number
+    integrationId: number
     active: boolean
     activatedAt: Date
     deactivatedAt: Date | null
     updatedAt: Date
     _count: FranchiseIntegrationCountAggregateOutputType | null
+    _avg: FranchiseIntegrationAvgAggregateOutputType | null
+    _sum: FranchiseIntegrationSumAggregateOutputType | null
     _min: FranchiseIntegrationMinAggregateOutputType | null
     _max: FranchiseIntegrationMaxAggregateOutputType | null
   }
@@ -16509,9 +16997,9 @@ export namespace Prisma {
       integration: Prisma.$IntegrationPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
-      franchiseId: string
-      integrationId: string
+      id: number
+      franchiseId: number
+      integrationId: number
       active: boolean
       activatedAt: Date
       deactivatedAt: Date | null
@@ -16941,9 +17429,9 @@ export namespace Prisma {
    * Fields of the FranchiseIntegration model
    */
   interface FranchiseIntegrationFieldRefs {
-    readonly id: FieldRef<"FranchiseIntegration", 'String'>
-    readonly franchiseId: FieldRef<"FranchiseIntegration", 'String'>
-    readonly integrationId: FieldRef<"FranchiseIntegration", 'String'>
+    readonly id: FieldRef<"FranchiseIntegration", 'Int'>
+    readonly franchiseId: FieldRef<"FranchiseIntegration", 'Int'>
+    readonly integrationId: FieldRef<"FranchiseIntegration", 'Int'>
     readonly active: FieldRef<"FranchiseIntegration", 'Boolean'>
     readonly activatedAt: FieldRef<"FranchiseIntegration", 'DateTime'>
     readonly deactivatedAt: FieldRef<"FranchiseIntegration", 'DateTime'>
@@ -17373,23 +17861,37 @@ export namespace Prisma {
 
   export type AggregateFranchiseNote = {
     _count: FranchiseNoteCountAggregateOutputType | null
+    _avg: FranchiseNoteAvgAggregateOutputType | null
+    _sum: FranchiseNoteSumAggregateOutputType | null
     _min: FranchiseNoteMinAggregateOutputType | null
     _max: FranchiseNoteMaxAggregateOutputType | null
   }
 
+  export type FranchiseNoteAvgAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    authorId: number | null
+  }
+
+  export type FranchiseNoteSumAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    authorId: number | null
+  }
+
   export type FranchiseNoteMinAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
-    authorId: string | null
+    id: number | null
+    franchiseId: number | null
+    authorId: number | null
     content: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
   export type FranchiseNoteMaxAggregateOutputType = {
-    id: string | null
-    franchiseId: string | null
-    authorId: string | null
+    id: number | null
+    franchiseId: number | null
+    authorId: number | null
     content: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -17405,6 +17907,18 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type FranchiseNoteAvgAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    authorId?: true
+  }
+
+  export type FranchiseNoteSumAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    authorId?: true
+  }
 
   export type FranchiseNoteMinAggregateInputType = {
     id?: true
@@ -17472,6 +17986,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: FranchiseNoteAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FranchiseNoteSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: FranchiseNoteMinAggregateInputType
@@ -17502,18 +18028,22 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: FranchiseNoteCountAggregateInputType | true
+    _avg?: FranchiseNoteAvgAggregateInputType
+    _sum?: FranchiseNoteSumAggregateInputType
     _min?: FranchiseNoteMinAggregateInputType
     _max?: FranchiseNoteMaxAggregateInputType
   }
 
   export type FranchiseNoteGroupByOutputType = {
-    id: string
-    franchiseId: string
-    authorId: string
+    id: number
+    franchiseId: number
+    authorId: number
     content: string
     createdAt: Date
     updatedAt: Date
     _count: FranchiseNoteCountAggregateOutputType | null
+    _avg: FranchiseNoteAvgAggregateOutputType | null
+    _sum: FranchiseNoteSumAggregateOutputType | null
     _min: FranchiseNoteMinAggregateOutputType | null
     _max: FranchiseNoteMaxAggregateOutputType | null
   }
@@ -17595,9 +18125,9 @@ export namespace Prisma {
       author: Prisma.$AnalystPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
-      franchiseId: string
-      authorId: string
+      id: number
+      franchiseId: number
+      authorId: number
       content: string
       createdAt: Date
       updatedAt: Date
@@ -18026,9 +18556,9 @@ export namespace Prisma {
    * Fields of the FranchiseNote model
    */
   interface FranchiseNoteFieldRefs {
-    readonly id: FieldRef<"FranchiseNote", 'String'>
-    readonly franchiseId: FieldRef<"FranchiseNote", 'String'>
-    readonly authorId: FieldRef<"FranchiseNote", 'String'>
+    readonly id: FieldRef<"FranchiseNote", 'Int'>
+    readonly franchiseId: FieldRef<"FranchiseNote", 'Int'>
+    readonly authorId: FieldRef<"FranchiseNote", 'Int'>
     readonly content: FieldRef<"FranchiseNote", 'String'>
     readonly createdAt: FieldRef<"FranchiseNote", 'DateTime'>
     readonly updatedAt: FieldRef<"FranchiseNote", 'DateTime'>
@@ -18670,6 +19200,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
@@ -18719,20 +19263,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -18753,7 +19283,7 @@ export namespace Prisma {
     AND?: AnalystWhereInput | AnalystWhereInput[]
     OR?: AnalystWhereInput[]
     NOT?: AnalystWhereInput | AnalystWhereInput[]
-    id?: StringFilter<"Analyst"> | string
+    id?: IntFilter<"Analyst"> | number
     name?: StringFilter<"Analyst"> | string
     email?: StringFilter<"Analyst"> | string
     password?: StringFilter<"Analyst"> | string
@@ -18795,7 +19325,7 @@ export namespace Prisma {
   }
 
   export type AnalystWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     email?: string
     AND?: AnalystWhereInput | AnalystWhereInput[]
     OR?: AnalystWhereInput[]
@@ -18828,15 +19358,17 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AnalystCountOrderByAggregateInput
+    _avg?: AnalystAvgOrderByAggregateInput
     _max?: AnalystMaxOrderByAggregateInput
     _min?: AnalystMinOrderByAggregateInput
+    _sum?: AnalystSumOrderByAggregateInput
   }
 
   export type AnalystScalarWhereWithAggregatesInput = {
     AND?: AnalystScalarWhereWithAggregatesInput | AnalystScalarWhereWithAggregatesInput[]
     OR?: AnalystScalarWhereWithAggregatesInput[]
     NOT?: AnalystScalarWhereWithAggregatesInput | AnalystScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Analyst"> | string
+    id?: IntWithAggregatesFilter<"Analyst"> | number
     name?: StringWithAggregatesFilter<"Analyst"> | string
     email?: StringWithAggregatesFilter<"Analyst"> | string
     password?: StringWithAggregatesFilter<"Analyst"> | string
@@ -18850,13 +19382,13 @@ export namespace Prisma {
     AND?: FranchiseWhereInput | FranchiseWhereInput[]
     OR?: FranchiseWhereInput[]
     NOT?: FranchiseWhereInput | FranchiseWhereInput[]
-    id?: StringFilter<"Franchise"> | string
+    id?: IntFilter<"Franchise"> | number
     name?: StringFilter<"Franchise"> | string
     specialService?: BoolFilter<"Franchise"> | boolean
     active?: BoolFilter<"Franchise"> | boolean
     createdAt?: DateTimeFilter<"Franchise"> | Date | string
     updatedAt?: DateTimeFilter<"Franchise"> | Date | string
-    updatedById?: StringNullableFilter<"Franchise"> | string | null
+    updatedById?: IntNullableFilter<"Franchise"> | number | null
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     responsibilities?: FranchiseResponsibilityListRelationFilter
     contacts?: FranchiseContactListRelationFilter
@@ -18884,7 +19416,7 @@ export namespace Prisma {
   }
 
   export type FranchiseWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: FranchiseWhereInput | FranchiseWhereInput[]
     OR?: FranchiseWhereInput[]
     NOT?: FranchiseWhereInput | FranchiseWhereInput[]
@@ -18893,7 +19425,7 @@ export namespace Prisma {
     active?: BoolFilter<"Franchise"> | boolean
     createdAt?: DateTimeFilter<"Franchise"> | Date | string
     updatedAt?: DateTimeFilter<"Franchise"> | Date | string
-    updatedById?: StringNullableFilter<"Franchise"> | string | null
+    updatedById?: IntNullableFilter<"Franchise"> | number | null
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     responsibilities?: FranchiseResponsibilityListRelationFilter
     contacts?: FranchiseContactListRelationFilter
@@ -18912,31 +19444,33 @@ export namespace Prisma {
     updatedAt?: SortOrder
     updatedById?: SortOrderInput | SortOrder
     _count?: FranchiseCountOrderByAggregateInput
+    _avg?: FranchiseAvgOrderByAggregateInput
     _max?: FranchiseMaxOrderByAggregateInput
     _min?: FranchiseMinOrderByAggregateInput
+    _sum?: FranchiseSumOrderByAggregateInput
   }
 
   export type FranchiseScalarWhereWithAggregatesInput = {
     AND?: FranchiseScalarWhereWithAggregatesInput | FranchiseScalarWhereWithAggregatesInput[]
     OR?: FranchiseScalarWhereWithAggregatesInput[]
     NOT?: FranchiseScalarWhereWithAggregatesInput | FranchiseScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Franchise"> | string
+    id?: IntWithAggregatesFilter<"Franchise"> | number
     name?: StringWithAggregatesFilter<"Franchise"> | string
     specialService?: BoolWithAggregatesFilter<"Franchise"> | boolean
     active?: BoolWithAggregatesFilter<"Franchise"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Franchise"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Franchise"> | Date | string
-    updatedById?: StringNullableWithAggregatesFilter<"Franchise"> | string | null
+    updatedById?: IntNullableWithAggregatesFilter<"Franchise"> | number | null
   }
 
   export type FranchiseResponsibilityWhereInput = {
     AND?: FranchiseResponsibilityWhereInput | FranchiseResponsibilityWhereInput[]
     OR?: FranchiseResponsibilityWhereInput[]
     NOT?: FranchiseResponsibilityWhereInput | FranchiseResponsibilityWhereInput[]
-    id?: StringFilter<"FranchiseResponsibility"> | string
-    franchiseId?: StringFilter<"FranchiseResponsibility"> | string
-    mainAnalystId?: StringFilter<"FranchiseResponsibility"> | string
-    backupAnalystId?: StringNullableFilter<"FranchiseResponsibility"> | string | null
+    id?: IntFilter<"FranchiseResponsibility"> | number
+    franchiseId?: IntFilter<"FranchiseResponsibility"> | number
+    mainAnalystId?: IntFilter<"FranchiseResponsibility"> | number
+    backupAnalystId?: IntNullableFilter<"FranchiseResponsibility"> | number | null
     startDate?: DateTimeFilter<"FranchiseResponsibility"> | Date | string
     endDate?: DateTimeNullableFilter<"FranchiseResponsibility"> | Date | string | null
     active?: BoolFilter<"FranchiseResponsibility"> | boolean
@@ -18961,13 +19495,13 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: FranchiseResponsibilityWhereInput | FranchiseResponsibilityWhereInput[]
     OR?: FranchiseResponsibilityWhereInput[]
     NOT?: FranchiseResponsibilityWhereInput | FranchiseResponsibilityWhereInput[]
-    franchiseId?: StringFilter<"FranchiseResponsibility"> | string
-    mainAnalystId?: StringFilter<"FranchiseResponsibility"> | string
-    backupAnalystId?: StringNullableFilter<"FranchiseResponsibility"> | string | null
+    franchiseId?: IntFilter<"FranchiseResponsibility"> | number
+    mainAnalystId?: IntFilter<"FranchiseResponsibility"> | number
+    backupAnalystId?: IntNullableFilter<"FranchiseResponsibility"> | number | null
     startDate?: DateTimeFilter<"FranchiseResponsibility"> | Date | string
     endDate?: DateTimeNullableFilter<"FranchiseResponsibility"> | Date | string | null
     active?: BoolFilter<"FranchiseResponsibility"> | boolean
@@ -18987,18 +19521,20 @@ export namespace Prisma {
     active?: SortOrder
     updatedAt?: SortOrder
     _count?: FranchiseResponsibilityCountOrderByAggregateInput
+    _avg?: FranchiseResponsibilityAvgOrderByAggregateInput
     _max?: FranchiseResponsibilityMaxOrderByAggregateInput
     _min?: FranchiseResponsibilityMinOrderByAggregateInput
+    _sum?: FranchiseResponsibilitySumOrderByAggregateInput
   }
 
   export type FranchiseResponsibilityScalarWhereWithAggregatesInput = {
     AND?: FranchiseResponsibilityScalarWhereWithAggregatesInput | FranchiseResponsibilityScalarWhereWithAggregatesInput[]
     OR?: FranchiseResponsibilityScalarWhereWithAggregatesInput[]
     NOT?: FranchiseResponsibilityScalarWhereWithAggregatesInput | FranchiseResponsibilityScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"FranchiseResponsibility"> | string
-    franchiseId?: StringWithAggregatesFilter<"FranchiseResponsibility"> | string
-    mainAnalystId?: StringWithAggregatesFilter<"FranchiseResponsibility"> | string
-    backupAnalystId?: StringNullableWithAggregatesFilter<"FranchiseResponsibility"> | string | null
+    id?: IntWithAggregatesFilter<"FranchiseResponsibility"> | number
+    franchiseId?: IntWithAggregatesFilter<"FranchiseResponsibility"> | number
+    mainAnalystId?: IntWithAggregatesFilter<"FranchiseResponsibility"> | number
+    backupAnalystId?: IntNullableWithAggregatesFilter<"FranchiseResponsibility"> | number | null
     startDate?: DateTimeWithAggregatesFilter<"FranchiseResponsibility"> | Date | string
     endDate?: DateTimeNullableWithAggregatesFilter<"FranchiseResponsibility"> | Date | string | null
     active?: BoolWithAggregatesFilter<"FranchiseResponsibility"> | boolean
@@ -19009,8 +19545,8 @@ export namespace Prisma {
     AND?: FranchiseContactWhereInput | FranchiseContactWhereInput[]
     OR?: FranchiseContactWhereInput[]
     NOT?: FranchiseContactWhereInput | FranchiseContactWhereInput[]
-    id?: StringFilter<"FranchiseContact"> | string
-    franchiseId?: StringFilter<"FranchiseContact"> | string
+    id?: IntFilter<"FranchiseContact"> | number
+    franchiseId?: IntFilter<"FranchiseContact"> | number
     name?: StringFilter<"FranchiseContact"> | string
     email?: StringNullableFilter<"FranchiseContact"> | string | null
     phone?: StringNullableFilter<"FranchiseContact"> | string | null
@@ -19018,7 +19554,7 @@ export namespace Prisma {
     active?: BoolFilter<"FranchiseContact"> | boolean
     createdAt?: DateTimeFilter<"FranchiseContact"> | Date | string
     updatedAt?: DateTimeFilter<"FranchiseContact"> | Date | string
-    updatedById?: StringNullableFilter<"FranchiseContact"> | string | null
+    updatedById?: IntNullableFilter<"FranchiseContact"> | number | null
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
   }
@@ -19039,11 +19575,11 @@ export namespace Prisma {
   }
 
   export type FranchiseContactWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: FranchiseContactWhereInput | FranchiseContactWhereInput[]
     OR?: FranchiseContactWhereInput[]
     NOT?: FranchiseContactWhereInput | FranchiseContactWhereInput[]
-    franchiseId?: StringFilter<"FranchiseContact"> | string
+    franchiseId?: IntFilter<"FranchiseContact"> | number
     name?: StringFilter<"FranchiseContact"> | string
     email?: StringNullableFilter<"FranchiseContact"> | string | null
     phone?: StringNullableFilter<"FranchiseContact"> | string | null
@@ -19051,7 +19587,7 @@ export namespace Prisma {
     active?: BoolFilter<"FranchiseContact"> | boolean
     createdAt?: DateTimeFilter<"FranchiseContact"> | Date | string
     updatedAt?: DateTimeFilter<"FranchiseContact"> | Date | string
-    updatedById?: StringNullableFilter<"FranchiseContact"> | string | null
+    updatedById?: IntNullableFilter<"FranchiseContact"> | number | null
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
   }, "id">
@@ -19068,16 +19604,18 @@ export namespace Prisma {
     updatedAt?: SortOrder
     updatedById?: SortOrderInput | SortOrder
     _count?: FranchiseContactCountOrderByAggregateInput
+    _avg?: FranchiseContactAvgOrderByAggregateInput
     _max?: FranchiseContactMaxOrderByAggregateInput
     _min?: FranchiseContactMinOrderByAggregateInput
+    _sum?: FranchiseContactSumOrderByAggregateInput
   }
 
   export type FranchiseContactScalarWhereWithAggregatesInput = {
     AND?: FranchiseContactScalarWhereWithAggregatesInput | FranchiseContactScalarWhereWithAggregatesInput[]
     OR?: FranchiseContactScalarWhereWithAggregatesInput[]
     NOT?: FranchiseContactScalarWhereWithAggregatesInput | FranchiseContactScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"FranchiseContact"> | string
-    franchiseId?: StringWithAggregatesFilter<"FranchiseContact"> | string
+    id?: IntWithAggregatesFilter<"FranchiseContact"> | number
+    franchiseId?: IntWithAggregatesFilter<"FranchiseContact"> | number
     name?: StringWithAggregatesFilter<"FranchiseContact"> | string
     email?: StringNullableWithAggregatesFilter<"FranchiseContact"> | string | null
     phone?: StringNullableWithAggregatesFilter<"FranchiseContact"> | string | null
@@ -19085,21 +19623,21 @@ export namespace Prisma {
     active?: BoolWithAggregatesFilter<"FranchiseContact"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"FranchiseContact"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"FranchiseContact"> | Date | string
-    updatedById?: StringNullableWithAggregatesFilter<"FranchiseContact"> | string | null
+    updatedById?: IntNullableWithAggregatesFilter<"FranchiseContact"> | number | null
   }
 
   export type BusinessRuleWhereInput = {
     AND?: BusinessRuleWhereInput | BusinessRuleWhereInput[]
     OR?: BusinessRuleWhereInput[]
     NOT?: BusinessRuleWhereInput | BusinessRuleWhereInput[]
-    id?: StringFilter<"BusinessRule"> | string
-    franchiseId?: StringFilter<"BusinessRule"> | string
+    id?: IntFilter<"BusinessRule"> | number
+    franchiseId?: IntFilter<"BusinessRule"> | number
     title?: StringFilter<"BusinessRule"> | string
     category?: StringNullableFilter<"BusinessRule"> | string | null
     content?: StringNullableFilter<"BusinessRule"> | string | null
     createdAt?: DateTimeFilter<"BusinessRule"> | Date | string
     updatedAt?: DateTimeFilter<"BusinessRule"> | Date | string
-    updatedById?: StringNullableFilter<"BusinessRule"> | string | null
+    updatedById?: IntNullableFilter<"BusinessRule"> | number | null
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
     documentLinks?: RuleDocumentListRelationFilter
@@ -19120,17 +19658,17 @@ export namespace Prisma {
   }
 
   export type BusinessRuleWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: BusinessRuleWhereInput | BusinessRuleWhereInput[]
     OR?: BusinessRuleWhereInput[]
     NOT?: BusinessRuleWhereInput | BusinessRuleWhereInput[]
-    franchiseId?: StringFilter<"BusinessRule"> | string
+    franchiseId?: IntFilter<"BusinessRule"> | number
     title?: StringFilter<"BusinessRule"> | string
     category?: StringNullableFilter<"BusinessRule"> | string | null
     content?: StringNullableFilter<"BusinessRule"> | string | null
     createdAt?: DateTimeFilter<"BusinessRule"> | Date | string
     updatedAt?: DateTimeFilter<"BusinessRule"> | Date | string
-    updatedById?: StringNullableFilter<"BusinessRule"> | string | null
+    updatedById?: IntNullableFilter<"BusinessRule"> | number | null
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
     documentLinks?: RuleDocumentListRelationFilter
@@ -19146,30 +19684,32 @@ export namespace Prisma {
     updatedAt?: SortOrder
     updatedById?: SortOrderInput | SortOrder
     _count?: BusinessRuleCountOrderByAggregateInput
+    _avg?: BusinessRuleAvgOrderByAggregateInput
     _max?: BusinessRuleMaxOrderByAggregateInput
     _min?: BusinessRuleMinOrderByAggregateInput
+    _sum?: BusinessRuleSumOrderByAggregateInput
   }
 
   export type BusinessRuleScalarWhereWithAggregatesInput = {
     AND?: BusinessRuleScalarWhereWithAggregatesInput | BusinessRuleScalarWhereWithAggregatesInput[]
     OR?: BusinessRuleScalarWhereWithAggregatesInput[]
     NOT?: BusinessRuleScalarWhereWithAggregatesInput | BusinessRuleScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"BusinessRule"> | string
-    franchiseId?: StringWithAggregatesFilter<"BusinessRule"> | string
+    id?: IntWithAggregatesFilter<"BusinessRule"> | number
+    franchiseId?: IntWithAggregatesFilter<"BusinessRule"> | number
     title?: StringWithAggregatesFilter<"BusinessRule"> | string
     category?: StringNullableWithAggregatesFilter<"BusinessRule"> | string | null
     content?: StringNullableWithAggregatesFilter<"BusinessRule"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"BusinessRule"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"BusinessRule"> | Date | string
-    updatedById?: StringNullableWithAggregatesFilter<"BusinessRule"> | string | null
+    updatedById?: IntNullableWithAggregatesFilter<"BusinessRule"> | number | null
   }
 
   export type RuleDocumentWhereInput = {
     AND?: RuleDocumentWhereInput | RuleDocumentWhereInput[]
     OR?: RuleDocumentWhereInput[]
     NOT?: RuleDocumentWhereInput | RuleDocumentWhereInput[]
-    ruleId?: StringFilter<"RuleDocument"> | string
-    documentId?: StringFilter<"RuleDocument"> | string
+    ruleId?: IntFilter<"RuleDocument"> | number
+    documentId?: IntFilter<"RuleDocument"> | number
     linkedAt?: DateTimeFilter<"RuleDocument"> | Date | string
     rule?: XOR<BusinessRuleScalarRelationFilter, BusinessRuleWhereInput>
     document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
@@ -19188,8 +19728,8 @@ export namespace Prisma {
     AND?: RuleDocumentWhereInput | RuleDocumentWhereInput[]
     OR?: RuleDocumentWhereInput[]
     NOT?: RuleDocumentWhereInput | RuleDocumentWhereInput[]
-    ruleId?: StringFilter<"RuleDocument"> | string
-    documentId?: StringFilter<"RuleDocument"> | string
+    ruleId?: IntFilter<"RuleDocument"> | number
+    documentId?: IntFilter<"RuleDocument"> | number
     linkedAt?: DateTimeFilter<"RuleDocument"> | Date | string
     rule?: XOR<BusinessRuleScalarRelationFilter, BusinessRuleWhereInput>
     document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
@@ -19200,16 +19740,18 @@ export namespace Prisma {
     documentId?: SortOrder
     linkedAt?: SortOrder
     _count?: RuleDocumentCountOrderByAggregateInput
+    _avg?: RuleDocumentAvgOrderByAggregateInput
     _max?: RuleDocumentMaxOrderByAggregateInput
     _min?: RuleDocumentMinOrderByAggregateInput
+    _sum?: RuleDocumentSumOrderByAggregateInput
   }
 
   export type RuleDocumentScalarWhereWithAggregatesInput = {
     AND?: RuleDocumentScalarWhereWithAggregatesInput | RuleDocumentScalarWhereWithAggregatesInput[]
     OR?: RuleDocumentScalarWhereWithAggregatesInput[]
     NOT?: RuleDocumentScalarWhereWithAggregatesInput | RuleDocumentScalarWhereWithAggregatesInput[]
-    ruleId?: StringWithAggregatesFilter<"RuleDocument"> | string
-    documentId?: StringWithAggregatesFilter<"RuleDocument"> | string
+    ruleId?: IntWithAggregatesFilter<"RuleDocument"> | number
+    documentId?: IntWithAggregatesFilter<"RuleDocument"> | number
     linkedAt?: DateTimeWithAggregatesFilter<"RuleDocument"> | Date | string
   }
 
@@ -19217,14 +19759,14 @@ export namespace Prisma {
     AND?: DocumentWhereInput | DocumentWhereInput[]
     OR?: DocumentWhereInput[]
     NOT?: DocumentWhereInput | DocumentWhereInput[]
-    id?: StringFilter<"Document"> | string
+    id?: IntFilter<"Document"> | number
     filePath?: StringFilter<"Document"> | string
     nameFile?: StringFilter<"Document"> | string
     version?: IntFilter<"Document"> | number
     uploadedAt?: DateTimeFilter<"Document"> | Date | string
     updatedAt?: DateTimeFilter<"Document"> | Date | string
-    uploadedById?: StringFilter<"Document"> | string
-    updatedById?: StringNullableFilter<"Document"> | string | null
+    uploadedById?: IntFilter<"Document"> | number
+    updatedById?: IntNullableFilter<"Document"> | number | null
     uploadedBy?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     ruleLinks?: RuleDocumentListRelationFilter
@@ -19249,7 +19791,7 @@ export namespace Prisma {
   }
 
   export type DocumentWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: DocumentWhereInput | DocumentWhereInput[]
     OR?: DocumentWhereInput[]
     NOT?: DocumentWhereInput | DocumentWhereInput[]
@@ -19258,8 +19800,8 @@ export namespace Prisma {
     version?: IntFilter<"Document"> | number
     uploadedAt?: DateTimeFilter<"Document"> | Date | string
     updatedAt?: DateTimeFilter<"Document"> | Date | string
-    uploadedById?: StringFilter<"Document"> | string
-    updatedById?: StringNullableFilter<"Document"> | string | null
+    uploadedById?: IntFilter<"Document"> | number
+    updatedById?: IntNullableFilter<"Document"> | number | null
     uploadedBy?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     ruleLinks?: RuleDocumentListRelationFilter
@@ -19287,27 +19829,27 @@ export namespace Prisma {
     AND?: DocumentScalarWhereWithAggregatesInput | DocumentScalarWhereWithAggregatesInput[]
     OR?: DocumentScalarWhereWithAggregatesInput[]
     NOT?: DocumentScalarWhereWithAggregatesInput | DocumentScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Document"> | string
+    id?: IntWithAggregatesFilter<"Document"> | number
     filePath?: StringWithAggregatesFilter<"Document"> | string
     nameFile?: StringWithAggregatesFilter<"Document"> | string
     version?: IntWithAggregatesFilter<"Document"> | number
     uploadedAt?: DateTimeWithAggregatesFilter<"Document"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Document"> | Date | string
-    uploadedById?: StringWithAggregatesFilter<"Document"> | string
-    updatedById?: StringNullableWithAggregatesFilter<"Document"> | string | null
+    uploadedById?: IntWithAggregatesFilter<"Document"> | number
+    updatedById?: IntNullableWithAggregatesFilter<"Document"> | number | null
   }
 
   export type CustomizationWhereInput = {
     AND?: CustomizationWhereInput | CustomizationWhereInput[]
     OR?: CustomizationWhereInput[]
     NOT?: CustomizationWhereInput | CustomizationWhereInput[]
-    id?: StringFilter<"Customization"> | string
+    id?: IntFilter<"Customization"> | number
     name?: StringFilter<"Customization"> | string
     description?: StringNullableFilter<"Customization"> | string | null
     active?: BoolFilter<"Customization"> | boolean
     createdAt?: DateTimeFilter<"Customization"> | Date | string
     updatedAt?: DateTimeFilter<"Customization"> | Date | string
-    authorId?: StringFilter<"Customization"> | string
+    authorId?: IntFilter<"Customization"> | number
     author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     franchises?: FranchiseCustomizationListRelationFilter
     documentLinks?: CustomizationDocumentListRelationFilter
@@ -19327,7 +19869,7 @@ export namespace Prisma {
   }
 
   export type CustomizationWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: CustomizationWhereInput | CustomizationWhereInput[]
     OR?: CustomizationWhereInput[]
     NOT?: CustomizationWhereInput | CustomizationWhereInput[]
@@ -19336,7 +19878,7 @@ export namespace Prisma {
     active?: BoolFilter<"Customization"> | boolean
     createdAt?: DateTimeFilter<"Customization"> | Date | string
     updatedAt?: DateTimeFilter<"Customization"> | Date | string
-    authorId?: StringFilter<"Customization"> | string
+    authorId?: IntFilter<"Customization"> | number
     author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     franchises?: FranchiseCustomizationListRelationFilter
     documentLinks?: CustomizationDocumentListRelationFilter
@@ -19351,29 +19893,31 @@ export namespace Prisma {
     updatedAt?: SortOrder
     authorId?: SortOrder
     _count?: CustomizationCountOrderByAggregateInput
+    _avg?: CustomizationAvgOrderByAggregateInput
     _max?: CustomizationMaxOrderByAggregateInput
     _min?: CustomizationMinOrderByAggregateInput
+    _sum?: CustomizationSumOrderByAggregateInput
   }
 
   export type CustomizationScalarWhereWithAggregatesInput = {
     AND?: CustomizationScalarWhereWithAggregatesInput | CustomizationScalarWhereWithAggregatesInput[]
     OR?: CustomizationScalarWhereWithAggregatesInput[]
     NOT?: CustomizationScalarWhereWithAggregatesInput | CustomizationScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Customization"> | string
+    id?: IntWithAggregatesFilter<"Customization"> | number
     name?: StringWithAggregatesFilter<"Customization"> | string
     description?: StringNullableWithAggregatesFilter<"Customization"> | string | null
     active?: BoolWithAggregatesFilter<"Customization"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Customization"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Customization"> | Date | string
-    authorId?: StringWithAggregatesFilter<"Customization"> | string
+    authorId?: IntWithAggregatesFilter<"Customization"> | number
   }
 
   export type CustomizationDocumentWhereInput = {
     AND?: CustomizationDocumentWhereInput | CustomizationDocumentWhereInput[]
     OR?: CustomizationDocumentWhereInput[]
     NOT?: CustomizationDocumentWhereInput | CustomizationDocumentWhereInput[]
-    customizationId?: StringFilter<"CustomizationDocument"> | string
-    documentId?: StringFilter<"CustomizationDocument"> | string
+    customizationId?: IntFilter<"CustomizationDocument"> | number
+    documentId?: IntFilter<"CustomizationDocument"> | number
     linkedAt?: DateTimeFilter<"CustomizationDocument"> | Date | string
     customization?: XOR<CustomizationScalarRelationFilter, CustomizationWhereInput>
     document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
@@ -19392,8 +19936,8 @@ export namespace Prisma {
     AND?: CustomizationDocumentWhereInput | CustomizationDocumentWhereInput[]
     OR?: CustomizationDocumentWhereInput[]
     NOT?: CustomizationDocumentWhereInput | CustomizationDocumentWhereInput[]
-    customizationId?: StringFilter<"CustomizationDocument"> | string
-    documentId?: StringFilter<"CustomizationDocument"> | string
+    customizationId?: IntFilter<"CustomizationDocument"> | number
+    documentId?: IntFilter<"CustomizationDocument"> | number
     linkedAt?: DateTimeFilter<"CustomizationDocument"> | Date | string
     customization?: XOR<CustomizationScalarRelationFilter, CustomizationWhereInput>
     document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
@@ -19404,16 +19948,18 @@ export namespace Prisma {
     documentId?: SortOrder
     linkedAt?: SortOrder
     _count?: CustomizationDocumentCountOrderByAggregateInput
+    _avg?: CustomizationDocumentAvgOrderByAggregateInput
     _max?: CustomizationDocumentMaxOrderByAggregateInput
     _min?: CustomizationDocumentMinOrderByAggregateInput
+    _sum?: CustomizationDocumentSumOrderByAggregateInput
   }
 
   export type CustomizationDocumentScalarWhereWithAggregatesInput = {
     AND?: CustomizationDocumentScalarWhereWithAggregatesInput | CustomizationDocumentScalarWhereWithAggregatesInput[]
     OR?: CustomizationDocumentScalarWhereWithAggregatesInput[]
     NOT?: CustomizationDocumentScalarWhereWithAggregatesInput | CustomizationDocumentScalarWhereWithAggregatesInput[]
-    customizationId?: StringWithAggregatesFilter<"CustomizationDocument"> | string
-    documentId?: StringWithAggregatesFilter<"CustomizationDocument"> | string
+    customizationId?: IntWithAggregatesFilter<"CustomizationDocument"> | number
+    documentId?: IntWithAggregatesFilter<"CustomizationDocument"> | number
     linkedAt?: DateTimeWithAggregatesFilter<"CustomizationDocument"> | Date | string
   }
 
@@ -19421,9 +19967,9 @@ export namespace Prisma {
     AND?: FranchiseCustomizationWhereInput | FranchiseCustomizationWhereInput[]
     OR?: FranchiseCustomizationWhereInput[]
     NOT?: FranchiseCustomizationWhereInput | FranchiseCustomizationWhereInput[]
-    id?: StringFilter<"FranchiseCustomization"> | string
-    franchiseId?: StringFilter<"FranchiseCustomization"> | string
-    customizationId?: StringFilter<"FranchiseCustomization"> | string
+    id?: IntFilter<"FranchiseCustomization"> | number
+    franchiseId?: IntFilter<"FranchiseCustomization"> | number
+    customizationId?: IntFilter<"FranchiseCustomization"> | number
     active?: BoolFilter<"FranchiseCustomization"> | boolean
     activatedAt?: DateTimeFilter<"FranchiseCustomization"> | Date | string
     deactivatedAt?: DateTimeNullableFilter<"FranchiseCustomization"> | Date | string | null
@@ -19445,12 +19991,12 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: FranchiseCustomizationWhereInput | FranchiseCustomizationWhereInput[]
     OR?: FranchiseCustomizationWhereInput[]
     NOT?: FranchiseCustomizationWhereInput | FranchiseCustomizationWhereInput[]
-    franchiseId?: StringFilter<"FranchiseCustomization"> | string
-    customizationId?: StringFilter<"FranchiseCustomization"> | string
+    franchiseId?: IntFilter<"FranchiseCustomization"> | number
+    customizationId?: IntFilter<"FranchiseCustomization"> | number
     active?: BoolFilter<"FranchiseCustomization"> | boolean
     activatedAt?: DateTimeFilter<"FranchiseCustomization"> | Date | string
     deactivatedAt?: DateTimeNullableFilter<"FranchiseCustomization"> | Date | string | null
@@ -19468,17 +20014,19 @@ export namespace Prisma {
     deactivatedAt?: SortOrderInput | SortOrder
     updatedAt?: SortOrder
     _count?: FranchiseCustomizationCountOrderByAggregateInput
+    _avg?: FranchiseCustomizationAvgOrderByAggregateInput
     _max?: FranchiseCustomizationMaxOrderByAggregateInput
     _min?: FranchiseCustomizationMinOrderByAggregateInput
+    _sum?: FranchiseCustomizationSumOrderByAggregateInput
   }
 
   export type FranchiseCustomizationScalarWhereWithAggregatesInput = {
     AND?: FranchiseCustomizationScalarWhereWithAggregatesInput | FranchiseCustomizationScalarWhereWithAggregatesInput[]
     OR?: FranchiseCustomizationScalarWhereWithAggregatesInput[]
     NOT?: FranchiseCustomizationScalarWhereWithAggregatesInput | FranchiseCustomizationScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"FranchiseCustomization"> | string
-    franchiseId?: StringWithAggregatesFilter<"FranchiseCustomization"> | string
-    customizationId?: StringWithAggregatesFilter<"FranchiseCustomization"> | string
+    id?: IntWithAggregatesFilter<"FranchiseCustomization"> | number
+    franchiseId?: IntWithAggregatesFilter<"FranchiseCustomization"> | number
+    customizationId?: IntWithAggregatesFilter<"FranchiseCustomization"> | number
     active?: BoolWithAggregatesFilter<"FranchiseCustomization"> | boolean
     activatedAt?: DateTimeWithAggregatesFilter<"FranchiseCustomization"> | Date | string
     deactivatedAt?: DateTimeNullableWithAggregatesFilter<"FranchiseCustomization"> | Date | string | null
@@ -19489,12 +20037,12 @@ export namespace Prisma {
     AND?: IntegrationWhereInput | IntegrationWhereInput[]
     OR?: IntegrationWhereInput[]
     NOT?: IntegrationWhereInput | IntegrationWhereInput[]
-    id?: StringFilter<"Integration"> | string
+    id?: IntFilter<"Integration"> | number
     name?: StringFilter<"Integration"> | string
     description?: StringNullableFilter<"Integration"> | string | null
     createdAt?: DateTimeFilter<"Integration"> | Date | string
     updatedAt?: DateTimeFilter<"Integration"> | Date | string
-    authorId?: StringFilter<"Integration"> | string
+    authorId?: IntFilter<"Integration"> | number
     author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     franchises?: FranchiseIntegrationListRelationFilter
     documentLinks?: IntegrationDocumentListRelationFilter
@@ -19513,7 +20061,7 @@ export namespace Prisma {
   }
 
   export type IntegrationWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: IntegrationWhereInput | IntegrationWhereInput[]
     OR?: IntegrationWhereInput[]
     NOT?: IntegrationWhereInput | IntegrationWhereInput[]
@@ -19521,7 +20069,7 @@ export namespace Prisma {
     description?: StringNullableFilter<"Integration"> | string | null
     createdAt?: DateTimeFilter<"Integration"> | Date | string
     updatedAt?: DateTimeFilter<"Integration"> | Date | string
-    authorId?: StringFilter<"Integration"> | string
+    authorId?: IntFilter<"Integration"> | number
     author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
     franchises?: FranchiseIntegrationListRelationFilter
     documentLinks?: IntegrationDocumentListRelationFilter
@@ -19535,28 +20083,30 @@ export namespace Prisma {
     updatedAt?: SortOrder
     authorId?: SortOrder
     _count?: IntegrationCountOrderByAggregateInput
+    _avg?: IntegrationAvgOrderByAggregateInput
     _max?: IntegrationMaxOrderByAggregateInput
     _min?: IntegrationMinOrderByAggregateInput
+    _sum?: IntegrationSumOrderByAggregateInput
   }
 
   export type IntegrationScalarWhereWithAggregatesInput = {
     AND?: IntegrationScalarWhereWithAggregatesInput | IntegrationScalarWhereWithAggregatesInput[]
     OR?: IntegrationScalarWhereWithAggregatesInput[]
     NOT?: IntegrationScalarWhereWithAggregatesInput | IntegrationScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Integration"> | string
+    id?: IntWithAggregatesFilter<"Integration"> | number
     name?: StringWithAggregatesFilter<"Integration"> | string
     description?: StringNullableWithAggregatesFilter<"Integration"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Integration"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Integration"> | Date | string
-    authorId?: StringWithAggregatesFilter<"Integration"> | string
+    authorId?: IntWithAggregatesFilter<"Integration"> | number
   }
 
   export type IntegrationDocumentWhereInput = {
     AND?: IntegrationDocumentWhereInput | IntegrationDocumentWhereInput[]
     OR?: IntegrationDocumentWhereInput[]
     NOT?: IntegrationDocumentWhereInput | IntegrationDocumentWhereInput[]
-    integrationId?: StringFilter<"IntegrationDocument"> | string
-    documentId?: StringFilter<"IntegrationDocument"> | string
+    integrationId?: IntFilter<"IntegrationDocument"> | number
+    documentId?: IntFilter<"IntegrationDocument"> | number
     linkedAt?: DateTimeFilter<"IntegrationDocument"> | Date | string
     integration?: XOR<IntegrationScalarRelationFilter, IntegrationWhereInput>
     document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
@@ -19575,8 +20125,8 @@ export namespace Prisma {
     AND?: IntegrationDocumentWhereInput | IntegrationDocumentWhereInput[]
     OR?: IntegrationDocumentWhereInput[]
     NOT?: IntegrationDocumentWhereInput | IntegrationDocumentWhereInput[]
-    integrationId?: StringFilter<"IntegrationDocument"> | string
-    documentId?: StringFilter<"IntegrationDocument"> | string
+    integrationId?: IntFilter<"IntegrationDocument"> | number
+    documentId?: IntFilter<"IntegrationDocument"> | number
     linkedAt?: DateTimeFilter<"IntegrationDocument"> | Date | string
     integration?: XOR<IntegrationScalarRelationFilter, IntegrationWhereInput>
     document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
@@ -19587,16 +20137,18 @@ export namespace Prisma {
     documentId?: SortOrder
     linkedAt?: SortOrder
     _count?: IntegrationDocumentCountOrderByAggregateInput
+    _avg?: IntegrationDocumentAvgOrderByAggregateInput
     _max?: IntegrationDocumentMaxOrderByAggregateInput
     _min?: IntegrationDocumentMinOrderByAggregateInput
+    _sum?: IntegrationDocumentSumOrderByAggregateInput
   }
 
   export type IntegrationDocumentScalarWhereWithAggregatesInput = {
     AND?: IntegrationDocumentScalarWhereWithAggregatesInput | IntegrationDocumentScalarWhereWithAggregatesInput[]
     OR?: IntegrationDocumentScalarWhereWithAggregatesInput[]
     NOT?: IntegrationDocumentScalarWhereWithAggregatesInput | IntegrationDocumentScalarWhereWithAggregatesInput[]
-    integrationId?: StringWithAggregatesFilter<"IntegrationDocument"> | string
-    documentId?: StringWithAggregatesFilter<"IntegrationDocument"> | string
+    integrationId?: IntWithAggregatesFilter<"IntegrationDocument"> | number
+    documentId?: IntWithAggregatesFilter<"IntegrationDocument"> | number
     linkedAt?: DateTimeWithAggregatesFilter<"IntegrationDocument"> | Date | string
   }
 
@@ -19604,9 +20156,9 @@ export namespace Prisma {
     AND?: FranchiseIntegrationWhereInput | FranchiseIntegrationWhereInput[]
     OR?: FranchiseIntegrationWhereInput[]
     NOT?: FranchiseIntegrationWhereInput | FranchiseIntegrationWhereInput[]
-    id?: StringFilter<"FranchiseIntegration"> | string
-    franchiseId?: StringFilter<"FranchiseIntegration"> | string
-    integrationId?: StringFilter<"FranchiseIntegration"> | string
+    id?: IntFilter<"FranchiseIntegration"> | number
+    franchiseId?: IntFilter<"FranchiseIntegration"> | number
+    integrationId?: IntFilter<"FranchiseIntegration"> | number
     active?: BoolFilter<"FranchiseIntegration"> | boolean
     activatedAt?: DateTimeFilter<"FranchiseIntegration"> | Date | string
     deactivatedAt?: DateTimeNullableFilter<"FranchiseIntegration"> | Date | string | null
@@ -19628,12 +20180,12 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: FranchiseIntegrationWhereInput | FranchiseIntegrationWhereInput[]
     OR?: FranchiseIntegrationWhereInput[]
     NOT?: FranchiseIntegrationWhereInput | FranchiseIntegrationWhereInput[]
-    franchiseId?: StringFilter<"FranchiseIntegration"> | string
-    integrationId?: StringFilter<"FranchiseIntegration"> | string
+    franchiseId?: IntFilter<"FranchiseIntegration"> | number
+    integrationId?: IntFilter<"FranchiseIntegration"> | number
     active?: BoolFilter<"FranchiseIntegration"> | boolean
     activatedAt?: DateTimeFilter<"FranchiseIntegration"> | Date | string
     deactivatedAt?: DateTimeNullableFilter<"FranchiseIntegration"> | Date | string | null
@@ -19651,17 +20203,19 @@ export namespace Prisma {
     deactivatedAt?: SortOrderInput | SortOrder
     updatedAt?: SortOrder
     _count?: FranchiseIntegrationCountOrderByAggregateInput
+    _avg?: FranchiseIntegrationAvgOrderByAggregateInput
     _max?: FranchiseIntegrationMaxOrderByAggregateInput
     _min?: FranchiseIntegrationMinOrderByAggregateInput
+    _sum?: FranchiseIntegrationSumOrderByAggregateInput
   }
 
   export type FranchiseIntegrationScalarWhereWithAggregatesInput = {
     AND?: FranchiseIntegrationScalarWhereWithAggregatesInput | FranchiseIntegrationScalarWhereWithAggregatesInput[]
     OR?: FranchiseIntegrationScalarWhereWithAggregatesInput[]
     NOT?: FranchiseIntegrationScalarWhereWithAggregatesInput | FranchiseIntegrationScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"FranchiseIntegration"> | string
-    franchiseId?: StringWithAggregatesFilter<"FranchiseIntegration"> | string
-    integrationId?: StringWithAggregatesFilter<"FranchiseIntegration"> | string
+    id?: IntWithAggregatesFilter<"FranchiseIntegration"> | number
+    franchiseId?: IntWithAggregatesFilter<"FranchiseIntegration"> | number
+    integrationId?: IntWithAggregatesFilter<"FranchiseIntegration"> | number
     active?: BoolWithAggregatesFilter<"FranchiseIntegration"> | boolean
     activatedAt?: DateTimeWithAggregatesFilter<"FranchiseIntegration"> | Date | string
     deactivatedAt?: DateTimeNullableWithAggregatesFilter<"FranchiseIntegration"> | Date | string | null
@@ -19672,9 +20226,9 @@ export namespace Prisma {
     AND?: FranchiseNoteWhereInput | FranchiseNoteWhereInput[]
     OR?: FranchiseNoteWhereInput[]
     NOT?: FranchiseNoteWhereInput | FranchiseNoteWhereInput[]
-    id?: StringFilter<"FranchiseNote"> | string
-    franchiseId?: StringFilter<"FranchiseNote"> | string
-    authorId?: StringFilter<"FranchiseNote"> | string
+    id?: IntFilter<"FranchiseNote"> | number
+    franchiseId?: IntFilter<"FranchiseNote"> | number
+    authorId?: IntFilter<"FranchiseNote"> | number
     content?: StringFilter<"FranchiseNote"> | string
     createdAt?: DateTimeFilter<"FranchiseNote"> | Date | string
     updatedAt?: DateTimeFilter<"FranchiseNote"> | Date | string
@@ -19694,12 +20248,12 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     AND?: FranchiseNoteWhereInput | FranchiseNoteWhereInput[]
     OR?: FranchiseNoteWhereInput[]
     NOT?: FranchiseNoteWhereInput | FranchiseNoteWhereInput[]
-    franchiseId?: StringFilter<"FranchiseNote"> | string
-    authorId?: StringFilter<"FranchiseNote"> | string
+    franchiseId?: IntFilter<"FranchiseNote"> | number
+    authorId?: IntFilter<"FranchiseNote"> | number
     content?: StringFilter<"FranchiseNote"> | string
     createdAt?: DateTimeFilter<"FranchiseNote"> | Date | string
     updatedAt?: DateTimeFilter<"FranchiseNote"> | Date | string
@@ -19715,24 +20269,25 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: FranchiseNoteCountOrderByAggregateInput
+    _avg?: FranchiseNoteAvgOrderByAggregateInput
     _max?: FranchiseNoteMaxOrderByAggregateInput
     _min?: FranchiseNoteMinOrderByAggregateInput
+    _sum?: FranchiseNoteSumOrderByAggregateInput
   }
 
   export type FranchiseNoteScalarWhereWithAggregatesInput = {
     AND?: FranchiseNoteScalarWhereWithAggregatesInput | FranchiseNoteScalarWhereWithAggregatesInput[]
     OR?: FranchiseNoteScalarWhereWithAggregatesInput[]
     NOT?: FranchiseNoteScalarWhereWithAggregatesInput | FranchiseNoteScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"FranchiseNote"> | string
-    franchiseId?: StringWithAggregatesFilter<"FranchiseNote"> | string
-    authorId?: StringWithAggregatesFilter<"FranchiseNote"> | string
+    id?: IntWithAggregatesFilter<"FranchiseNote"> | number
+    franchiseId?: IntWithAggregatesFilter<"FranchiseNote"> | number
+    authorId?: IntWithAggregatesFilter<"FranchiseNote"> | number
     content?: StringWithAggregatesFilter<"FranchiseNote"> | string
     createdAt?: DateTimeWithAggregatesFilter<"FranchiseNote"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"FranchiseNote"> | Date | string
   }
 
   export type AnalystCreateInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -19753,7 +20308,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -19774,7 +20329,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -19795,7 +20349,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -19816,7 +20370,7 @@ export namespace Prisma {
   }
 
   export type AnalystCreateManyInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -19827,7 +20381,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -19838,7 +20391,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -19849,7 +20402,6 @@ export namespace Prisma {
   }
 
   export type FranchiseCreateInput = {
-    id?: string
     name: string
     specialService?: boolean
     active?: boolean
@@ -19865,13 +20417,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedCreateInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
@@ -19881,7 +20433,6 @@ export namespace Prisma {
   }
 
   export type FranchiseUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -19897,13 +20448,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -19913,17 +20464,16 @@ export namespace Prisma {
   }
 
   export type FranchiseCreateManyInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
   }
 
   export type FranchiseUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -19932,17 +20482,16 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type FranchiseResponsibilityCreateInput = {
-    id?: string
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -19953,10 +20502,10 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedCreateInput = {
-    id?: string
-    franchiseId: string
-    mainAnalystId: string
-    backupAnalystId?: string | null
+    id?: number
+    franchiseId: number
+    mainAnalystId: number
+    backupAnalystId?: number | null
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -19964,7 +20513,6 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -19975,10 +20523,10 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    mainAnalystId?: StringFieldUpdateOperationsInput | string
-    backupAnalystId?: NullableStringFieldUpdateOperationsInput | string | null
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    mainAnalystId?: IntFieldUpdateOperationsInput | number
+    backupAnalystId?: NullableIntFieldUpdateOperationsInput | number | null
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -19986,10 +20534,10 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityCreateManyInput = {
-    id?: string
-    franchiseId: string
-    mainAnalystId: string
-    backupAnalystId?: string | null
+    id?: number
+    franchiseId: number
+    mainAnalystId: number
+    backupAnalystId?: number | null
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -19997,7 +20545,6 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -20005,10 +20552,10 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    mainAnalystId?: StringFieldUpdateOperationsInput | string
-    backupAnalystId?: NullableStringFieldUpdateOperationsInput | string | null
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    mainAnalystId?: IntFieldUpdateOperationsInput | number
+    backupAnalystId?: NullableIntFieldUpdateOperationsInput | number | null
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -20016,7 +20563,6 @@ export namespace Prisma {
   }
 
   export type FranchiseContactCreateInput = {
-    id?: string
     name: string
     email?: string | null
     phone?: string | null
@@ -20029,8 +20575,8 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUncheckedCreateInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     name: string
     email?: string | null
     phone?: string | null
@@ -20038,11 +20584,10 @@ export namespace Prisma {
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
   }
 
   export type FranchiseContactUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20055,8 +20600,8 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20064,12 +20609,12 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type FranchiseContactCreateManyInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     name: string
     email?: string | null
     phone?: string | null
@@ -20077,11 +20622,10 @@ export namespace Prisma {
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
   }
 
   export type FranchiseContactUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20092,8 +20636,8 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20101,11 +20645,10 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type BusinessRuleCreateInput = {
-    id?: string
     title: string
     category?: string | null
     content?: string | null
@@ -20117,19 +20660,18 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedCreateInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     documentLinks?: RuleDocumentUncheckedCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20141,30 +20683,29 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     documentLinks?: RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleCreateManyInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
   }
 
   export type BusinessRuleUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
@@ -20173,14 +20714,14 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type RuleDocumentCreateInput = {
@@ -20190,8 +20731,8 @@ export namespace Prisma {
   }
 
   export type RuleDocumentUncheckedCreateInput = {
-    ruleId: string
-    documentId: string
+    ruleId: number
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -20202,14 +20743,14 @@ export namespace Prisma {
   }
 
   export type RuleDocumentUncheckedUpdateInput = {
-    ruleId?: StringFieldUpdateOperationsInput | string
-    documentId?: StringFieldUpdateOperationsInput | string
+    ruleId?: IntFieldUpdateOperationsInput | number
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RuleDocumentCreateManyInput = {
-    ruleId: string
-    documentId: string
+    ruleId: number
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -20218,13 +20759,12 @@ export namespace Prisma {
   }
 
   export type RuleDocumentUncheckedUpdateManyInput = {
-    ruleId?: StringFieldUpdateOperationsInput | string
-    documentId?: StringFieldUpdateOperationsInput | string
+    ruleId?: IntFieldUpdateOperationsInput | number
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DocumentCreateInput = {
-    id?: string
     filePath: string
     nameFile: string
     version?: number
@@ -20238,21 +20778,20 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedCreateInput = {
-    id?: string
+    id?: number
     filePath: string
     nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    uploadedById: string
-    updatedById?: string | null
+    uploadedById: number
+    updatedById?: number | null
     ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
     customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
     integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
@@ -20266,32 +20805,31 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    uploadedById?: StringFieldUpdateOperationsInput | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedById?: IntFieldUpdateOperationsInput | number
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
     customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
     integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentCreateManyInput = {
-    id?: string
+    id?: number
     filePath: string
     nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    uploadedById: string
-    updatedById?: string | null
+    uploadedById: number
+    updatedById?: number | null
   }
 
   export type DocumentUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
@@ -20300,42 +20838,40 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    uploadedById?: StringFieldUpdateOperationsInput | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedById?: IntFieldUpdateOperationsInput | number
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type CustomizationCreateInput = {
-    id?: string
     name: string
     description?: string | null
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    author?: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
+    author: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
     franchises?: FranchiseCustomizationCreateNestedManyWithoutCustomizationInput
     documentLinks?: CustomizationDocumentCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationUncheckedCreateInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    authorId?: string
+    authorId: number
     franchises?: FranchiseCustomizationUncheckedCreateNestedManyWithoutCustomizationInput
     documentLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -20347,29 +20883,28 @@ export namespace Prisma {
   }
 
   export type CustomizationUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    authorId?: IntFieldUpdateOperationsInput | number
     franchises?: FranchiseCustomizationUncheckedUpdateManyWithoutCustomizationNestedInput
     documentLinks?: CustomizationDocumentUncheckedUpdateManyWithoutCustomizationNestedInput
   }
 
   export type CustomizationCreateManyInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    authorId?: string
+    authorId: number
   }
 
   export type CustomizationUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -20378,13 +20913,13 @@ export namespace Prisma {
   }
 
   export type CustomizationUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    authorId?: IntFieldUpdateOperationsInput | number
   }
 
   export type CustomizationDocumentCreateInput = {
@@ -20394,8 +20929,8 @@ export namespace Prisma {
   }
 
   export type CustomizationDocumentUncheckedCreateInput = {
-    customizationId: string
-    documentId: string
+    customizationId: number
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -20406,14 +20941,14 @@ export namespace Prisma {
   }
 
   export type CustomizationDocumentUncheckedUpdateInput = {
-    customizationId?: StringFieldUpdateOperationsInput | string
-    documentId?: StringFieldUpdateOperationsInput | string
+    customizationId?: IntFieldUpdateOperationsInput | number
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CustomizationDocumentCreateManyInput = {
-    customizationId: string
-    documentId: string
+    customizationId: number
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -20422,13 +20957,12 @@ export namespace Prisma {
   }
 
   export type CustomizationDocumentUncheckedUpdateManyInput = {
-    customizationId?: StringFieldUpdateOperationsInput | string
-    documentId?: StringFieldUpdateOperationsInput | string
+    customizationId?: IntFieldUpdateOperationsInput | number
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseCustomizationCreateInput = {
-    id?: string
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -20438,9 +20972,9 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUncheckedCreateInput = {
-    id?: string
-    franchiseId: string
-    customizationId: string
+    id?: number
+    franchiseId: number
+    customizationId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -20448,7 +20982,6 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20458,9 +20991,9 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    customizationId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    customizationId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20468,9 +21001,9 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationCreateManyInput = {
-    id?: string
-    franchiseId: string
-    customizationId: string
+    id?: number
+    franchiseId: number
+    customizationId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -20478,7 +21011,6 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20486,9 +21018,9 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    customizationId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    customizationId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20496,29 +21028,27 @@ export namespace Prisma {
   }
 
   export type IntegrationCreateInput = {
-    id?: string
     name: string
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    author?: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
+    author: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
     franchises?: FranchiseIntegrationCreateNestedManyWithoutIntegrationInput
     documentLinks?: IntegrationDocumentCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationUncheckedCreateInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    authorId?: string
+    authorId: number
     franchises?: FranchiseIntegrationUncheckedCreateNestedManyWithoutIntegrationInput
     documentLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20529,27 +21059,26 @@ export namespace Prisma {
   }
 
   export type IntegrationUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    authorId?: IntFieldUpdateOperationsInput | number
     franchises?: FranchiseIntegrationUncheckedUpdateManyWithoutIntegrationNestedInput
     documentLinks?: IntegrationDocumentUncheckedUpdateManyWithoutIntegrationNestedInput
   }
 
   export type IntegrationCreateManyInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    authorId?: string
+    authorId: number
   }
 
   export type IntegrationUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20557,12 +21086,12 @@ export namespace Prisma {
   }
 
   export type IntegrationUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    authorId?: IntFieldUpdateOperationsInput | number
   }
 
   export type IntegrationDocumentCreateInput = {
@@ -20572,8 +21101,8 @@ export namespace Prisma {
   }
 
   export type IntegrationDocumentUncheckedCreateInput = {
-    integrationId: string
-    documentId: string
+    integrationId: number
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -20584,14 +21113,14 @@ export namespace Prisma {
   }
 
   export type IntegrationDocumentUncheckedUpdateInput = {
-    integrationId?: StringFieldUpdateOperationsInput | string
-    documentId?: StringFieldUpdateOperationsInput | string
+    integrationId?: IntFieldUpdateOperationsInput | number
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntegrationDocumentCreateManyInput = {
-    integrationId: string
-    documentId: string
+    integrationId: number
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -20600,13 +21129,12 @@ export namespace Prisma {
   }
 
   export type IntegrationDocumentUncheckedUpdateManyInput = {
-    integrationId?: StringFieldUpdateOperationsInput | string
-    documentId?: StringFieldUpdateOperationsInput | string
+    integrationId?: IntFieldUpdateOperationsInput | number
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseIntegrationCreateInput = {
-    id?: string
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -20616,9 +21144,9 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUncheckedCreateInput = {
-    id?: string
-    franchiseId: string
-    integrationId: string
+    id?: number
+    franchiseId: number
+    integrationId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -20626,7 +21154,6 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20636,9 +21163,9 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    integrationId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    integrationId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20646,9 +21173,9 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationCreateManyInput = {
-    id?: string
-    franchiseId: string
-    integrationId: string
+    id?: number
+    franchiseId: number
+    integrationId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -20656,7 +21183,6 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20664,9 +21190,9 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    integrationId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    integrationId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20674,7 +21200,6 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteCreateInput = {
-    id?: string
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -20683,16 +21208,15 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteUncheckedCreateInput = {
-    id?: string
-    franchiseId: string
-    authorId: string
+    id?: number
+    franchiseId: number
+    authorId: number
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type FranchiseNoteUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20701,37 +21225,47 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    authorId?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseNoteCreateManyInput = {
-    id?: string
-    franchiseId: string
-    authorId: string
+    id?: number
+    franchiseId: number
+    authorId: number
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type FranchiseNoteUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseNoteUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    authorId?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -20863,6 +21397,10 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type AnalystAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
   export type AnalystMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -20883,6 +21421,26 @@ export namespace Prisma {
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type AnalystSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -20935,19 +21493,15 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type AnalystNullableScalarRelationFilter = {
@@ -20990,6 +21544,11 @@ export namespace Prisma {
     updatedById?: SortOrder
   }
 
+  export type FranchiseAvgOrderByAggregateInput = {
+    id?: SortOrder
+    updatedById?: SortOrder
+  }
+
   export type FranchiseMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -21010,22 +21569,25 @@ export namespace Prisma {
     updatedById?: SortOrder
   }
 
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+  export type FranchiseSumOrderByAggregateInput = {
+    id?: SortOrder
+    updatedById?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
     _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
@@ -21060,6 +21622,13 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type FranchiseResponsibilityAvgOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    mainAnalystId?: SortOrder
+    backupAnalystId?: SortOrder
+  }
+
   export type FranchiseResponsibilityMaxOrderByAggregateInput = {
     id?: SortOrder
     franchiseId?: SortOrder
@@ -21082,6 +21651,13 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type FranchiseResponsibilitySumOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    mainAnalystId?: SortOrder
+    backupAnalystId?: SortOrder
+  }
+
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -21096,6 +21672,21 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
   export type FranchiseContactCountOrderByAggregateInput = {
     id?: SortOrder
     franchiseId?: SortOrder
@@ -21106,6 +21697,12 @@ export namespace Prisma {
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    updatedById?: SortOrder
+  }
+
+  export type FranchiseContactAvgOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
     updatedById?: SortOrder
   }
 
@@ -21135,6 +21732,30 @@ export namespace Prisma {
     updatedById?: SortOrder
   }
 
+  export type FranchiseContactSumOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    updatedById?: SortOrder
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
   export type RuleDocumentListRelationFilter = {
     every?: RuleDocumentWhereInput
     some?: RuleDocumentWhereInput
@@ -21153,6 +21774,12 @@ export namespace Prisma {
     content?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    updatedById?: SortOrder
+  }
+
+  export type BusinessRuleAvgOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
     updatedById?: SortOrder
   }
 
@@ -21178,6 +21805,12 @@ export namespace Prisma {
     updatedById?: SortOrder
   }
 
+  export type BusinessRuleSumOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    updatedById?: SortOrder
+  }
+
   export type BusinessRuleScalarRelationFilter = {
     is?: BusinessRuleWhereInput
     isNot?: BusinessRuleWhereInput
@@ -21189,14 +21822,19 @@ export namespace Prisma {
   }
 
   export type RuleDocumentRuleIdDocumentIdCompoundUniqueInput = {
-    ruleId: string
-    documentId: string
+    ruleId: number
+    documentId: number
   }
 
   export type RuleDocumentCountOrderByAggregateInput = {
     ruleId?: SortOrder
     documentId?: SortOrder
     linkedAt?: SortOrder
+  }
+
+  export type RuleDocumentAvgOrderByAggregateInput = {
+    ruleId?: SortOrder
+    documentId?: SortOrder
   }
 
   export type RuleDocumentMaxOrderByAggregateInput = {
@@ -21211,15 +21849,9 @@ export namespace Prisma {
     linkedAt?: SortOrder
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+  export type RuleDocumentSumOrderByAggregateInput = {
+    ruleId?: SortOrder
+    documentId?: SortOrder
   }
 
   export type CustomizationDocumentListRelationFilter = {
@@ -21254,7 +21886,10 @@ export namespace Prisma {
   }
 
   export type DocumentAvgOrderByAggregateInput = {
+    id?: SortOrder
     version?: SortOrder
+    uploadedById?: SortOrder
+    updatedById?: SortOrder
   }
 
   export type DocumentMaxOrderByAggregateInput = {
@@ -21280,23 +21915,10 @@ export namespace Prisma {
   }
 
   export type DocumentSumOrderByAggregateInput = {
+    id?: SortOrder
     version?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
+    uploadedById?: SortOrder
+    updatedById?: SortOrder
   }
 
   export type CustomizationCountOrderByAggregateInput = {
@@ -21306,6 +21928,11 @@ export namespace Prisma {
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    authorId?: SortOrder
+  }
+
+  export type CustomizationAvgOrderByAggregateInput = {
+    id?: SortOrder
     authorId?: SortOrder
   }
 
@@ -21329,20 +21956,30 @@ export namespace Prisma {
     authorId?: SortOrder
   }
 
+  export type CustomizationSumOrderByAggregateInput = {
+    id?: SortOrder
+    authorId?: SortOrder
+  }
+
   export type CustomizationScalarRelationFilter = {
     is?: CustomizationWhereInput
     isNot?: CustomizationWhereInput
   }
 
   export type CustomizationDocumentCustomizationIdDocumentIdCompoundUniqueInput = {
-    customizationId: string
-    documentId: string
+    customizationId: number
+    documentId: number
   }
 
   export type CustomizationDocumentCountOrderByAggregateInput = {
     customizationId?: SortOrder
     documentId?: SortOrder
     linkedAt?: SortOrder
+  }
+
+  export type CustomizationDocumentAvgOrderByAggregateInput = {
+    customizationId?: SortOrder
+    documentId?: SortOrder
   }
 
   export type CustomizationDocumentMaxOrderByAggregateInput = {
@@ -21357,6 +21994,11 @@ export namespace Prisma {
     linkedAt?: SortOrder
   }
 
+  export type CustomizationDocumentSumOrderByAggregateInput = {
+    customizationId?: SortOrder
+    documentId?: SortOrder
+  }
+
   export type FranchiseCustomizationCountOrderByAggregateInput = {
     id?: SortOrder
     franchiseId?: SortOrder
@@ -21365,6 +22007,12 @@ export namespace Prisma {
     activatedAt?: SortOrder
     deactivatedAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type FranchiseCustomizationAvgOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    customizationId?: SortOrder
   }
 
   export type FranchiseCustomizationMaxOrderByAggregateInput = {
@@ -21387,12 +22035,23 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type FranchiseCustomizationSumOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    customizationId?: SortOrder
+  }
+
   export type IntegrationCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    authorId?: SortOrder
+  }
+
+  export type IntegrationAvgOrderByAggregateInput = {
+    id?: SortOrder
     authorId?: SortOrder
   }
 
@@ -21414,20 +22073,30 @@ export namespace Prisma {
     authorId?: SortOrder
   }
 
+  export type IntegrationSumOrderByAggregateInput = {
+    id?: SortOrder
+    authorId?: SortOrder
+  }
+
   export type IntegrationScalarRelationFilter = {
     is?: IntegrationWhereInput
     isNot?: IntegrationWhereInput
   }
 
   export type IntegrationDocumentIntegrationIdDocumentIdCompoundUniqueInput = {
-    integrationId: string
-    documentId: string
+    integrationId: number
+    documentId: number
   }
 
   export type IntegrationDocumentCountOrderByAggregateInput = {
     integrationId?: SortOrder
     documentId?: SortOrder
     linkedAt?: SortOrder
+  }
+
+  export type IntegrationDocumentAvgOrderByAggregateInput = {
+    integrationId?: SortOrder
+    documentId?: SortOrder
   }
 
   export type IntegrationDocumentMaxOrderByAggregateInput = {
@@ -21442,6 +22111,11 @@ export namespace Prisma {
     linkedAt?: SortOrder
   }
 
+  export type IntegrationDocumentSumOrderByAggregateInput = {
+    integrationId?: SortOrder
+    documentId?: SortOrder
+  }
+
   export type FranchiseIntegrationCountOrderByAggregateInput = {
     id?: SortOrder
     franchiseId?: SortOrder
@@ -21450,6 +22124,12 @@ export namespace Prisma {
     activatedAt?: SortOrder
     deactivatedAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type FranchiseIntegrationAvgOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    integrationId?: SortOrder
   }
 
   export type FranchiseIntegrationMaxOrderByAggregateInput = {
@@ -21472,6 +22152,12 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type FranchiseIntegrationSumOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    integrationId?: SortOrder
+  }
+
   export type FranchiseNoteCountOrderByAggregateInput = {
     id?: SortOrder
     franchiseId?: SortOrder
@@ -21479,6 +22165,12 @@ export namespace Prisma {
     content?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type FranchiseNoteAvgOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    authorId?: SortOrder
   }
 
   export type FranchiseNoteMaxOrderByAggregateInput = {
@@ -21497,6 +22189,12 @@ export namespace Prisma {
     content?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type FranchiseNoteSumOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    authorId?: SortOrder
   }
 
   export type FranchiseResponsibilityCreateNestedManyWithoutMainAnalystInput = {
@@ -21793,6 +22491,14 @@ export namespace Prisma {
     update?: IntegrationUpdateWithWhereUniqueWithoutAuthorInput | IntegrationUpdateWithWhereUniqueWithoutAuthorInput[]
     updateMany?: IntegrationUpdateManyWithWhereWithoutAuthorInput | IntegrationUpdateManyWithWhereWithoutAuthorInput[]
     deleteMany?: IntegrationScalarWhereInput | IntegrationScalarWhereInput[]
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput = {
@@ -22119,8 +22825,12 @@ export namespace Prisma {
     deleteMany?: FranchiseNoteScalarWhereInput | FranchiseNoteScalarWhereInput[]
   }
 
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput = {
@@ -22265,6 +22975,10 @@ export namespace Prisma {
     create?: XOR<FranchiseCreateWithoutContactsInput, FranchiseUncheckedCreateWithoutContactsInput>
     connectOrCreate?: FranchiseCreateOrConnectWithoutContactsInput
     connect?: FranchiseWhereUniqueInput
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
   }
 
   export type AnalystUpdateOneWithoutUpdatedContactsNestedInput = {
@@ -22437,14 +23151,6 @@ export namespace Prisma {
     connectOrCreate?: IntegrationDocumentCreateOrConnectWithoutDocumentInput | IntegrationDocumentCreateOrConnectWithoutDocumentInput[]
     createMany?: IntegrationDocumentCreateManyDocumentInputEnvelope
     connect?: IntegrationDocumentWhereUniqueInput | IntegrationDocumentWhereUniqueInput[]
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type AnalystUpdateOneRequiredWithoutUploadedDocumentsNestedInput = {
@@ -22885,6 +23591,17 @@ export namespace Prisma {
     update?: XOR<XOR<AnalystUpdateToOneWithWhereWithoutAuthoredNotesInput, AnalystUpdateWithoutAuthoredNotesInput>, AnalystUncheckedUpdateWithoutAuthoredNotesInput>
   }
 
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -22922,6 +23639,33 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -22937,17 +23681,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
@@ -22982,6 +23715,69 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -23013,71 +23809,7 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
   export type FranchiseResponsibilityCreateWithoutMainAnalystInput = {
-    id?: string
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -23087,9 +23819,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedCreateWithoutMainAnalystInput = {
-    id?: string
-    franchiseId: string
-    backupAnalystId?: string | null
+    id?: number
+    franchiseId: number
+    backupAnalystId?: number | null
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -23107,7 +23839,6 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityCreateWithoutBackupAnalystInput = {
-    id?: string
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -23117,9 +23848,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedCreateWithoutBackupAnalystInput = {
-    id?: string
-    franchiseId: string
-    mainAnalystId: string
+    id?: number
+    franchiseId: number
+    mainAnalystId: number
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -23137,7 +23868,6 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteCreateWithoutAuthorInput = {
-    id?: string
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -23145,8 +23875,8 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteUncheckedCreateWithoutAuthorInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -23163,7 +23893,6 @@ export namespace Prisma {
   }
 
   export type DocumentCreateWithoutUploadedByInput = {
-    id?: string
     filePath: string
     nameFile: string
     version?: number
@@ -23176,13 +23905,13 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedCreateWithoutUploadedByInput = {
-    id?: string
+    id?: number
     filePath: string
     nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
     customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
     integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
@@ -23199,7 +23928,6 @@ export namespace Prisma {
   }
 
   export type FranchiseCreateWithoutLastUpdatedByInput = {
-    id?: string
     name: string
     specialService?: boolean
     active?: boolean
@@ -23214,7 +23942,7 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedCreateWithoutLastUpdatedByInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
@@ -23239,7 +23967,6 @@ export namespace Prisma {
   }
 
   export type FranchiseContactCreateWithoutLastUpdatedByInput = {
-    id?: string
     name: string
     email?: string | null
     phone?: string | null
@@ -23251,8 +23978,8 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUncheckedCreateWithoutLastUpdatedByInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     name: string
     email?: string | null
     phone?: string | null
@@ -23273,7 +24000,6 @@ export namespace Prisma {
   }
 
   export type BusinessRuleCreateWithoutLastUpdatedByInput = {
-    id?: string
     title: string
     category?: string | null
     content?: string | null
@@ -23284,8 +24010,8 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedCreateWithoutLastUpdatedByInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
@@ -23305,7 +24031,6 @@ export namespace Prisma {
   }
 
   export type DocumentCreateWithoutLastUpdatedByInput = {
-    id?: string
     filePath: string
     nameFile: string
     version?: number
@@ -23318,13 +24043,13 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedCreateWithoutLastUpdatedByInput = {
-    id?: string
+    id?: number
     filePath: string
     nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    uploadedById: string
+    uploadedById: number
     ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
     customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
     integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
@@ -23341,7 +24066,6 @@ export namespace Prisma {
   }
 
   export type CustomizationCreateWithoutAuthorInput = {
-    id?: string
     name: string
     description?: string | null
     active?: boolean
@@ -23352,7 +24076,7 @@ export namespace Prisma {
   }
 
   export type CustomizationUncheckedCreateWithoutAuthorInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     active?: boolean
@@ -23373,7 +24097,6 @@ export namespace Prisma {
   }
 
   export type IntegrationCreateWithoutAuthorInput = {
-    id?: string
     name: string
     description?: string | null
     createdAt?: Date | string
@@ -23383,7 +24106,7 @@ export namespace Prisma {
   }
 
   export type IntegrationUncheckedCreateWithoutAuthorInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     createdAt?: Date | string
@@ -23422,10 +24145,10 @@ export namespace Prisma {
     AND?: FranchiseResponsibilityScalarWhereInput | FranchiseResponsibilityScalarWhereInput[]
     OR?: FranchiseResponsibilityScalarWhereInput[]
     NOT?: FranchiseResponsibilityScalarWhereInput | FranchiseResponsibilityScalarWhereInput[]
-    id?: StringFilter<"FranchiseResponsibility"> | string
-    franchiseId?: StringFilter<"FranchiseResponsibility"> | string
-    mainAnalystId?: StringFilter<"FranchiseResponsibility"> | string
-    backupAnalystId?: StringNullableFilter<"FranchiseResponsibility"> | string | null
+    id?: IntFilter<"FranchiseResponsibility"> | number
+    franchiseId?: IntFilter<"FranchiseResponsibility"> | number
+    mainAnalystId?: IntFilter<"FranchiseResponsibility"> | number
+    backupAnalystId?: IntNullableFilter<"FranchiseResponsibility"> | number | null
     startDate?: DateTimeFilter<"FranchiseResponsibility"> | Date | string
     endDate?: DateTimeNullableFilter<"FranchiseResponsibility"> | Date | string | null
     active?: BoolFilter<"FranchiseResponsibility"> | boolean
@@ -23468,9 +24191,9 @@ export namespace Prisma {
     AND?: FranchiseNoteScalarWhereInput | FranchiseNoteScalarWhereInput[]
     OR?: FranchiseNoteScalarWhereInput[]
     NOT?: FranchiseNoteScalarWhereInput | FranchiseNoteScalarWhereInput[]
-    id?: StringFilter<"FranchiseNote"> | string
-    franchiseId?: StringFilter<"FranchiseNote"> | string
-    authorId?: StringFilter<"FranchiseNote"> | string
+    id?: IntFilter<"FranchiseNote"> | number
+    franchiseId?: IntFilter<"FranchiseNote"> | number
+    authorId?: IntFilter<"FranchiseNote"> | number
     content?: StringFilter<"FranchiseNote"> | string
     createdAt?: DateTimeFilter<"FranchiseNote"> | Date | string
     updatedAt?: DateTimeFilter<"FranchiseNote"> | Date | string
@@ -23496,14 +24219,14 @@ export namespace Prisma {
     AND?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
     OR?: DocumentScalarWhereInput[]
     NOT?: DocumentScalarWhereInput | DocumentScalarWhereInput[]
-    id?: StringFilter<"Document"> | string
+    id?: IntFilter<"Document"> | number
     filePath?: StringFilter<"Document"> | string
     nameFile?: StringFilter<"Document"> | string
     version?: IntFilter<"Document"> | number
     uploadedAt?: DateTimeFilter<"Document"> | Date | string
     updatedAt?: DateTimeFilter<"Document"> | Date | string
-    uploadedById?: StringFilter<"Document"> | string
-    updatedById?: StringNullableFilter<"Document"> | string | null
+    uploadedById?: IntFilter<"Document"> | number
+    updatedById?: IntNullableFilter<"Document"> | number | null
   }
 
   export type FranchiseUpsertWithWhereUniqueWithoutLastUpdatedByInput = {
@@ -23526,13 +24249,13 @@ export namespace Prisma {
     AND?: FranchiseScalarWhereInput | FranchiseScalarWhereInput[]
     OR?: FranchiseScalarWhereInput[]
     NOT?: FranchiseScalarWhereInput | FranchiseScalarWhereInput[]
-    id?: StringFilter<"Franchise"> | string
+    id?: IntFilter<"Franchise"> | number
     name?: StringFilter<"Franchise"> | string
     specialService?: BoolFilter<"Franchise"> | boolean
     active?: BoolFilter<"Franchise"> | boolean
     createdAt?: DateTimeFilter<"Franchise"> | Date | string
     updatedAt?: DateTimeFilter<"Franchise"> | Date | string
-    updatedById?: StringNullableFilter<"Franchise"> | string | null
+    updatedById?: IntNullableFilter<"Franchise"> | number | null
   }
 
   export type FranchiseContactUpsertWithWhereUniqueWithoutLastUpdatedByInput = {
@@ -23555,8 +24278,8 @@ export namespace Prisma {
     AND?: FranchiseContactScalarWhereInput | FranchiseContactScalarWhereInput[]
     OR?: FranchiseContactScalarWhereInput[]
     NOT?: FranchiseContactScalarWhereInput | FranchiseContactScalarWhereInput[]
-    id?: StringFilter<"FranchiseContact"> | string
-    franchiseId?: StringFilter<"FranchiseContact"> | string
+    id?: IntFilter<"FranchiseContact"> | number
+    franchiseId?: IntFilter<"FranchiseContact"> | number
     name?: StringFilter<"FranchiseContact"> | string
     email?: StringNullableFilter<"FranchiseContact"> | string | null
     phone?: StringNullableFilter<"FranchiseContact"> | string | null
@@ -23564,7 +24287,7 @@ export namespace Prisma {
     active?: BoolFilter<"FranchiseContact"> | boolean
     createdAt?: DateTimeFilter<"FranchiseContact"> | Date | string
     updatedAt?: DateTimeFilter<"FranchiseContact"> | Date | string
-    updatedById?: StringNullableFilter<"FranchiseContact"> | string | null
+    updatedById?: IntNullableFilter<"FranchiseContact"> | number | null
   }
 
   export type BusinessRuleUpsertWithWhereUniqueWithoutLastUpdatedByInput = {
@@ -23587,14 +24310,14 @@ export namespace Prisma {
     AND?: BusinessRuleScalarWhereInput | BusinessRuleScalarWhereInput[]
     OR?: BusinessRuleScalarWhereInput[]
     NOT?: BusinessRuleScalarWhereInput | BusinessRuleScalarWhereInput[]
-    id?: StringFilter<"BusinessRule"> | string
-    franchiseId?: StringFilter<"BusinessRule"> | string
+    id?: IntFilter<"BusinessRule"> | number
+    franchiseId?: IntFilter<"BusinessRule"> | number
     title?: StringFilter<"BusinessRule"> | string
     category?: StringNullableFilter<"BusinessRule"> | string | null
     content?: StringNullableFilter<"BusinessRule"> | string | null
     createdAt?: DateTimeFilter<"BusinessRule"> | Date | string
     updatedAt?: DateTimeFilter<"BusinessRule"> | Date | string
-    updatedById?: StringNullableFilter<"BusinessRule"> | string | null
+    updatedById?: IntNullableFilter<"BusinessRule"> | number | null
   }
 
   export type DocumentUpsertWithWhereUniqueWithoutLastUpdatedByInput = {
@@ -23633,13 +24356,13 @@ export namespace Prisma {
     AND?: CustomizationScalarWhereInput | CustomizationScalarWhereInput[]
     OR?: CustomizationScalarWhereInput[]
     NOT?: CustomizationScalarWhereInput | CustomizationScalarWhereInput[]
-    id?: StringFilter<"Customization"> | string
+    id?: IntFilter<"Customization"> | number
     name?: StringFilter<"Customization"> | string
     description?: StringNullableFilter<"Customization"> | string | null
     active?: BoolFilter<"Customization"> | boolean
     createdAt?: DateTimeFilter<"Customization"> | Date | string
     updatedAt?: DateTimeFilter<"Customization"> | Date | string
-    authorId?: StringFilter<"Customization"> | string
+    authorId?: IntFilter<"Customization"> | number
   }
 
   export type IntegrationUpsertWithWhereUniqueWithoutAuthorInput = {
@@ -23662,16 +24385,15 @@ export namespace Prisma {
     AND?: IntegrationScalarWhereInput | IntegrationScalarWhereInput[]
     OR?: IntegrationScalarWhereInput[]
     NOT?: IntegrationScalarWhereInput | IntegrationScalarWhereInput[]
-    id?: StringFilter<"Integration"> | string
+    id?: IntFilter<"Integration"> | number
     name?: StringFilter<"Integration"> | string
     description?: StringNullableFilter<"Integration"> | string | null
     createdAt?: DateTimeFilter<"Integration"> | Date | string
     updatedAt?: DateTimeFilter<"Integration"> | Date | string
-    authorId?: StringFilter<"Integration"> | string
+    authorId?: IntFilter<"Integration"> | number
   }
 
   export type AnalystCreateWithoutUpdatedFranchisesInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -23691,7 +24413,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutUpdatedFranchisesInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -23716,7 +24438,6 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityCreateWithoutFranchiseInput = {
-    id?: string
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -23726,9 +24447,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedCreateWithoutFranchiseInput = {
-    id?: string
-    mainAnalystId: string
-    backupAnalystId?: string | null
+    id?: number
+    mainAnalystId: number
+    backupAnalystId?: number | null
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -23746,7 +24467,6 @@ export namespace Prisma {
   }
 
   export type FranchiseContactCreateWithoutFranchiseInput = {
-    id?: string
     name: string
     email?: string | null
     phone?: string | null
@@ -23758,7 +24478,7 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUncheckedCreateWithoutFranchiseInput = {
-    id?: string
+    id?: number
     name: string
     email?: string | null
     phone?: string | null
@@ -23766,7 +24486,7 @@ export namespace Prisma {
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
   }
 
   export type FranchiseContactCreateOrConnectWithoutFranchiseInput = {
@@ -23780,7 +24500,6 @@ export namespace Prisma {
   }
 
   export type BusinessRuleCreateWithoutFranchiseInput = {
-    id?: string
     title: string
     category?: string | null
     content?: string | null
@@ -23791,13 +24510,13 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedCreateWithoutFranchiseInput = {
-    id?: string
+    id?: number
     title: string
     category?: string | null
     content?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     documentLinks?: RuleDocumentUncheckedCreateNestedManyWithoutRuleInput
   }
 
@@ -23812,7 +24531,6 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationCreateWithoutFranchiseInput = {
-    id?: string
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -23821,8 +24539,8 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUncheckedCreateWithoutFranchiseInput = {
-    id?: string
-    customizationId: string
+    id?: number
+    customizationId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -23840,7 +24558,6 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationCreateWithoutFranchiseInput = {
-    id?: string
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -23849,8 +24566,8 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUncheckedCreateWithoutFranchiseInput = {
-    id?: string
-    integrationId: string
+    id?: number
+    integrationId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -23868,7 +24585,6 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteCreateWithoutFranchiseInput = {
-    id?: string
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -23876,8 +24592,8 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteUncheckedCreateWithoutFranchiseInput = {
-    id?: string
-    authorId: string
+    id?: number
+    authorId: number
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -23905,7 +24621,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutUpdatedFranchisesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -23925,7 +24640,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutUpdatedFranchisesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -24012,9 +24727,9 @@ export namespace Prisma {
     AND?: FranchiseCustomizationScalarWhereInput | FranchiseCustomizationScalarWhereInput[]
     OR?: FranchiseCustomizationScalarWhereInput[]
     NOT?: FranchiseCustomizationScalarWhereInput | FranchiseCustomizationScalarWhereInput[]
-    id?: StringFilter<"FranchiseCustomization"> | string
-    franchiseId?: StringFilter<"FranchiseCustomization"> | string
-    customizationId?: StringFilter<"FranchiseCustomization"> | string
+    id?: IntFilter<"FranchiseCustomization"> | number
+    franchiseId?: IntFilter<"FranchiseCustomization"> | number
+    customizationId?: IntFilter<"FranchiseCustomization"> | number
     active?: BoolFilter<"FranchiseCustomization"> | boolean
     activatedAt?: DateTimeFilter<"FranchiseCustomization"> | Date | string
     deactivatedAt?: DateTimeNullableFilter<"FranchiseCustomization"> | Date | string | null
@@ -24041,9 +24756,9 @@ export namespace Prisma {
     AND?: FranchiseIntegrationScalarWhereInput | FranchiseIntegrationScalarWhereInput[]
     OR?: FranchiseIntegrationScalarWhereInput[]
     NOT?: FranchiseIntegrationScalarWhereInput | FranchiseIntegrationScalarWhereInput[]
-    id?: StringFilter<"FranchiseIntegration"> | string
-    franchiseId?: StringFilter<"FranchiseIntegration"> | string
-    integrationId?: StringFilter<"FranchiseIntegration"> | string
+    id?: IntFilter<"FranchiseIntegration"> | number
+    franchiseId?: IntFilter<"FranchiseIntegration"> | number
+    integrationId?: IntFilter<"FranchiseIntegration"> | number
     active?: BoolFilter<"FranchiseIntegration"> | boolean
     activatedAt?: DateTimeFilter<"FranchiseIntegration"> | Date | string
     deactivatedAt?: DateTimeNullableFilter<"FranchiseIntegration"> | Date | string | null
@@ -24067,7 +24782,6 @@ export namespace Prisma {
   }
 
   export type FranchiseCreateWithoutResponsibilitiesInput = {
-    id?: string
     name: string
     specialService?: boolean
     active?: boolean
@@ -24082,13 +24796,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedCreateWithoutResponsibilitiesInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
@@ -24102,7 +24816,6 @@ export namespace Prisma {
   }
 
   export type AnalystCreateWithoutMainResponsibilitiesInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -24122,7 +24835,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutMainResponsibilitiesInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -24147,7 +24860,6 @@ export namespace Prisma {
   }
 
   export type AnalystCreateWithoutBackupResponsibilitiesInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -24167,7 +24879,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutBackupResponsibilitiesInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -24203,7 +24915,6 @@ export namespace Prisma {
   }
 
   export type FranchiseUpdateWithoutResponsibilitiesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -24218,13 +24929,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateWithoutResponsibilitiesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -24244,7 +24955,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutMainResponsibilitiesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -24264,7 +24974,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutMainResponsibilitiesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -24295,7 +25005,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutBackupResponsibilitiesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -24315,7 +25024,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutBackupResponsibilitiesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -24335,7 +25044,6 @@ export namespace Prisma {
   }
 
   export type AnalystCreateWithoutUpdatedContactsInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -24355,7 +25063,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutUpdatedContactsInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -24380,7 +25088,6 @@ export namespace Prisma {
   }
 
   export type FranchiseCreateWithoutContactsInput = {
-    id?: string
     name: string
     specialService?: boolean
     active?: boolean
@@ -24395,13 +25102,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedCreateWithoutContactsInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
@@ -24426,7 +25133,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutUpdatedContactsInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -24446,7 +25152,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutUpdatedContactsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -24477,7 +25183,6 @@ export namespace Prisma {
   }
 
   export type FranchiseUpdateWithoutContactsInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -24492,13 +25197,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateWithoutContactsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -24507,7 +25212,6 @@ export namespace Prisma {
   }
 
   export type AnalystCreateWithoutUpdatedRulesInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -24527,7 +25231,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutUpdatedRulesInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -24552,7 +25256,6 @@ export namespace Prisma {
   }
 
   export type FranchiseCreateWithoutRulesInput = {
-    id?: string
     name: string
     specialService?: boolean
     active?: boolean
@@ -24567,13 +25270,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedCreateWithoutRulesInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
@@ -24592,7 +25295,7 @@ export namespace Prisma {
   }
 
   export type RuleDocumentUncheckedCreateWithoutRuleInput = {
-    documentId: string
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -24618,7 +25321,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutUpdatedRulesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -24638,7 +25340,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutUpdatedRulesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -24669,7 +25371,6 @@ export namespace Prisma {
   }
 
   export type FranchiseUpdateWithoutRulesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -24684,13 +25385,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateWithoutRulesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -24718,13 +25419,12 @@ export namespace Prisma {
     AND?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
     OR?: RuleDocumentScalarWhereInput[]
     NOT?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
-    ruleId?: StringFilter<"RuleDocument"> | string
-    documentId?: StringFilter<"RuleDocument"> | string
+    ruleId?: IntFilter<"RuleDocument"> | number
+    documentId?: IntFilter<"RuleDocument"> | number
     linkedAt?: DateTimeFilter<"RuleDocument"> | Date | string
   }
 
   export type BusinessRuleCreateWithoutDocumentLinksInput = {
-    id?: string
     title: string
     category?: string | null
     content?: string | null
@@ -24735,14 +25435,14 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedCreateWithoutDocumentLinksInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
   }
 
   export type BusinessRuleCreateOrConnectWithoutDocumentLinksInput = {
@@ -24751,7 +25451,6 @@ export namespace Prisma {
   }
 
   export type DocumentCreateWithoutRuleLinksInput = {
-    id?: string
     filePath: string
     nameFile: string
     version?: number
@@ -24764,14 +25463,14 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedCreateWithoutRuleLinksInput = {
-    id?: string
+    id?: number
     filePath: string
     nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    uploadedById: string
-    updatedById?: string | null
+    uploadedById: number
+    updatedById?: number | null
     customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
     integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
   }
@@ -24793,7 +25492,6 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUpdateWithoutDocumentLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
@@ -24804,14 +25502,14 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedUpdateWithoutDocumentLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type DocumentUpsertWithoutRuleLinksInput = {
@@ -24826,7 +25524,6 @@ export namespace Prisma {
   }
 
   export type DocumentUpdateWithoutRuleLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
@@ -24839,20 +25536,19 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedUpdateWithoutRuleLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    uploadedById?: StringFieldUpdateOperationsInput | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedById?: IntFieldUpdateOperationsInput | number
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
     integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type AnalystCreateWithoutUploadedDocumentsInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -24872,7 +25568,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutUploadedDocumentsInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -24897,7 +25593,6 @@ export namespace Prisma {
   }
 
   export type AnalystCreateWithoutUpdatedDocumentsInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -24917,7 +25612,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutUpdatedDocumentsInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -24947,7 +25642,7 @@ export namespace Prisma {
   }
 
   export type RuleDocumentUncheckedCreateWithoutDocumentInput = {
-    ruleId: string
+    ruleId: number
     linkedAt?: Date | string
   }
 
@@ -24967,7 +25662,7 @@ export namespace Prisma {
   }
 
   export type CustomizationDocumentUncheckedCreateWithoutDocumentInput = {
-    customizationId: string
+    customizationId: number
     linkedAt?: Date | string
   }
 
@@ -24987,7 +25682,7 @@ export namespace Prisma {
   }
 
   export type IntegrationDocumentUncheckedCreateWithoutDocumentInput = {
-    integrationId: string
+    integrationId: number
     linkedAt?: Date | string
   }
 
@@ -25013,7 +25708,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutUploadedDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -25033,7 +25727,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutUploadedDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -25064,7 +25758,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutUpdatedDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -25084,7 +25777,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutUpdatedDocumentsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -25139,8 +25832,8 @@ export namespace Prisma {
     AND?: CustomizationDocumentScalarWhereInput | CustomizationDocumentScalarWhereInput[]
     OR?: CustomizationDocumentScalarWhereInput[]
     NOT?: CustomizationDocumentScalarWhereInput | CustomizationDocumentScalarWhereInput[]
-    customizationId?: StringFilter<"CustomizationDocument"> | string
-    documentId?: StringFilter<"CustomizationDocument"> | string
+    customizationId?: IntFilter<"CustomizationDocument"> | number
+    documentId?: IntFilter<"CustomizationDocument"> | number
     linkedAt?: DateTimeFilter<"CustomizationDocument"> | Date | string
   }
 
@@ -25164,13 +25857,12 @@ export namespace Prisma {
     AND?: IntegrationDocumentScalarWhereInput | IntegrationDocumentScalarWhereInput[]
     OR?: IntegrationDocumentScalarWhereInput[]
     NOT?: IntegrationDocumentScalarWhereInput | IntegrationDocumentScalarWhereInput[]
-    integrationId?: StringFilter<"IntegrationDocument"> | string
-    documentId?: StringFilter<"IntegrationDocument"> | string
+    integrationId?: IntFilter<"IntegrationDocument"> | number
+    documentId?: IntFilter<"IntegrationDocument"> | number
     linkedAt?: DateTimeFilter<"IntegrationDocument"> | Date | string
   }
 
   export type AnalystCreateWithoutCreatedCustomizationsInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -25190,7 +25882,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutCreatedCustomizationsInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -25215,7 +25907,6 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationCreateWithoutCustomizationInput = {
-    id?: string
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -25224,8 +25915,8 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUncheckedCreateWithoutCustomizationInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -25248,7 +25939,7 @@ export namespace Prisma {
   }
 
   export type CustomizationDocumentUncheckedCreateWithoutCustomizationInput = {
-    documentId: string
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -25274,7 +25965,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutCreatedCustomizationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -25294,7 +25984,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutCreatedCustomizationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -25346,24 +26036,23 @@ export namespace Prisma {
   }
 
   export type CustomizationCreateWithoutDocumentLinksInput = {
-    id?: string
     name: string
     description?: string | null
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    author?: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
+    author: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
     franchises?: FranchiseCustomizationCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationUncheckedCreateWithoutDocumentLinksInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    authorId?: string
+    authorId: number
     franchises?: FranchiseCustomizationUncheckedCreateNestedManyWithoutCustomizationInput
   }
 
@@ -25373,7 +26062,6 @@ export namespace Prisma {
   }
 
   export type DocumentCreateWithoutCustomizationLinksInput = {
-    id?: string
     filePath: string
     nameFile: string
     version?: number
@@ -25386,14 +26074,14 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedCreateWithoutCustomizationLinksInput = {
-    id?: string
+    id?: number
     filePath: string
     nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    uploadedById: string
-    updatedById?: string | null
+    uploadedById: number
+    updatedById?: number | null
     ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
     integrationLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutDocumentInput
   }
@@ -25415,7 +26103,6 @@ export namespace Prisma {
   }
 
   export type CustomizationUpdateWithoutDocumentLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -25426,13 +26113,13 @@ export namespace Prisma {
   }
 
   export type CustomizationUncheckedUpdateWithoutDocumentLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    authorId?: IntFieldUpdateOperationsInput | number
     franchises?: FranchiseCustomizationUncheckedUpdateManyWithoutCustomizationNestedInput
   }
 
@@ -25448,7 +26135,6 @@ export namespace Prisma {
   }
 
   export type DocumentUpdateWithoutCustomizationLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
@@ -25461,20 +26147,19 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedUpdateWithoutCustomizationLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    uploadedById?: StringFieldUpdateOperationsInput | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedById?: IntFieldUpdateOperationsInput | number
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
     integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type FranchiseCreateWithoutCustomizationsInput = {
-    id?: string
     name: string
     specialService?: boolean
     active?: boolean
@@ -25489,13 +26174,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedCreateWithoutCustomizationsInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
@@ -25509,24 +26194,23 @@ export namespace Prisma {
   }
 
   export type CustomizationCreateWithoutFranchisesInput = {
-    id?: string
     name: string
     description?: string | null
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    author?: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
+    author: AnalystCreateNestedOneWithoutCreatedCustomizationsInput
     documentLinks?: CustomizationDocumentCreateNestedManyWithoutCustomizationInput
   }
 
   export type CustomizationUncheckedCreateWithoutFranchisesInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    authorId?: string
+    authorId: number
     documentLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutCustomizationInput
   }
 
@@ -25547,7 +26231,6 @@ export namespace Prisma {
   }
 
   export type FranchiseUpdateWithoutCustomizationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -25562,13 +26245,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateWithoutCustomizationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -25588,7 +26271,6 @@ export namespace Prisma {
   }
 
   export type CustomizationUpdateWithoutFranchisesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -25599,18 +26281,17 @@ export namespace Prisma {
   }
 
   export type CustomizationUncheckedUpdateWithoutFranchisesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    authorId?: IntFieldUpdateOperationsInput | number
     documentLinks?: CustomizationDocumentUncheckedUpdateManyWithoutCustomizationNestedInput
   }
 
   export type AnalystCreateWithoutCreatedIntegrationsInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -25630,7 +26311,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutCreatedIntegrationsInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -25655,7 +26336,6 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationCreateWithoutIntegrationInput = {
-    id?: string
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -25664,8 +26344,8 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUncheckedCreateWithoutIntegrationInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -25688,7 +26368,7 @@ export namespace Prisma {
   }
 
   export type IntegrationDocumentUncheckedCreateWithoutIntegrationInput = {
-    documentId: string
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -25714,7 +26394,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutCreatedIntegrationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -25734,7 +26413,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutCreatedIntegrationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -25786,22 +26465,21 @@ export namespace Prisma {
   }
 
   export type IntegrationCreateWithoutDocumentLinksInput = {
-    id?: string
     name: string
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    author?: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
+    author: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
     franchises?: FranchiseIntegrationCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationUncheckedCreateWithoutDocumentLinksInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    authorId?: string
+    authorId: number
     franchises?: FranchiseIntegrationUncheckedCreateNestedManyWithoutIntegrationInput
   }
 
@@ -25811,7 +26489,6 @@ export namespace Prisma {
   }
 
   export type DocumentCreateWithoutIntegrationLinksInput = {
-    id?: string
     filePath: string
     nameFile: string
     version?: number
@@ -25824,14 +26501,14 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedCreateWithoutIntegrationLinksInput = {
-    id?: string
+    id?: number
     filePath: string
     nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    uploadedById: string
-    updatedById?: string | null
+    uploadedById: number
+    updatedById?: number | null
     ruleLinks?: RuleDocumentUncheckedCreateNestedManyWithoutDocumentInput
     customizationLinks?: CustomizationDocumentUncheckedCreateNestedManyWithoutDocumentInput
   }
@@ -25853,7 +26530,6 @@ export namespace Prisma {
   }
 
   export type IntegrationUpdateWithoutDocumentLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25863,12 +26539,12 @@ export namespace Prisma {
   }
 
   export type IntegrationUncheckedUpdateWithoutDocumentLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    authorId?: IntFieldUpdateOperationsInput | number
     franchises?: FranchiseIntegrationUncheckedUpdateManyWithoutIntegrationNestedInput
   }
 
@@ -25884,7 +26560,6 @@ export namespace Prisma {
   }
 
   export type DocumentUpdateWithoutIntegrationLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
@@ -25897,20 +26572,19 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedUpdateWithoutIntegrationLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    uploadedById?: StringFieldUpdateOperationsInput | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedById?: IntFieldUpdateOperationsInput | number
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
     customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type FranchiseCreateWithoutIntegrationsInput = {
-    id?: string
     name: string
     specialService?: boolean
     active?: boolean
@@ -25925,13 +26599,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedCreateWithoutIntegrationsInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
@@ -25945,22 +26619,21 @@ export namespace Prisma {
   }
 
   export type IntegrationCreateWithoutFranchisesInput = {
-    id?: string
     name: string
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    author?: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
+    author: AnalystCreateNestedOneWithoutCreatedIntegrationsInput
     documentLinks?: IntegrationDocumentCreateNestedManyWithoutIntegrationInput
   }
 
   export type IntegrationUncheckedCreateWithoutFranchisesInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    authorId?: string
+    authorId: number
     documentLinks?: IntegrationDocumentUncheckedCreateNestedManyWithoutIntegrationInput
   }
 
@@ -25981,7 +26654,6 @@ export namespace Prisma {
   }
 
   export type FranchiseUpdateWithoutIntegrationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -25996,13 +26668,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateWithoutIntegrationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -26022,7 +26694,6 @@ export namespace Prisma {
   }
 
   export type IntegrationUpdateWithoutFranchisesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -26032,17 +26703,16 @@ export namespace Prisma {
   }
 
   export type IntegrationUncheckedUpdateWithoutFranchisesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    authorId?: IntFieldUpdateOperationsInput | number
     documentLinks?: IntegrationDocumentUncheckedUpdateManyWithoutIntegrationNestedInput
   }
 
   export type FranchiseCreateWithoutNotesInput = {
-    id?: string
     name: string
     specialService?: boolean
     active?: boolean
@@ -26057,13 +26727,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedCreateWithoutNotesInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
     rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
@@ -26077,7 +26747,6 @@ export namespace Prisma {
   }
 
   export type AnalystCreateWithoutAuthoredNotesInput = {
-    id?: string
     name: string
     email: string
     password?: string
@@ -26097,7 +26766,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedCreateWithoutAuthoredNotesInput = {
-    id?: string
+    id?: number
     name: string
     email: string
     password?: string
@@ -26133,7 +26802,6 @@ export namespace Prisma {
   }
 
   export type FranchiseUpdateWithoutNotesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26148,13 +26816,13 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateWithoutNotesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
     rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -26174,7 +26842,6 @@ export namespace Prisma {
   }
 
   export type AnalystUpdateWithoutAuthoredNotesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -26194,7 +26861,7 @@ export namespace Prisma {
   }
 
   export type AnalystUncheckedUpdateWithoutAuthoredNotesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -26214,9 +26881,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityCreateManyMainAnalystInput = {
-    id?: string
-    franchiseId: string
-    backupAnalystId?: string | null
+    id?: number
+    franchiseId: number
+    backupAnalystId?: number | null
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -26224,9 +26891,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityCreateManyBackupAnalystInput = {
-    id?: string
-    franchiseId: string
-    mainAnalystId: string
+    id?: number
+    franchiseId: number
+    mainAnalystId: number
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -26234,25 +26901,25 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteCreateManyAuthorInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type DocumentCreateManyUploadedByInput = {
-    id?: string
+    id?: number
     filePath: string
     nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
   }
 
   export type FranchiseCreateManyLastUpdatedByInput = {
-    id?: string
+    id?: number
     name: string
     specialService?: boolean
     active?: boolean
@@ -26261,8 +26928,8 @@ export namespace Prisma {
   }
 
   export type FranchiseContactCreateManyLastUpdatedByInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     name: string
     email?: string | null
     phone?: string | null
@@ -26273,8 +26940,8 @@ export namespace Prisma {
   }
 
   export type BusinessRuleCreateManyLastUpdatedByInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
@@ -26283,17 +26950,17 @@ export namespace Prisma {
   }
 
   export type DocumentCreateManyLastUpdatedByInput = {
-    id?: string
+    id?: number
     filePath: string
     nameFile: string
     version?: number
     uploadedAt?: Date | string
     updatedAt?: Date | string
-    uploadedById: string
+    uploadedById: number
   }
 
   export type CustomizationCreateManyAuthorInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     active?: boolean
@@ -26302,7 +26969,7 @@ export namespace Prisma {
   }
 
   export type IntegrationCreateManyAuthorInput = {
-    id?: string
+    id?: number
     name: string
     description?: string | null
     createdAt?: Date | string
@@ -26310,7 +26977,6 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUpdateWithoutMainAnalystInput = {
-    id?: StringFieldUpdateOperationsInput | string
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26320,9 +26986,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedUpdateWithoutMainAnalystInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    backupAnalystId?: NullableStringFieldUpdateOperationsInput | string | null
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    backupAnalystId?: NullableIntFieldUpdateOperationsInput | number | null
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26330,9 +26996,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    backupAnalystId?: NullableStringFieldUpdateOperationsInput | string | null
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    backupAnalystId?: NullableIntFieldUpdateOperationsInput | number | null
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26340,7 +27006,6 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUpdateWithoutBackupAnalystInput = {
-    id?: StringFieldUpdateOperationsInput | string
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26350,9 +27015,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedUpdateWithoutBackupAnalystInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    mainAnalystId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    mainAnalystId?: IntFieldUpdateOperationsInput | number
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26360,9 +27025,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
-    mainAnalystId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    mainAnalystId?: IntFieldUpdateOperationsInput | number
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26370,7 +27035,6 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteUpdateWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -26378,23 +27042,22 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteUncheckedUpdateWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseNoteUncheckedUpdateManyWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DocumentUpdateWithoutUploadedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
@@ -26407,30 +27070,29 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedUpdateWithoutUploadedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
     customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
     integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateManyWithoutUploadedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type FranchiseUpdateWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26445,7 +27107,7 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26460,7 +27122,7 @@ export namespace Prisma {
   }
 
   export type FranchiseUncheckedUpdateManyWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     specialService?: BoolFieldUpdateOperationsInput | boolean
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26469,7 +27131,6 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUpdateWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26481,8 +27142,8 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUncheckedUpdateWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26493,8 +27154,8 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26505,7 +27166,6 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUpdateWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26516,8 +27176,8 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedUpdateWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26527,8 +27187,8 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26537,7 +27197,6 @@ export namespace Prisma {
   }
 
   export type DocumentUpdateWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
@@ -26550,30 +27209,29 @@ export namespace Prisma {
   }
 
   export type DocumentUncheckedUpdateWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    uploadedById?: StringFieldUpdateOperationsInput | string
+    uploadedById?: IntFieldUpdateOperationsInput | number
     ruleLinks?: RuleDocumentUncheckedUpdateManyWithoutDocumentNestedInput
     customizationLinks?: CustomizationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
     integrationLinks?: IntegrationDocumentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateManyWithoutLastUpdatedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     filePath?: StringFieldUpdateOperationsInput | string
     nameFile?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    uploadedById?: StringFieldUpdateOperationsInput | string
+    uploadedById?: IntFieldUpdateOperationsInput | number
   }
 
   export type CustomizationUpdateWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26584,7 +27242,7 @@ export namespace Prisma {
   }
 
   export type CustomizationUncheckedUpdateWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26595,7 +27253,7 @@ export namespace Prisma {
   }
 
   export type CustomizationUncheckedUpdateManyWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26604,7 +27262,6 @@ export namespace Prisma {
   }
 
   export type IntegrationUpdateWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -26614,7 +27271,7 @@ export namespace Prisma {
   }
 
   export type IntegrationUncheckedUpdateWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -26624,7 +27281,7 @@ export namespace Prisma {
   }
 
   export type IntegrationUncheckedUpdateManyWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -26632,9 +27289,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityCreateManyFranchiseInput = {
-    id?: string
-    mainAnalystId: string
-    backupAnalystId?: string | null
+    id?: number
+    mainAnalystId: number
+    backupAnalystId?: number | null
     startDate?: Date | string
     endDate?: Date | string | null
     active?: boolean
@@ -26642,7 +27299,7 @@ export namespace Prisma {
   }
 
   export type FranchiseContactCreateManyFranchiseInput = {
-    id?: string
+    id?: number
     name: string
     email?: string | null
     phone?: string | null
@@ -26650,22 +27307,22 @@ export namespace Prisma {
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
   }
 
   export type BusinessRuleCreateManyFranchiseInput = {
-    id?: string
+    id?: number
     title: string
     category?: string | null
     content?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: string | null
+    updatedById?: number | null
   }
 
   export type FranchiseCustomizationCreateManyFranchiseInput = {
-    id?: string
-    customizationId: string
+    id?: number
+    customizationId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -26673,8 +27330,8 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationCreateManyFranchiseInput = {
-    id?: string
-    integrationId: string
+    id?: number
+    integrationId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -26682,15 +27339,14 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteCreateManyFranchiseInput = {
-    id?: string
-    authorId: string
+    id?: number
+    authorId: number
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type FranchiseResponsibilityUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26700,9 +27356,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    mainAnalystId?: StringFieldUpdateOperationsInput | string
-    backupAnalystId?: NullableStringFieldUpdateOperationsInput | string | null
+    id?: IntFieldUpdateOperationsInput | number
+    mainAnalystId?: IntFieldUpdateOperationsInput | number
+    backupAnalystId?: NullableIntFieldUpdateOperationsInput | number | null
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26710,9 +27366,9 @@ export namespace Prisma {
   }
 
   export type FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    mainAnalystId?: StringFieldUpdateOperationsInput | string
-    backupAnalystId?: NullableStringFieldUpdateOperationsInput | string | null
+    id?: IntFieldUpdateOperationsInput | number
+    mainAnalystId?: IntFieldUpdateOperationsInput | number
+    backupAnalystId?: NullableIntFieldUpdateOperationsInput | number | null
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -26720,7 +27376,6 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26732,7 +27387,7 @@ export namespace Prisma {
   }
 
   export type FranchiseContactUncheckedUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26740,11 +27395,11 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type FranchiseContactUncheckedUpdateManyWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26752,11 +27407,10 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type BusinessRuleUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26767,28 +27421,27 @@ export namespace Prisma {
   }
 
   export type BusinessRuleUncheckedUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     documentLinks?: RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleUncheckedUpdateManyWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type FranchiseCustomizationUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26797,8 +27450,8 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUncheckedUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    customizationId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    customizationId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26806,8 +27459,8 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    customizationId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    customizationId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26815,7 +27468,6 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26824,8 +27476,8 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUncheckedUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    integrationId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    integrationId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26833,8 +27485,8 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    integrationId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    integrationId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26842,7 +27494,6 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -26850,23 +27501,23 @@ export namespace Prisma {
   }
 
   export type FranchiseNoteUncheckedUpdateWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    authorId?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseNoteUncheckedUpdateManyWithoutFranchiseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    authorId?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RuleDocumentCreateManyRuleInput = {
-    documentId: string
+    documentId: number
     linkedAt?: Date | string
   }
 
@@ -26876,27 +27527,27 @@ export namespace Prisma {
   }
 
   export type RuleDocumentUncheckedUpdateWithoutRuleInput = {
-    documentId?: StringFieldUpdateOperationsInput | string
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RuleDocumentUncheckedUpdateManyWithoutRuleInput = {
-    documentId?: StringFieldUpdateOperationsInput | string
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RuleDocumentCreateManyDocumentInput = {
-    ruleId: string
+    ruleId: number
     linkedAt?: Date | string
   }
 
   export type CustomizationDocumentCreateManyDocumentInput = {
-    customizationId: string
+    customizationId: number
     linkedAt?: Date | string
   }
 
   export type IntegrationDocumentCreateManyDocumentInput = {
-    integrationId: string
+    integrationId: number
     linkedAt?: Date | string
   }
 
@@ -26906,12 +27557,12 @@ export namespace Prisma {
   }
 
   export type RuleDocumentUncheckedUpdateWithoutDocumentInput = {
-    ruleId?: StringFieldUpdateOperationsInput | string
+    ruleId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RuleDocumentUncheckedUpdateManyWithoutDocumentInput = {
-    ruleId?: StringFieldUpdateOperationsInput | string
+    ruleId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -26921,12 +27572,12 @@ export namespace Prisma {
   }
 
   export type CustomizationDocumentUncheckedUpdateWithoutDocumentInput = {
-    customizationId?: StringFieldUpdateOperationsInput | string
+    customizationId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CustomizationDocumentUncheckedUpdateManyWithoutDocumentInput = {
-    customizationId?: StringFieldUpdateOperationsInput | string
+    customizationId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -26936,18 +27587,18 @@ export namespace Prisma {
   }
 
   export type IntegrationDocumentUncheckedUpdateWithoutDocumentInput = {
-    integrationId?: StringFieldUpdateOperationsInput | string
+    integrationId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntegrationDocumentUncheckedUpdateManyWithoutDocumentInput = {
-    integrationId?: StringFieldUpdateOperationsInput | string
+    integrationId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseCustomizationCreateManyCustomizationInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -26955,12 +27606,11 @@ export namespace Prisma {
   }
 
   export type CustomizationDocumentCreateManyCustomizationInput = {
-    documentId: string
+    documentId: number
     linkedAt?: Date | string
   }
 
   export type FranchiseCustomizationUpdateWithoutCustomizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26969,8 +27619,8 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUncheckedUpdateWithoutCustomizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26978,8 +27628,8 @@ export namespace Prisma {
   }
 
   export type FranchiseCustomizationUncheckedUpdateManyWithoutCustomizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26992,18 +27642,18 @@ export namespace Prisma {
   }
 
   export type CustomizationDocumentUncheckedUpdateWithoutCustomizationInput = {
-    documentId?: StringFieldUpdateOperationsInput | string
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CustomizationDocumentUncheckedUpdateManyWithoutCustomizationInput = {
-    documentId?: StringFieldUpdateOperationsInput | string
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FranchiseIntegrationCreateManyIntegrationInput = {
-    id?: string
-    franchiseId: string
+    id?: number
+    franchiseId: number
     active?: boolean
     activatedAt?: Date | string
     deactivatedAt?: Date | string | null
@@ -27011,12 +27661,11 @@ export namespace Prisma {
   }
 
   export type IntegrationDocumentCreateManyIntegrationInput = {
-    documentId: string
+    documentId: number
     linkedAt?: Date | string
   }
 
   export type FranchiseIntegrationUpdateWithoutIntegrationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -27025,8 +27674,8 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUncheckedUpdateWithoutIntegrationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -27034,8 +27683,8 @@ export namespace Prisma {
   }
 
   export type FranchiseIntegrationUncheckedUpdateManyWithoutIntegrationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    franchiseId?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -27048,12 +27697,12 @@ export namespace Prisma {
   }
 
   export type IntegrationDocumentUncheckedUpdateWithoutIntegrationInput = {
-    documentId?: StringFieldUpdateOperationsInput | string
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntegrationDocumentUncheckedUpdateManyWithoutIntegrationInput = {
-    documentId?: StringFieldUpdateOperationsInput | string
+    documentId?: IntFieldUpdateOperationsInput | number
     linkedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

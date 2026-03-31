@@ -2,11 +2,11 @@ import { FranchiseCustomizationDTO, CreateCustomizationDTO, CustomizationRespons
 
 export interface ICustomizationService {
   getAllCustomizations(): Promise<CustomizationResponseDTO[]>;
-  findById(id: string): Promise<CustomizationResponseDTO | null>;
+  findById(id: number): Promise<CustomizationResponseDTO | null>;
   getCustomizationByName(name: string): Promise<CustomizationResponseDTO[]>;
-  createCustomization(data: CreateCustomizationDTO, authorId: string): Promise<CustomizationResponseDTO>;
-  getFranchiseCustomizations(franchiseId: string): Promise<FranchiseCustomizationDTO[]>;
-  activateFranchiseCustomization(franchiseId: string, customizationId: string): Promise<FranchiseCustomizationDTO>;
-  updateCustomization(id: string, data: Partial<CreateCustomizationDTO>, authorId: string): Promise<CustomizationResponseDTO>;
-  deleteCustomization(id: string, authorId: string): Promise<void>;
+  createCustomization(data: CreateCustomizationDTO, authorId: number): Promise<CustomizationResponseDTO>;
+  getFranchiseCustomizations(franchiseId: number): Promise<FranchiseCustomizationDTO[]>;
+  activateFranchiseCustomization(franchiseId: number, customizationId: number): Promise<FranchiseCustomizationDTO>;
+  updateCustomization(id: number, data: Partial<CreateCustomizationDTO>, authorId: number): Promise<CustomizationResponseDTO>;
+  deleteCustomization(id: number, authorId: number): Promise<void>;
 }

@@ -3,7 +3,7 @@ import { IIntegrationRepository } from '../domain/IIntegrationRepository';
 import { CreateIntegrationDTO, IntegrationResponseDTO, FranchiseIntegrationDTO } from '../dto/IntegrationDTO';
 
 export class IntegrationRepository implements IIntegrationRepository {
-  async findById(id: string): Promise<IntegrationResponseDTO | null> {
+  async findById(id: number): Promise<IntegrationResponseDTO | null> {
     const record = await prisma.integration.findUnique({
       where: { id },
       include: {
@@ -11,6 +11,8 @@ export class IntegrationRepository implements IIntegrationRepository {
           select: {
             document: {
               select: {
+                id: true,
+                nameFile: true,
                 filePath: true
               }
             }
@@ -28,7 +30,11 @@ export class IntegrationRepository implements IIntegrationRepository {
       authorId: record.authorId,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.documentLinks.map(link => link.document.filePath),
+      integrationDocuments: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     };
   }
 
@@ -69,9 +75,11 @@ export class IntegrationRepository implements IIntegrationRepository {
   SELECT 
     sc.*,
     COALESCE(
-      jsonb_agg(c."filePath") FILTER (WHERE c."filePath" IS NOT NULL), 
+      jsonb_agg(
+        jsonb_build_object('id', c."id", 'nameFile', c."nameFile", 'filePath', c."filePath")
+      ) FILTER (WHERE c."id" IS NOT NULL), 
       '[]'::jsonb
-    ) as "filePaths"
+    ) as "integrationDocuments"
   FROM SearchedIntegrations sc
   LEFT JOIN "IntegrationDocument" b ON sc."id" = b."integrationId"
   LEFT JOIN "Document" c ON b."documentId" = c."id"
@@ -94,7 +102,7 @@ export class IntegrationRepository implements IIntegrationRepository {
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
       active: doc.active,
-      documentLinks: doc.filePaths,
+      integrationDocuments: doc.integrationDocuments,
     }));
   }
 
@@ -106,6 +114,8 @@ export class IntegrationRepository implements IIntegrationRepository {
           select: {
             document: {
               select: {
+                id: true,
+                nameFile: true,
                 filePath: true
               }
             }
@@ -121,11 +131,15 @@ export class IntegrationRepository implements IIntegrationRepository {
       authorId: record.authorId,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.documentLinks.map(link => link.document.filePath),
+      integrationDocuments: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     }));
   }
 
-  async create(data: CreateIntegrationDTO, authorId: string): Promise<IntegrationResponseDTO> {
+  async create(data: CreateIntegrationDTO, authorId: number): Promise<IntegrationResponseDTO> {
     console.log("id dos documentos recebidos no repository:", data.documentIds);
     const record = await prisma.integration.create({
       data: {
@@ -143,6 +157,8 @@ export class IntegrationRepository implements IIntegrationRepository {
           include: {
             document: {
               select: {
+                id: true,
+                nameFile: true,
                 filePath: true
               }
             }
@@ -158,11 +174,15 @@ export class IntegrationRepository implements IIntegrationRepository {
       authorId: record.authorId,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.documentLinks.map(link => link.document.filePath),
+      integrationDocuments: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     };
   }
 
-  async findFranchiseIntegrations(franchiseId: string): Promise<FranchiseIntegrationDTO[]> {
+  async findFranchiseIntegrations(franchiseId: number): Promise<FranchiseIntegrationDTO[]> {
     const records = await prisma.franchiseIntegration.findMany({
       where: { franchiseId, active: true },
       include: {
@@ -175,6 +195,8 @@ export class IntegrationRepository implements IIntegrationRepository {
               include: {
                 document: {
                   select: {
+                    id: true,
+                    nameFile: true,
                     filePath: true
                   }
                 }
@@ -196,11 +218,15 @@ export class IntegrationRepository implements IIntegrationRepository {
       activatedAt: record.activatedAt,
       deactivatedAt: record.deactivatedAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.integration.documentLinks.map(link => link.document.filePath),
+      integrationDocuments: record.integration.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     }));
   }
 
-  async update(id: string, data: Partial<CreateIntegrationDTO>): Promise<IntegrationResponseDTO> {
+  async update(id: number, data: Partial<CreateIntegrationDTO>): Promise<IntegrationResponseDTO> {
     const record = await prisma.integration.update({
       where: { id },
       data: {
@@ -218,6 +244,8 @@ export class IntegrationRepository implements IIntegrationRepository {
           include: {
             document: {
               select: {
+                id: true,
+                nameFile: true,
                 filePath: true
               }
             }
@@ -233,17 +261,21 @@ export class IntegrationRepository implements IIntegrationRepository {
       authorId: record.authorId,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.documentLinks.map(link => link.document.filePath),
+      integrationDocuments: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     };
   }
 
-  async delete(id: string): Promise<void> {
+  async delete(id: number): Promise<void> {
     await prisma.integration.delete({
       where: { id },
     });
   }
 
-  async activateForFranchise(franchiseId: string, integrationId: string): Promise<FranchiseIntegrationDTO> {
+  async activateForFranchise(franchiseId: number, integrationId: number): Promise<FranchiseIntegrationDTO> {
     const record = await prisma.franchiseIntegration.create({
       data: {
         franchiseId,
@@ -259,6 +291,8 @@ export class IntegrationRepository implements IIntegrationRepository {
               include: {
                 document: {
                   select: {
+                    id: true,
+                    nameFile: true,
                     filePath: true
                   }
                 }
@@ -280,9 +314,11 @@ export class IntegrationRepository implements IIntegrationRepository {
       activatedAt: record.activatedAt,
       deactivatedAt: record.deactivatedAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.integration.documentLinks.map(
-        link => link.document.filePath
-      )
+      integrationDocuments: record.integration.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     };
   }
 }

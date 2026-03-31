@@ -23,7 +23,7 @@ export class ResponsibilityController {
 
   async getFranchiseResponsibilities(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const responsibilities = await this.responsibilityService.getFranchiseResponsibilities(params.id);
+      const responsibilities = await this.responsibilityService.getFranchiseResponsibilities(parseInt(params.id, 10));
       return NextResponse.json({ success: true, data: responsibilities });
     } catch (error) {
       return this.handleApiError(error, `GET /api/franchises/${params.id}/responsibilities`);
@@ -33,7 +33,7 @@ export class ResponsibilityController {
   async assignResponsibility(request: NextRequest, { params }: { params: { id: string } }) {
     try {
       const body = await request.json();
-      const responsibility = await this.responsibilityService.assignResponsibility(params.id, body);
+      const responsibility = await this.responsibilityService.assignResponsibility(parseInt(params.id, 10), body);
       return NextResponse.json({ success: true, data: responsibility }, { status: 201 });
     } catch (error) {
       return this.handleApiError(error, `POST /api/franchises/${params.id}/responsibilities`);

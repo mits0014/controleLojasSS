@@ -8,13 +8,15 @@ export interface CreateAnalystInput {
 }
 
 export interface UpdateAnalystInput {
+  name?: string;
+  email?: string;
   role?: 'ADMIN' | 'CONSULTA';
   password?: string;
   active?: boolean;
 }
 
 export interface AnalystEntity {
-  id: string;
+  id: number;
   name: string;
   email: string;
   password?: string; // Optional for safety when returning to clients
@@ -23,8 +25,8 @@ export interface AnalystEntity {
 
 export interface IAnalystRepository {
   findAll(): Promise<AnalystResponseDTO[]>;
-  findById(id: string): Promise<AnalystResponseDTO | null>;
+  findById(id: number): Promise<AnalystResponseDTO | null>;
   findByEmail(email: string): Promise<(AnalystResponseDTO & { password?: string }) | null>;
   create(data: CreateAnalystInput): Promise<AnalystResponseDTO>;
-  update(id: string, data: UpdateAnalystInput): Promise<AnalystResponseDTO>;
+  update(id: number, data: UpdateAnalystInput): Promise<AnalystResponseDTO>;
 }

@@ -12,23 +12,23 @@ export class RuleService implements IRuleService {
     return this.ruleRepository.findAll();
   }
 
-  findRuleById(id: string): Promise<RuleResponseDTO | null> {
+  findRuleById(id: number): Promise<RuleResponseDTO | null> {
     return this.ruleRepository.findById(id);
   }
-  updateRule(id: string, data: CreateRuleDTO, authorId: string): Promise<RuleResponseDTO> {
+  updateRule(id: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO> {
     return this.ruleRepository.update(id, data, authorId);
   }
 
-  deleteRule(id: string, authorId: string): Promise<RuleResponseDTO> {
+  deleteRule(id: number, authorId: number): Promise<RuleResponseDTO> {
     return this.ruleRepository.delete(id, authorId);
   }
 
-  async getFranchiseRules(franchiseId: string): Promise<RuleResponseDTO[]> {
+  async getFranchiseRules(franchiseId: number): Promise<RuleResponseDTO[]> {
     
     return this.ruleRepository.findByFranchiseId(franchiseId);
   }
 
-  async createFranchiseRule(franchiseId: string, data: CreateRuleDTO, authorId: string): Promise<RuleResponseDTO> {
+  async createFranchiseRule(franchiseId: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO> {
     return this.ruleRepository.create(franchiseId, data, authorId);
   }
 }

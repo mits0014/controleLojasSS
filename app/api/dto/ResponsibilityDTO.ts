@@ -1,13 +1,13 @@
 export interface CreateResponsibilityDTO {
-  mainAnalystId: string;
-  backupAnalystId?: string;
+  mainAnalystId: number;
+  backupAnalystId?: number;
 }
 
 export interface ResponsibilityResponseDTO {
-  id: string;
-  franchiseId: string;
-  mainAnalystId: string;
-  backupAnalystId: string | null;
+  id: number;
+  franchiseId: number;
+  mainAnalystId: number;
+  backupAnalystId: number | null;
   startDate: Date;
   endDate: Date | null;
   active: boolean;

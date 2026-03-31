@@ -1,28 +1,34 @@
 export interface CreateIntegrationDTO {
   name: string;
   description?: string;
-  documentIds?: string[];
+  documentIds?: number[];
+}
+
+export interface IntegrationDocumentDTO {
+  id: number;
+  nameFile: string;
+  filePath: string;
 }
 
 export interface IntegrationResponseDTO {
-  id: string;
+  id: number;
   name: string;
   description: string | null;
-  authorId: string;
+  authorId: number;
   createdAt: Date;
   updatedAt: Date;
-  integrationDocuments?: string[] | null;
+  integrationDocuments?: IntegrationDocumentDTO[] | null;
 }
 
 export interface FranchiseIntegrationDTO {
-  id: string;
-  franchiseId: string;
+  id: number;
+  franchiseId: number;
   franchiseName: string;
-  integrationId: string;
+  integrationId: number;
   integrationName: string;
   active: boolean;
   activatedAt: Date;
   deactivatedAt: Date | null;
   updatedAt: Date;
-  integrationDocuments?: string[] | null;
+  integrationDocuments?: IntegrationDocumentDTO[] | null;
 }

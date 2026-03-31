@@ -11,7 +11,7 @@ export class AnalystService implements IAnalystService {
     return this.analystRepository.findAll();
   }
 
-  async getAnalystById(id: string): Promise<AnalystResponseDTO> {
+  async getAnalystById(id: number): Promise<AnalystResponseDTO> {
     const analyst = await this.analystRepository.findById(id);
     if (!analyst) {
       throw new NotFoundError(`Analyst with ID ${id} not found`);
@@ -33,7 +33,7 @@ export class AnalystService implements IAnalystService {
     });
   }
 
-  async updateAnalyst(id: string, data: UpdateAnalystDTO): Promise<AnalystResponseDTO> {
+  async updateAnalyst(id: number, data: UpdateAnalystDTO): Promise<AnalystResponseDTO> {
     await this.getAnalystById(id); // Ensure exists
     
     let updateData = { ...data };

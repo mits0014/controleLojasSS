@@ -18,3 +18,11 @@ export async function PUT(
   const resolvedParams = await params;
   return franchiseController.update(request, { params: resolvedParams });
 }
+
+export async function DELETE(
+  request: NextRequest, 
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const resolvedParams = await params;
+  return franchiseController.delete(request, { params: resolvedParams });
+}

@@ -16,7 +16,7 @@ enum Role {
 // --- MODELS ---
 
 model Analyst {
-  id        String   @id @default(uuid())
+  id        Int      @id @default(autoincrement())
   name      String
   email     String   @unique
   password  String   @default("") // Senha com hash (bcrypt)
@@ -41,13 +41,13 @@ model Analyst {
 }
 
 model Franchise {
-  id             String   @id @default(uuid())
+  id             Int      @id @default(autoincrement())
   name           String
   specialService Boolean  @default(false)
   active         Boolean  @default(true)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt // Gerenciado pelo Prisma
-  updatedById    String? // Quem fez a última alteração
+  updatedById    Int? // Quem fez a última alteração
 
   lastUpdatedBy Analyst? @relation("FranchiseUpdater", fields: [updatedById], references: [id])
 
@@ -60,10 +60,10 @@ model Franchise {
 }
 
 model FranchiseResponsibility {
-  id              String    @id @default(uuid())
-  franchiseId     String
-  mainAnalystId   String
-  backupAnalystId String?
+  id              Int       @id @default(autoincrement())
+  franchiseId     Int
+  mainAnalystId   Int
+  backupAnalystId Int?
   startDate       DateTime  @default(now())
   endDate         DateTime?
   active          Boolean   @default(true)
@@ -75,8 +75,8 @@ model FranchiseResponsibility {
 }
 
 model FranchiseContact {
-  id            String   @id @default(uuid())
-  franchiseId   String
+  id            Int      @id @default(autoincrement())
+  franchiseId   Int
   name          String
   email         String?
   phone         String?
@@ -84,21 +84,21 @@ model FranchiseContact {
   active        Boolean  @default(true)
   createdAt     DateTime @default(now()) // Adicionado
   updatedAt     DateTime @updatedAt // Adicionado
-  updatedById   String? // Adicionado
+  updatedById   Int? // Adicionado
 
   lastUpdatedBy Analyst?  @relation("ContactUpdater", fields: [updatedById], references: [id])
   franchise     Franchise @relation(fields: [franchiseId], references: [id])
 }
 
 model BusinessRule {
-  id          String   @id @default(uuid())
-  franchiseId String
+  id          Int      @id @default(autoincrement())
+  franchiseId Int
   title       String
   category    String?
   content     String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  updatedById String? // Adicionado
+  updatedById Int? // Adicionado
 
   lastUpdatedBy Analyst?       @relation("RuleUpdater", fields: [updatedById], references: [id])
   franchise     Franchise      @relation(fields: [franchiseId], references: [id])
@@ -106,29 +106,25 @@ model BusinessRule {
 }
 
 model RuleDocument {
-  ruleId     String
-  documentId String
+  ruleId     Int
+  documentId Int
   linkedAt   DateTime @default(now())
 
-  rule     BusinessRule @relation(fields: [ruleId], references: [id])
+  rule     BusinessRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
   document Document     @relation(fields: [documentId], references: [id])
 
   @@unique([ruleId, documentId])
 }
 
 model Document {
-  id String @id @default(uuid())
-
-  filePath String
-  nameFile String
-
-  version Int @default(1)
-
-  uploadedAt DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  uploadedById String
-  updatedById  String?
+  id           Int      @id @default(autoincrement())
+  filePath     String
+  nameFile     String
+  version      Int      @default(1)
+  uploadedAt   DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  uploadedById Int
+  updatedById  Int?
 
   // Relações
   uploadedBy    Analyst  @relation("DocumentUploader", fields: [uploadedById], references: [id])
@@ -141,13 +137,13 @@ model Document {
 }
 
 model Customization {
-  id          String   @id @default(uuid())
+  id          Int      @id @default(autoincrement())
   name        String
   description String?
   active      Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  authorId    String   @default("system-user")
+  authorId    Int // Removido o @default("system-user") pois o tipo mudou para Int
 
   author        Analyst                  @relation("CustomizationAuthor", fields: [authorId], references: [id])
   franchises    FranchiseCustomization[]
@@ -155,20 +151,20 @@ model Customization {
 }
 
 model CustomizationDocument {
-  customizationId String
-  documentId      String
+  customizationId Int
+  documentId      Int
   linkedAt        DateTime @default(now())
 
-  customization Customization @relation(fields: [customizationId], references: [id])
+  customization Customization @relation(fields: [customizationId], references: [id], onDelete: Cascade)
   document      Document      @relation(fields: [documentId], references: [id])
 
   @@unique([customizationId, documentId])
 }
 
 model FranchiseCustomization {
-  id              String    @id @default(uuid())
-  franchiseId     String
-  customizationId String
+  id              Int       @id @default(autoincrement())
+  franchiseId     Int
+  customizationId Int
   active          Boolean   @default(true)
   activatedAt     DateTime  @default(now())
   deactivatedAt   DateTime?
@@ -179,12 +175,12 @@ model FranchiseCustomization {
 }
 
 model Integration {
-  id          String   @id @default(uuid())
+  id          Int      @id @default(autoincrement())
   name        String
   description String?
   createdAt   DateTime @default(now()) // Adicionado
   updatedAt   DateTime @updatedAt // Adicionado
-  authorId    String   @default("system-user")
+  authorId    Int // Removido o @default("system-user") pois o tipo mudou para Int
 
   author        Analyst                @relation("IntegrationAuthor", fields: [authorId], references: [id])
   franchises    FranchiseIntegration[]
@@ -192,20 +188,20 @@ model Integration {
 }
 
 model IntegrationDocument {
-  integrationId String
-  documentId    String
+  integrationId Int
+  documentId    Int
   linkedAt      DateTime @default(now())
 
-  integration Integration @relation(fields: [integrationId], references: [id])
+  integration Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
   document    Document    @relation(fields: [documentId], references: [id])
 
   @@unique([integrationId, documentId])
 }
 
 model FranchiseIntegration {
-  id            String    @id @default(uuid())
-  franchiseId   String
-  integrationId String
+  id            Int       @id @default(autoincrement())
+  franchiseId   Int
+  integrationId Int
   active        Boolean   @default(true)
   activatedAt   DateTime  @default(now())
   deactivatedAt DateTime?
@@ -216,9 +212,9 @@ model FranchiseIntegration {
 }
 
 model FranchiseNote {
-  id          String   @id @default(uuid())
-  franchiseId String
-  authorId    String
+  id          Int      @id @default(autoincrement())
+  franchiseId Int
+  authorId    Int
   content     String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt // Adicionado (caso a nota seja editada)

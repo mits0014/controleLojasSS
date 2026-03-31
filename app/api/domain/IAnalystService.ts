@@ -2,7 +2,7 @@ import { AnalystResponseDTO, CreateAnalystDTO, UpdateAnalystDTO } from '../dto/A
 
 export interface IAnalystService {
   getAllAnalysts(): Promise<AnalystResponseDTO[]>;
-  getAnalystById(id: string): Promise<AnalystResponseDTO>;
+  getAnalystById(id: number): Promise<AnalystResponseDTO>;
   createAnalyst(data: CreateAnalystDTO): Promise<AnalystResponseDTO>;
-  updateAnalyst(id: string, data: UpdateAnalystDTO): Promise<AnalystResponseDTO>;
+  updateAnalyst(id: number, data: UpdateAnalystDTO): Promise<AnalystResponseDTO>;
 }

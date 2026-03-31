@@ -41,7 +41,7 @@ export class IntegrationController {
 
   async getIntegrationById({ params }: { params: { id: string } }) {
     try {
-      const integration = await this.integrationService.getIntegrationById(params.id);
+      const integration = await this.integrationService.getIntegrationById(parseInt(params.id, 10));
       if (!integration) {
         return NextResponse.json({ error: 'Integration not found' }, { status: 404 });
       }
@@ -62,7 +62,7 @@ export class IntegrationController {
 
   async createIntegration(request: NextRequest) {
     try {
-      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
       const data = await request.json();
       const newIntegration = await this.integrationService.createIntegration(data, authorId);
       return NextResponse.json({ success: true, data: newIntegration }, { status: 201 });
@@ -87,7 +87,7 @@ export class IntegrationController {
 
   async deleteIntegration(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      await this.integrationService.deleteIntegration(params.id);
+      await this.integrationService.deleteIntegration(parseInt(params.id, 10));
       return NextResponse.json({ success: true, data: {"message": "Integration deleted successfully"} }, { status: 200 });
     } catch (error) {
       return this.handleApiError(error, `DELETE /api/integrations/${params.id}`);
@@ -96,7 +96,7 @@ export class IntegrationController {
 
   async getFranchiseIntegrations(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const integrations = await this.integrationService.getFranchiseIntegrations(params.id);
+      const integrations = await this.integrationService.getFranchiseIntegrations(parseInt(params.id, 10));
       return NextResponse.json({ success: true, data: integrations });
     } catch (error) {
       return this.handleApiError(error, `GET /api/franchises/${params.id}/integrations`);
@@ -107,7 +107,7 @@ export class IntegrationController {
     try {
       const body = await request.json();
       // Body should contain integrationId
-      const integration = await this.integrationService.activateFranchiseIntegration(params.id, body.integrationId);
+      const integration = await this.integrationService.activateFranchiseIntegration(parseInt(params.id, 10), body.integrationId);
       return NextResponse.json({ success: true, data: integration }, { status: 201 });
     } catch (error) {
       return this.handleApiError(error, `POST /api/franchises/${params.id}/integrations`);

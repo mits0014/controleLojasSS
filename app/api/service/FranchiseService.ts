@@ -6,7 +6,7 @@ import { NotFoundError, ValidationError } from '../domain/errors';
 export class FranchiseService implements IFranchiseService {
   constructor(private readonly franchiseRepository: IFranchiseRepository) {}
 
-  async createFranchise(data: CreateFranchiseDTO, authorId: string): Promise<FranchiseResponseDTO> {
+  async createFranchise(data: CreateFranchiseDTO, authorId: number): Promise<FranchiseResponseDTO> {
     if (!data.name || data.name.trim() === '') {
       throw new ValidationError('Franchise name is required');
     }
@@ -32,7 +32,7 @@ export class FranchiseService implements IFranchiseService {
     return results;
   }
 
-  async getFranchiseById(id: string): Promise<FranchiseResponseDTO> {
+  async getFranchiseById(id: number): Promise<FranchiseResponseDTO> {
     const franchise = await this.franchiseRepository.findById(id);
     if (!franchise) {
       throw new NotFoundError(`Franchise with id ${id} not found`);
@@ -40,7 +40,7 @@ export class FranchiseService implements IFranchiseService {
     return franchise as FranchiseResponseDTO;
   }
 
-  async updateFranchise(id: string, data: UpdateFranchiseDTO, authorId: string): Promise<FranchiseResponseDTO> {
+  async updateFranchise(id: number, data: UpdateFranchiseDTO, authorId: number): Promise<FranchiseResponseDTO> {
     const existing = await this.franchiseRepository.findById(id);
     if (!existing) {
       throw new NotFoundError(`Franchise with id ${id} not found`);
@@ -54,7 +54,7 @@ export class FranchiseService implements IFranchiseService {
     return updated as FranchiseResponseDTO;
   }
 
-  async toggleFranchiseStatus(id: string, authorId: string): Promise<FranchiseResponseDTO> {
+  async toggleFranchiseStatus(id: number, authorId: number): Promise<FranchiseResponseDTO> {
     const existing = await this.franchiseRepository.findById(id);
     if (!existing) {
       throw new NotFoundError(`Franchise with id ${id} not found`);
@@ -67,5 +67,13 @@ export class FranchiseService implements IFranchiseService {
     });
 
     return updated as FranchiseResponseDTO;
+  }
+
+  async deleteFranchise(id: number, authorId: number): Promise<void> {
+    const existing = await this.franchiseRepository.findById(id);
+    if (!existing) {
+      throw new NotFoundError(`Franchise with id ${id} not found`);
+    }
+    await this.franchiseRepository.delete(id);
   }
 }

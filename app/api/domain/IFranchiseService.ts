@@ -1,9 +1,10 @@
 import { CreateFranchiseDTO, UpdateFranchiseDTO, FranchiseResponseDTO } from '../dto/FranchiseDTO';
 
 export interface IFranchiseService {
-  createFranchise(data: CreateFranchiseDTO, authorId: string): Promise<FranchiseResponseDTO>;
+  createFranchise(data: CreateFranchiseDTO, authorId: number): Promise<FranchiseResponseDTO>;
   getAllFranchises(): Promise<FranchiseResponseDTO[]>;
-  getFranchiseById(id: string): Promise<FranchiseResponseDTO>;
-  updateFranchise(id: string, data: UpdateFranchiseDTO, authorId: string): Promise<FranchiseResponseDTO>;
-  toggleFranchiseStatus(id: string, authorId: string): Promise<FranchiseResponseDTO>;
+  getFranchiseById(id: number): Promise<FranchiseResponseDTO>;
+  updateFranchise(id: number, data: UpdateFranchiseDTO, authorId: number): Promise<FranchiseResponseDTO>;
+  toggleFranchiseStatus(id: number, authorId: number): Promise<FranchiseResponseDTO>;
+  deleteFranchise(id: number, authorId: number): Promise<void>;
 }

@@ -1,27 +1,33 @@
 export interface CreateCustomizationDTO {
   name: string;
   description?: string;
-  documentIds?: string[] | null;
+  documentIds?: number[] | null;
+}
+
+export interface CustomizationDocumentDTO {
+  id: number;
+  nameFile: string;
+  filePath: string;
 }
 
 export interface CustomizationResponseDTO {
-  id: string;
+  id: number;
   name: string;
   description: string | null;
   active: boolean;
-  authorId: string;
+  authorId: number;
   createdAt: Date;
   updatedAt: Date;
-  documentLinks?: string[] | null;
+  documentLinks?: CustomizationDocumentDTO[] | null;
 }
 
 export interface FranchiseCustomizationDTO {
-  id: string;
-  franchiseId: string;
+  id: number;
+  franchiseId: number;
   franchiseName: string;
-  customizationId: string;
+  customizationId: number;
   customizationName: string;
-  customizationDocuments?: string[];
+  customizationDocuments?: CustomizationDocumentDTO[];
   active: boolean;
   activatedAt: Date;
   deactivatedAt: Date | null;

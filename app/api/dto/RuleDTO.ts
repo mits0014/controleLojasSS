@@ -3,17 +3,23 @@ export interface CreateRuleDTO {
   category?: string;
   content?: string;
   documentid?: string[];
-  documentLinks?: string[];
+  documentLinks?: number[];
+}
+
+export interface RuleDocumentDTO {
+  id: number;
+  nameFile: string;
+  filePath: string;
 }
 
 export interface RuleResponseDTO {
-  id: string;
-  franchiseId?: string;
+  id: number;
+  franchiseId?: number;
   title: string;
   category: string | null;
-  documentLinks?: string[];
+  documentLinks?: RuleDocumentDTO[];
   content: string | null;
   createdAt: Date;
   updatedAt: Date;
-  updatedById: string | null;
+  updatedById: number | null;
 }

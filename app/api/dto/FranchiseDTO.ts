@@ -10,7 +10,7 @@ export interface UpdateFranchiseDTO {
 }
 
 export interface FranchiseResponseDTO {
-  id: string;
+  id: number;
   name: string;
   specialService: boolean;
   active: boolean;

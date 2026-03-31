@@ -6,11 +6,11 @@ import { ValidationError } from '../domain/errors';
 export class NoteService implements INoteService {
   constructor(private readonly noteRepository: INoteRepository) {}
 
-  async getFranchiseNotes(franchiseId: string): Promise<NoteResponseDTO[]> {
+  async getFranchiseNotes(franchiseId: number): Promise<NoteResponseDTO[]> {
     return this.noteRepository.findByFranchiseId(franchiseId);
   }
 
-  async createNote(franchiseId: string, authorId: string, data: CreateNoteDTO): Promise<NoteResponseDTO> {
+  async createNote(franchiseId: number, authorId: number, data: CreateNoteDTO): Promise<NoteResponseDTO> {
     if (!data.content) {
       throw new ValidationError('Note content is required');
     }

@@ -12,7 +12,7 @@ export class DocumentService implements IDocumentService {
     return this.documentRepository.getAllDocuments(); 
   }
 
-async getDocumentById(id: string): Promise<DocumentResponseDTO> {
+async getDocumentById(id: number): Promise<DocumentResponseDTO> {
   if (!id) {
     throw new ValidationError('Document ID is required');
   }
@@ -44,7 +44,7 @@ async getDocumentById(id: string): Promise<DocumentResponseDTO> {
     return this.documentRepository.findByName(name);
   }
 
-  async createDocument(data: CreateDocumentDTO, authorId: string): Promise<DocumentResponseDTO> {
+  async createDocument(data: CreateDocumentDTO, authorId: number): Promise<DocumentResponseDTO> {
     if (!data.filePath) {
       throw new ValidationError('File Path is required');
     }
@@ -55,23 +55,54 @@ async getDocumentById(id: string): Promise<DocumentResponseDTO> {
   }
 
 
-  async updateDocument(id: string, data: Partial<CreateDocumentDTO>): Promise<DocumentResponseDTO> {
+  async updateDocument(id: number, data: Partial<CreateDocumentDTO>): Promise<DocumentResponseDTO> {
     if (!id) {
       throw new ValidationError('Document ID is required for update');
     }
     return this.documentRepository.update(id, data);
   }
 
-  async deleteDocument(id: string): Promise<void> {
+  async deleteDocument(id: number): Promise<void> {
     if (!id) {
       throw new ValidationError('Document ID is required for deletion');
     }
-    await this.documentRepository.delete(id);
+
+    try {
+      // 1. Fetch document to safely extract the file path
+      const doc = await this.documentRepository.findById(id);
+      
+      // 2. Tenta deletar PRIMEIRO no banco de Dados Postgres. Se houver trava de chave primária, ele jogará erro e abortará a deleção do arquivo.
+      await this.documentRepository.delete(id);
+      
+      if (doc && doc.filePath) {
+         // 3. Extract relative path from absolute public URL
+         const bucketToken = '/storage/v1/object/public/documentos/';
+         let relativePath = doc.filePath;
+         if (relativePath.includes(bucketToken)) {
+            relativePath = relativePath.split(bucketToken)[1];
+         }
+         
+         // 4. Request Supabase to physically remove it
+         if (relativePath) {
+            // Lazy load the singleton to avoid circular/init dependency issues
+            const { supabase } = await import('../infra/supabase');
+            const { error } = await supabase.storage.from('documentos').remove([relativePath]);
+            if (error) {
+               console.warn(`[Storage Warning] Failed to delete file ${relativePath} from Supabase:`, error.message);
+            } else {
+               console.log(`[Storage Success] Physically removed ${relativePath} from Supabase`);
+            }
+         }
+      }
+    } catch (e: any) {
+      console.error(`[Deletion Error] Aborted document deletion for ID ${id}:`, e.message);
+      throw e; // Repassa pro controller tratar a constraint ou erro 500 e fechar o request adequadamente.
+    }
   }
 
   // This method can be used to fetch documents related to a specific franchise, if needed.
 
-  async getFranchiseDocuments(franchiseId: string): Promise<DocumentResponseDTO[]> {
+  async getFranchiseDocuments(franchiseId: number): Promise<DocumentResponseDTO[]> {
     return this.documentRepository.findByFranchiseId(franchiseId);
   }
 

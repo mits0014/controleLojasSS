@@ -6,11 +6,11 @@ import { ValidationError } from '../domain/errors';
 export class ResponsibilityService implements IResponsibilityService {
   constructor(private readonly responsibilityRepository: IResponsibilityRepository) {}
 
-  async getFranchiseResponsibilities(franchiseId: string): Promise<ResponsibilityResponseDTO[]> {
+  async getFranchiseResponsibilities(franchiseId: number): Promise<ResponsibilityResponseDTO[]> {
     return this.responsibilityRepository.findByFranchiseId(franchiseId);
   }
 
-  async assignResponsibility(franchiseId: string, data: CreateResponsibilityDTO): Promise<ResponsibilityResponseDTO> {
+  async assignResponsibility(franchiseId: number, data: CreateResponsibilityDTO): Promise<ResponsibilityResponseDTO> {
     if (!data.mainAnalystId) {
       throw new ValidationError('A main analyst must be assigned');
     }

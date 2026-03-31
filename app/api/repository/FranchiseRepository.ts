@@ -20,7 +20,7 @@ export class FranchiseRepository implements IFranchiseRepository {
     });
   }
 
-  async findById(id: string): Promise<FranchiseResponseDTO | null> {
+  async findById(id: number): Promise<FranchiseResponseDTO | null> {
     return prisma.franchise.findUnique({
       where: { id },
       include: {
@@ -80,14 +80,14 @@ export class FranchiseRepository implements IFranchiseRepository {
     }));
   }
 
-  async update(id: string, data: UpdateFranchiseInput): Promise < FranchiseResponseDTO > {
+  async update(id: number, data: UpdateFranchiseInput): Promise < FranchiseResponseDTO > {
       return prisma.franchise.update({
         where: { id },
         data,
       });
     }
 
-  async deactivate(id: string, updatedById: string): Promise < FranchiseResponseDTO > {
+  async deactivate(id: number, updatedById: number): Promise < FranchiseResponseDTO > {
       return prisma.franchise.update({
         where: { id },
         data: {
@@ -96,4 +96,8 @@ export class FranchiseRepository implements IFranchiseRepository {
         },
       });
     }
+
+  async delete(id: number): Promise<void> {
+    await prisma.franchise.delete({ where: { id } });
+  }
 }

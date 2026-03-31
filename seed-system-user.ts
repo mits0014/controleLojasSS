@@ -4,10 +4,9 @@ async function main() {
   console.log(process.env.DATABASE_URL);
   console.log('Upserting system-user...');
   const user = await prisma.analyst.upsert({
-    where: { id: 'system-user' },
+    where: { email: 'system@example.com' },
     update: {},
     create: {
-      id: 'system-user',
       name: 'System User',
       password: 'system-password', 
       email: 'system@example.com',

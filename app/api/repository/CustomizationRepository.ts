@@ -3,7 +3,7 @@ import { ICustomizationRepository } from '../domain/ICustomizationRepository';
 import { CreateCustomizationDTO, CustomizationResponseDTO, FranchiseCustomizationDTO } from '../dto/CustomizationDTO';
 
 export class CustomizationRepository implements ICustomizationRepository {
-async findById(id: string): Promise<CustomizationResponseDTO | null> {
+async findById(id: number): Promise<CustomizationResponseDTO | null> {
     const record = await prisma.customization.findUnique({
       where: { id },
       include: {
@@ -11,6 +11,8 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
           include: {
             document: {
               select: {
+                id: true,
+                nameFile: true,
                 filePath: true
               }
             }
@@ -31,7 +33,11 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
       active: record.active,
-      documentLinks: record.documentLinks.map(link => link.document.filePath),
+      documentLinks: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     };
   }
 
@@ -44,6 +50,8 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
           include: {
             document: {
               select: {
+                id: true,
+                nameFile: true,
                 filePath: true
               }
             }
@@ -60,7 +68,11 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
       active: record.active,
-      documentLinks: record.documentLinks.map(link => link.document.filePath),
+      documentLinks: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     }));
   }
 
@@ -102,9 +114,11 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
   SELECT 
     sc.*,
     COALESCE(
-      jsonb_agg(c."filePath") FILTER (WHERE c."filePath" IS NOT NULL), 
+      jsonb_agg(
+        jsonb_build_object('id', c."id", 'nameFile', c."nameFile", 'filePath', c."filePath")
+      ) FILTER (WHERE c."id" IS NOT NULL), 
       '[]'::jsonb
-    ) as "filePaths"
+    ) as "documentLinks"
   FROM SearchedCustomizations sc
   LEFT JOIN "CustomizationDocument" b ON sc."id" = b."customizationId"
   LEFT JOIN "Document" c ON b."documentId" = c."id"
@@ -128,11 +142,11 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
       active: doc.active,
-      documentLinks: doc.filePaths,
+      documentLinks: doc.documentLinks,
     }));
   }
 
-  async create(data: CreateCustomizationDTO, authorId: string): Promise<CustomizationResponseDTO> {
+  async create(data: CreateCustomizationDTO, authorId: number): Promise<CustomizationResponseDTO> {
     console.log("id dos documentos recebidos no repository:", data.documentIds);
     const record = await prisma.customization.create({
       data: {
@@ -150,6 +164,8 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
           include: {
             document: {
               select: {
+                id: true,
+                nameFile: true,
                 filePath: true
               }
             }
@@ -166,11 +182,15 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
       active: record.active,
-      documentLinks: record.documentLinks.map(link => link.document.filePath),
+      documentLinks: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     };
   }
 
-  async findFranchiseCustomizations(franchiseId: string): Promise<FranchiseCustomizationDTO[]> {
+  async findFranchiseCustomizations(franchiseId: number): Promise<FranchiseCustomizationDTO[]> {
     const records = await prisma.franchiseCustomization.findMany({
       where: { franchiseId, active: true },
       include: {
@@ -181,6 +201,8 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
               select: {
                 document: {
                   select: {
+                    id: true,
+                    nameFile: true,
                     filePath: true
                   }
                 }
@@ -198,7 +220,11 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
       franchiseName: record.franchise.name,
       customizationId: record.customizationId,
       customizationName: record.customization.name,
-      customizationDocuments: record.customization.documentLinks.map(link => link.document.filePath),
+      customizationDocuments: record.customization.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
       active: record.active,
       activatedAt: record.activatedAt,
       deactivatedAt: record.deactivatedAt,
@@ -207,7 +233,7 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
 
   }
 
-  async activateForFranchise(franchiseId: string, customizationId: string): Promise<FranchiseCustomizationDTO> {
+  async activateForFranchise(franchiseId: number, customizationId: number): Promise<FranchiseCustomizationDTO> {
     const record = await prisma.franchiseCustomization.create({
       data: {
         franchiseId,
@@ -222,6 +248,8 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
               select: {
                 document: {
                   select: {
+                    id: true,
+                    nameFile: true,
                     filePath: true
                   }
                 }
@@ -238,7 +266,11 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
       franchiseName: record.franchise.name,
       customizationId: record.customizationId,
       customizationName: record.customization.name,
-      customizationDocuments: record.customization.documentLinks.map(link => link.document.filePath),
+      customizationDocuments: record.customization.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
       active: record.active,
       activatedAt: record.activatedAt,
       deactivatedAt: record.deactivatedAt,
@@ -246,7 +278,7 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
     };
   }
 
-   update(id: string, data: Partial<CreateCustomizationDTO>, authorId: string): Promise<CustomizationResponseDTO> {
+   update(id: number, data: Partial<CreateCustomizationDTO>, authorId: number): Promise<CustomizationResponseDTO> {
      return prisma.customization.update({
       where: { id },
       data: {
@@ -263,6 +295,8 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
           include: {
             document: {
               select: {
+                id: true,
+                nameFile: true,
                 filePath: true
               }
             }
@@ -277,10 +311,14 @@ async findById(id: string): Promise<CustomizationResponseDTO | null> {
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
       active: record.active,
-      documentLinks: record.documentLinks.map(link => link.document.filePath),
+      documentLinks: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
     }));
   }
-  delete(id: string, authorId: string): Promise<void> {
+  delete(id: number, authorId: number): Promise<void> {
     return prisma.customization.delete({
       where: { id },
     }).then(() => {});

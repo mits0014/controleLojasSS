@@ -39,7 +39,7 @@ export class FranchiseController {
     try {
       // For MVP, we simulate an authorId since auth isn't wired yet. 
       // In a real scenario, this comes from the session/token.
-      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
       const body = await request.json();
       
       const newFranchise = await this.franchiseService.createFranchise(body, authorId);
@@ -52,7 +52,7 @@ export class FranchiseController {
 
   async getById(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const franchise = await this.franchiseService.getFranchiseById(params.id);
+      const franchise = await this.franchiseService.getFranchiseById(parseInt(params.id, 10));
       return NextResponse.json({ success: true, data: franchise });
     } catch (error: unknown) {
       return handleApiError(error, `GET /api/franchises/${params.id}`);
@@ -61,10 +61,10 @@ export class FranchiseController {
 
   async update(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
       const body = await request.json();
       
-      const updated = await this.franchiseService.updateFranchise(params.id, body, authorId);
+      const updated = await this.franchiseService.updateFranchise(parseInt(params.id, 10), body, authorId);
       return NextResponse.json({ success: true, data: updated });
     } catch (error: unknown) {
       return handleApiError(error, `PUT /api/franchises/${params.id}`);
@@ -73,12 +73,22 @@ export class FranchiseController {
 
   async toggleStatus(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
       
-      const updated = await this.franchiseService.toggleFranchiseStatus(params.id, authorId);
+      const updated = await this.franchiseService.toggleFranchiseStatus(parseInt(params.id, 10), authorId);
       return NextResponse.json({ success: true, data: updated });
     } catch (error: unknown) {
       return handleApiError(error, `PATCH /api/franchises/${params.id}/status`);
+    }
+  }
+
+  async delete(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
+      await this.franchiseService.deleteFranchise(parseInt(params.id, 10), authorId);
+      return NextResponse.json({ success: true, message: 'Franchise deleted successfully' });
+    } catch (error: unknown) {
+      return handleApiError(error, `DELETE /api/franchises/${params.id}`);
     }
   }
 }

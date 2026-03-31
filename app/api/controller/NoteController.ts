@@ -23,7 +23,7 @@ export class NoteController {
 
   async getFranchiseNotes(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const notes = await this.noteService.getFranchiseNotes(params.id);
+      const notes = await this.noteService.getFranchiseNotes(parseInt(params.id, 10));
       return NextResponse.json({ success: true, data: notes });
     } catch (error) {
       return this.handleApiError(error, `GET /api/franchises/${params.id}/notes`);
@@ -32,10 +32,10 @@ export class NoteController {
 
   async createNote(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
       const body = await request.json();
       
-      const newNote = await this.noteService.createNote(params.id, authorId, body);
+      const newNote = await this.noteService.createNote(parseInt(params.id, 10), authorId, body);
       return NextResponse.json({ success: true, data: newNote }, { status: 201 });
     } catch (error) {
       return this.handleApiError(error, `POST /api/franchises/${params.id}/notes`);

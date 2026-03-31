@@ -9,6 +9,7 @@ export class AnalystRepository implements IAnalystRepository {
       select: {
         id: true,
         name: true,
+        email: true,
         active: true,
         createdAt: true,
         updatedAt: true,
@@ -16,7 +17,7 @@ export class AnalystRepository implements IAnalystRepository {
     });
   }
 
-  async findById(id: string): Promise<AnalystResponseDTO | null> {
+  async findById(id: number): Promise<AnalystResponseDTO | null> {
     return prisma.analyst.findUnique({
       where: { id },
       select: {
@@ -57,10 +58,12 @@ export class AnalystRepository implements IAnalystRepository {
     });
   }
 
-  async update(id: string, data: UpdateAnalystInput): Promise<AnalystResponseDTO> {
+  async update(id: number, data: UpdateAnalystInput): Promise<AnalystResponseDTO> {
     return prisma.analyst.update({
       where: { id },
       data: {
+        name: data.name,
+        email: data.email,
         role: data.role,
         password: data.password,
         active: data.active,

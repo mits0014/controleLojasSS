@@ -1,11 +1,11 @@
 import { CreateRuleDTO, RuleResponseDTO } from '../dto/RuleDTO';
 
 export interface IRuleService {
-  getFranchiseRules(franchiseId: string): Promise<RuleResponseDTO[]>;
-  createFranchiseRule(franchiseId: string, data: CreateRuleDTO, authorId: string): Promise<RuleResponseDTO>;
+  getFranchiseRules(franchiseId: number): Promise<RuleResponseDTO[]>;
+  createFranchiseRule(franchiseId: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
   findAllRules(): Promise<RuleResponseDTO[]>;
   findRuleByName(name: string): Promise<RuleResponseDTO[] | null>;
-  findRuleById(id: string): Promise<RuleResponseDTO | null>;
-  updateRule(id: string, data: CreateRuleDTO, authorId: string): Promise<RuleResponseDTO>;
-  deleteRule(id: string, authorId: string): Promise<RuleResponseDTO>;
+  findRuleById(id: number): Promise<RuleResponseDTO | null>;
+  updateRule(id: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
+  deleteRule(id: number, authorId: number): Promise<RuleResponseDTO>;
 }

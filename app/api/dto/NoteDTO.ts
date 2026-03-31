@@ -3,10 +3,10 @@ export interface CreateNoteDTO {
 }
 
 export interface NoteResponseDTO {
-  id: string;
-  franchiseId: string;
+  id: number;
+  franchiseId: number;
   franchiseName?: string;
-  authorId: string;
+  authorId: number;
   authorName?: string;
   content: string;
   createdAt: Date;

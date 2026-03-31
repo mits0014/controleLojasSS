@@ -4,12 +4,12 @@ export interface IDocumentRepository {
 
 
   getAllDocuments(): Promise<DocumentResponseDTO[]>;
-  findById(id: string): Promise<DocumentResponseDTO | null>;
+  findById(id: number): Promise<DocumentResponseDTO | null>;
   findByName(name: string): Promise<DocumentResponseDTO[]>;
 
-  create(data: CreateDocumentDTO, authorId: string): Promise<DocumentResponseDTO>;
-  update(id: string, data: Partial<CreateDocumentDTO>): Promise<DocumentResponseDTO>;
-  delete(id: string): Promise<void>;
+  create(data: CreateDocumentDTO, authorId: number): Promise<DocumentResponseDTO>;
+  update(id: number, data: Partial<CreateDocumentDTO>): Promise<DocumentResponseDTO>;
+  delete(id: number): Promise<void>;
 
-  findByFranchiseId(franchiseId: string): Promise<DocumentResponseDTO[]>;
+  findByFranchiseId(franchiseId: number): Promise<DocumentResponseDTO[]>;
 }

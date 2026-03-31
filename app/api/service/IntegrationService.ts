@@ -5,13 +5,13 @@ import { ValidationError } from '../domain/errors';
 
 export class IntegrationService implements IIntegrationService {
   constructor(private readonly integrationRepository: IIntegrationRepository) {}
-  async updateIntegration(id: string, data: Partial<CreateIntegrationDTO>): Promise<IntegrationResponseDTO> {
+  async updateIntegration(id: number, data: Partial<CreateIntegrationDTO>): Promise<IntegrationResponseDTO> {
     if (!data.name) {
       throw new ValidationError('Integration name is required');
     }
     return this.integrationRepository.update(id, data);
   }
-  async deleteIntegration(id: string): Promise<void> {
+  async deleteIntegration(id: number): Promise<void> {
     return this.integrationRepository.delete(id);
   }
 
@@ -23,22 +23,22 @@ export class IntegrationService implements IIntegrationService {
     return this.integrationRepository.findByName(name);
   }
 
-  getIntegrationById(id: string): Promise<IntegrationResponseDTO | null> {
+  getIntegrationById(id: number): Promise<IntegrationResponseDTO | null> {
     return this.integrationRepository.findById(id);
   }
 
-  async createIntegration(data: CreateIntegrationDTO, authorId: string): Promise<IntegrationResponseDTO> {
+  async createIntegration(data: CreateIntegrationDTO, authorId: number): Promise<IntegrationResponseDTO> {
     if (!data.name || data.name.trim() === '') {
       throw new ValidationError('Integration name is required');
     }
     return this.integrationRepository.create(data, authorId);
   }
 
-  async getFranchiseIntegrations(franchiseId: string): Promise<FranchiseIntegrationDTO[]> {
+  async getFranchiseIntegrations(franchiseId: number): Promise<FranchiseIntegrationDTO[]> {
     return this.integrationRepository.findFranchiseIntegrations(franchiseId);
   }
 
-  async activateFranchiseIntegration(franchiseId: string, integrationId: string): Promise<FranchiseIntegrationDTO> {
+  async activateFranchiseIntegration(franchiseId: number, integrationId: number): Promise<FranchiseIntegrationDTO> {
     return this.integrationRepository.activateForFranchise(franchiseId, integrationId);
   }
 }

@@ -1,22 +1,22 @@
 export interface CreateDocumentDTO {
-  ruleId?: string;
-  customizationId?: string;
-  integrationId?: string;
+  ruleId?: number;
+  customizationId?: number;
+  integrationId?: number;
   filePath: string;
   nameFile: string;
   version?: number;
-  uploadedById: string;
+  uploadedById: number;
   uploadedAt: Date;
   updatedAt: Date;
-  updatedById: string | null;
+  updatedById: number | null;
 }
 
 export interface DocumentResponseDTO {
   filePath: string;
   nameFile?: string;
   version: number | null;
-  uploadedById: string;
+  uploadedById: number;
   uploadedAt: Date;
   updatedAt: Date;
-  updatedById: string | null;
+  updatedById: number | null;
 }

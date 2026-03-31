@@ -53,7 +53,7 @@ export class RuleController {
 
   async getRuleById(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const rule = await this.ruleService.findRuleById(params.id);
+      const rule = await this.ruleService.findRuleById(parseInt(params.id, 10));
       return NextResponse.json({ success: true, data: rule });
     } catch (error) {
       return this.handleApiError(error, `GET /api/rules/${params.id}`);
@@ -63,14 +63,14 @@ export class RuleController {
 
   async createRule(request: NextRequest) {
     try {
-      const authorId = request.headers.get('x-user-id');
-
-      if (!authorId) {
+      const authorIdStr = request.headers.get('x-user-id');
+      const authorId = parseInt(authorIdStr || '', 10);
+      if (isNaN(authorId)) {
         return NextResponse.json({ error: 'User not authenticated' }, { status: 401 });
       }
 
       const body = await request.json();
-      const newRule = await this.ruleService.createFranchiseRule('', body, authorId);
+      const newRule = await this.ruleService.createFranchiseRule(0, body, authorId);
       return NextResponse.json({ success: true, data: newRule }, { status: 201 });
     } catch (error) {
       return this.handleApiError(error, `POST /api/rules`);
@@ -80,7 +80,7 @@ export class RuleController {
   async getFranchiseRules(request: NextRequest, { params }: { params: { id: string } }) {
     try {
       
-      const rules = await this.ruleService.getFranchiseRules(params.id);
+      const rules = await this.ruleService.getFranchiseRules(parseInt(params.id, 10));
       return NextResponse.json({ success: true, data: rules });
     } catch (error) {
       return this.handleApiError(error, `GET /api/franchises/${params.id}/rules`);
@@ -89,10 +89,10 @@ export class RuleController {
 
   async createFranchiseRule(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const paramId = params.id;
-      const authorId = request.headers.get('x-user-id');
-
-      if (!authorId) {
+      const paramId = parseInt(params.id, 10);
+      const authorIdStr = request.headers.get('x-user-id');
+      const authorId = parseInt(authorIdStr || '', 10);
+      if (isNaN(authorId)) {
         return NextResponse.json({ error: 'User not authenticated' }, { status: 401 });
       }
 
@@ -108,9 +108,9 @@ export class RuleController {
   async updateRule(request: NextRequest, { params }: { params: { id: string } }) {
     try {
       const body = await request.json();
-      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
 
-      const paramId = params.id;
+      const paramId = parseInt(params.id, 10);
 
       const updatedRule = await this.ruleService.updateRule(paramId, body, authorId);
       return NextResponse.json({ success: true, data: updatedRule }, { status: 200 });
@@ -121,10 +121,10 @@ export class RuleController {
 
   async deleteRule(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const paramId = params.id;
-      const authorId = request.headers.get('x-user-id');
-
-      if (!authorId) {
+      const paramId = parseInt(params.id, 10);
+      const authorIdStr = request.headers.get('x-user-id');
+      const authorId = parseInt(authorIdStr || '', 10);
+      if (isNaN(authorId)) {
         return NextResponse.json({ error: 'User not authenticated' }, { status: 401 });
       }
 

@@ -3,9 +3,9 @@ import { CreateRuleDTO, RuleResponseDTO } from '../dto/RuleDTO';
 export interface IRuleRepository {
   findAll(): Promise<RuleResponseDTO[]>;
   findByName(name: string): Promise<RuleResponseDTO[] | null>;
-  findByFranchiseId(franchiseId: string): Promise<RuleResponseDTO[]>;
-  findById(id: string): Promise<RuleResponseDTO | null>;
-  create(franchiseId: string, data: CreateRuleDTO, authorId: string): Promise<RuleResponseDTO>;
-  update(id: string, data: CreateRuleDTO, authorId: string): Promise<RuleResponseDTO>;
-  delete(id: string, authorId: string): Promise<RuleResponseDTO>;
+  findByFranchiseId(franchiseId: number): Promise<RuleResponseDTO[]>;
+  findById(id: number): Promise<RuleResponseDTO | null>;
+  create(franchiseId: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
+  update(id: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
+  delete(id: number, authorId: number): Promise<RuleResponseDTO>;
 }

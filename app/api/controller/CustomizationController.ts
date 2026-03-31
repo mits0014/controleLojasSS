@@ -24,7 +24,7 @@ export class CustomizationController {
 
   async getCustomizationById(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const customization = await this.customizationService.findById(params.id);
+      const customization = await this.customizationService.findById(parseInt(params.id, 10));
       if (!customization) {
         return NextResponse.json({ success: false, message: 'Customization not found' }, { status: 404 });
       }
@@ -67,7 +67,7 @@ export class CustomizationController {
 
   async createCustomization(request: NextRequest) {
     try {
-      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
       const data = await request.json() as CreateCustomizationDTO;
       const customization = await this.customizationService.createCustomization(data, authorId);
       return NextResponse.json(customization, { status: 201 });
@@ -78,7 +78,7 @@ export class CustomizationController {
 
   async getFranchiseCustomizations(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const customizations = await this.customizationService.getFranchiseCustomizations(params.id);
+      const customizations = await this.customizationService.getFranchiseCustomizations(parseInt(params.id, 10));
       return NextResponse.json({ success: true, data: customizations });
     } catch (error) {
       return this.handleApiError(error, `GET /api/franchises/${params.id}/customizations`);
@@ -89,7 +89,7 @@ export class CustomizationController {
     try {
       const body = await request.json();
       // Body should contain customizationId
-      const customization = await this.customizationService.activateFranchiseCustomization(params.id, body.customizationId);
+      const customization = await this.customizationService.activateFranchiseCustomization(parseInt(params.id, 10), body.customizationId);
       return NextResponse.json({ success: true, data: customization }, { status: 201 });
     } catch (error) {
       return this.handleApiError(error, `POST /api/franchises/${params.id}/customizations`);
@@ -98,9 +98,9 @@ export class CustomizationController {
 
   async updateCustomization(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const authorId = request.headers.get('x-user-id') || 'system-user';
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
       const data = await request.json() as Partial<CreateCustomizationDTO>;
-      const updatedCustomization = await this.customizationService.updateCustomization(params.id, data, authorId);
+      const updatedCustomization = await this.customizationService.updateCustomization(parseInt(params.id, 10), data, authorId);
       return NextResponse.json({ success: true, data: updatedCustomization });
     } catch (error) {
       return this.handleApiError(error, `PUT /api/customizations/${params.id}`);
@@ -109,11 +109,12 @@ export class CustomizationController {
 
   async deleteCustomization(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const authorId = request.headers.get('x-user-id');
-      if (!authorId) {
+      const authorIdStr = request.headers.get('x-user-id');
+      const authorId = parseInt(authorIdStr || '', 10);
+      if (isNaN(authorId)) {
         return NextResponse.json({ error: 'User not authenticated' }, { status: 401 });
       }
-      await this.customizationService.deleteCustomization(params.id, authorId);
+      await this.customizationService.deleteCustomization(parseInt(params.id, 10), authorId);
       return NextResponse.json({ success: true, data: {} });
     } catch (error) {
       return this.handleApiError(error, `DELETE /api/customizations/${params.id}`);

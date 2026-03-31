@@ -9,7 +9,7 @@ export class DocumentRepository implements IDocumentRepository {
     });
   }
 
-  async findById(id: string): Promise<DocumentResponseDTO | null> {
+  async findById(id: number): Promise<DocumentResponseDTO | null> {
     return prisma.document.findUnique({
       where: { id },
     });
@@ -21,7 +21,7 @@ export class DocumentRepository implements IDocumentRepository {
       .trim()
       .split('%') // Divide por porcentagem
       .filter(t => t.length > 2)
-      .map(t => `${t}:*`); 
+      .map(t => `${t}:*`);
 
     if (terms.length === 0) {
       return [];
@@ -31,6 +31,7 @@ export class DocumentRepository implements IDocumentRepository {
 
     const results = await prisma.$queryRaw<any[]>`
     SELECT 
+      "id",
       "filePath",
       "nameFile",
       "version",
@@ -50,6 +51,7 @@ export class DocumentRepository implements IDocumentRepository {
   `;
 
     return results.map((doc) => ({
+      id: doc.id,
       filePath: doc.filePath,
       nameFile: doc.nameFile,
       version: doc.version,
@@ -60,7 +62,7 @@ export class DocumentRepository implements IDocumentRepository {
     }));
   }
 
-  async create(data: CreateDocumentDTO, authorId: string): Promise<DocumentResponseDTO> {
+  async create(data: CreateDocumentDTO, authorId: number): Promise<DocumentResponseDTO> {
     const document = await prisma.document.create({
       data: {
         nameFile: data.nameFile,
@@ -89,7 +91,7 @@ export class DocumentRepository implements IDocumentRepository {
     return document;
   }
 
-  async update(id: string, data: Partial<CreateDocumentDTO>): Promise<DocumentResponseDTO> {
+  async update(id: number, data: Partial<CreateDocumentDTO>): Promise<DocumentResponseDTO> {
     return prisma.document.update({
       where: { id },
       data: {
@@ -101,7 +103,7 @@ export class DocumentRepository implements IDocumentRepository {
     });
   }
 
-  async delete(id: string): Promise<void> {
+  async delete(id: number): Promise<void> {
     try {
       await prisma.document.delete({
         where: { id }
@@ -111,7 +113,7 @@ export class DocumentRepository implements IDocumentRepository {
     }
   }
 
-  async findByFranchiseId(franchiseId: string): Promise<DocumentResponseDTO[]> {
+  async findByFranchiseId(franchiseId: number): Promise<DocumentResponseDTO[]> {
     return prisma.document.findMany({
       where: {
         OR: [

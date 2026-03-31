@@ -42,7 +42,10 @@ export class AnalystController {
 
   async getById(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-      const analyst = await this.analystService.getAnalystById(params.id);
+      const id = parseInt(params.id, 10);
+      if (isNaN(id)) return NextResponse.json({ error: "Invalid ID format", context: "GET /api/analysts/:id" }, { status: 400 });
+
+      const analyst = await this.analystService.getAnalystById(id);
       return NextResponse.json({ success: true, data: analyst });
     } catch (error) {
       return this.handleApiError(error, `GET /api/analysts/${params.id}`);
@@ -51,8 +54,11 @@ export class AnalystController {
 
   async update(request: NextRequest, { params }: { params: { id: string } }) {
     try {
+      const id = parseInt(params.id, 10);
+      if (isNaN(id)) return NextResponse.json({ error: "Invalid ID format", context: "PUT /api/analysts/:id" }, { status: 400 });
+
       const body = await request.json();
-      const updatedAnalyst = await this.analystService.updateAnalyst(params.id, body);
+      const updatedAnalyst = await this.analystService.updateAnalyst(id, body);
       return NextResponse.json({ success: true, data: updatedAnalyst });
     } catch (error) {
       return this.handleApiError(error, `PUT /api/analysts/${params.id}`);
