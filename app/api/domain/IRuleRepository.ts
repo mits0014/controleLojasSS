@@ -1,11 +1,16 @@
-import { CreateRuleDTO, RuleResponseDTO } from '../dto/RuleDTO';
+import { FranchiseRuleDTO, CreateRuleDTO, RuleResponseDTO } from '../dto/RuleDTO';
+
+// Also includes mapping for franchise implementations
+
 
 export interface IRuleRepository {
   findAll(): Promise<RuleResponseDTO[]>;
-  findByName(name: string): Promise<RuleResponseDTO[] | null>;
-  findByFranchiseId(franchiseId: number): Promise<RuleResponseDTO[]>;
   findById(id: number): Promise<RuleResponseDTO | null>;
-  create(franchiseId: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
-  update(id: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
-  delete(id: number, authorId: number): Promise<RuleResponseDTO>;
+  findByName(name: string): Promise<RuleResponseDTO[]>;
+  create(data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
+  findFranchiseRules(franchiseId: number): Promise<FranchiseRuleDTO[]>;
+  activateForFranchise(franchiseId: number, ruleId: number): Promise<FranchiseRuleDTO>;
+  deactivateForFranchise(franchiseId: number, ruleId: number): Promise<void>;
+  update(id: number, data: Partial<CreateRuleDTO>, authorId: number): Promise<RuleResponseDTO>;
+  delete(id: number, authorId: number): Promise<void>;
 }

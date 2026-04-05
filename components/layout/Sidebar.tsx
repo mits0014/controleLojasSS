@@ -18,11 +18,11 @@ import { cx } from "@/utils/cx";
 
 const navigation = [
   { name: "Franquias", href: "/dashboard/franchises", icon: Building2 },
-  { name: "Documentos", href: "/dashboard/documents", icon: FileText },
-  { name: "Analistas", href: "/dashboard/analysts", icon: Users },
   { name: "Customizações", href: "/dashboard/customizations", icon: Settings },
   { name: "Integrações", href: "/dashboard/integrations", icon: Blocks },
   { name: "Regras", href: "/dashboard/regras", icon: UserPlus },
+  { name: "Documentos", href: "/dashboard/documents", icon: FileText },
+  { name: "Analistas", href: "/dashboard/analysts", icon: Users },
 ];
 
 export function Sidebar() {

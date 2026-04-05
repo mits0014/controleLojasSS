@@ -76,11 +76,11 @@ export class IntegrationController {
     const id = params.id;
     const data = await request.json() as Partial<CreateIntegrationDTO>; {
       try {
-        const integration = await this.integrationService.updateIntegration(id, data);
+        const integration = await this.integrationService.updateIntegration(parseInt(id, 10), data);
         return NextResponse.json({ success: true, data: integration }, { status: 200 });
       }
       catch (error) {
-        throw this.handleApiError(error, `GET /api/franchises/${params.id}/integrations`);
+        throw this.handleApiError(error, `GET /api/integrations/${params.id}`);
       }
     }
   }
@@ -88,7 +88,7 @@ export class IntegrationController {
   async deleteIntegration(request: NextRequest, { params }: { params: { id: string } }) {
     try {
       await this.integrationService.deleteIntegration(parseInt(params.id, 10));
-      return NextResponse.json({ success: true, data: {"message": "Integration deleted successfully"} }, { status: 200 });
+      return NextResponse.json({ success: true, data: { "message": "Integration deleted successfully" } }, { status: 200 });
     } catch (error) {
       return this.handleApiError(error, `DELETE /api/integrations/${params.id}`);
     }
@@ -107,10 +107,21 @@ export class IntegrationController {
     try {
       const body = await request.json();
       // Body should contain integrationId
-      const integration = await this.integrationService.activateFranchiseIntegration(parseInt(params.id, 10), body.integrationId);
+      const integration = await this.integrationService.activateFranchiseIntegration(parseInt(params.id, 10), parseInt(body.integrationId));
       return NextResponse.json({ success: true, data: integration }, { status: 201 });
     } catch (error) {
       return this.handleApiError(error, `POST /api/franchises/${params.id}/integrations`);
+    }
+  }
+
+  async deactivateFranchiseIntegration(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+      const body = await request.json();
+      // Body should contain integrationId
+      await this.integrationService.deactivateFranchiseIntegration(parseInt(params.id, 10), parseInt(body.integrationId));
+      return NextResponse.json({ success: true, data: {} }, { status: 200 });
+    } catch (error) {
+      return this.handleApiError(error, `DELETE /api/franchises/${params.id}/integrations`);
     }
   }
 }

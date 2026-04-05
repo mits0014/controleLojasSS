@@ -96,6 +96,17 @@ export class CustomizationController {
     }
   }
 
+  async deactivateFranchiseCustomization(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+      const body = await request.json();
+      // Body should contain customizationId
+      await this.customizationService.deactivateFranchiseCustomization(parseInt(params.id, 10), body.customizationId);
+      return NextResponse.json({ success: true, data: {} }, { status: 200 });
+    } catch (error) {
+      return this.handleApiError(error, `DELETE /api/franchises/${params.id}/customizations`);
+    }
+  }
+
   async updateCustomization(request: NextRequest, { params }: { params: { id: string } }) {
     try {
       const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);

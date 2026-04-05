@@ -10,7 +10,7 @@ import { Badge, BadgeWithDot } from "@/components/base/badges/badges";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
 import { Button } from "@/components/base/buttons/button";
 import { DropdownIconSimple } from "@/components/base/dropdown/dropdown-icon-simple";
-import { Plus } from "lucide-react";
+import { InfoIcon, PersonStandingIcon, Plus, ArrowRight } from "lucide-react";
 
 export interface Franchise {
     id: number;
@@ -59,6 +59,15 @@ export const TableFranchises = ({ franchisesData = defaultFranchises }: TablePro
     const [isCreating, setIsCreating] = useState(false);
     const [createData, setCreateData] = useState({ name: '', specialService: false });
     const [isSavingNew, setIsSavingNew] = useState(false);
+
+    // Responsibilities UI States
+    const [isRespModalOpen, setIsRespModalOpen] = useState(false);
+    const [isViewModalOpen, setIsViewModalOpen] = useState(false);
+    const [selectedFranchiseForResp, setSelectedFranchiseForResp] = useState<Franchise | null>(null);
+    const [isSavingResp, setIsSavingResp] = useState(false);
+    const [isLoadingResp, setIsLoadingResp] = useState(false);
+    const [respData, setRespData] = useState<{ mainAnalystId: number | '', backupAnalystId: number | '' }>({ mainAnalystId: '', backupAnalystId: '' });
+    const [analysts, setAnalysts] = useState<{ id: number, name: string }[]>([]);
 
     // Auth Token Extractor (Client Side)
     const getAuthToken = () => {
@@ -166,6 +175,76 @@ export const TableFranchises = ({ franchisesData = defaultFranchises }: TablePro
         }
     };
 
+    const handleOpenRespModal = async (franchise: Franchise) => {
+        setSelectedFranchiseForResp(franchise);
+        setIsRespModalOpen(true);
+        setIsLoadingResp(true);
+        setRespData({ mainAnalystId: '', backupAnalystId: '' });
+
+        try {
+            const token = getAuthToken();
+            const headers = { 'Authorization': `Bearer ${token}` };
+
+            // Fetch Analysts
+            const analystsRes = await fetch('/api/routes/analysts', { headers });
+            if (analystsRes.ok) {
+                const analystsJson = await analystsRes.json();
+                if (analystsJson.success) setAnalysts(analystsJson.data);
+            }
+
+            // Fetch current responsibilities
+            const respRes = await fetch(`/api/routes/franchises/${franchise.id}/responsibilities`, { headers });
+            if (respRes.ok) {
+                const respJson = await respRes.json();
+                if (respJson.success && respJson.data && respJson.data.length > 0) {
+                    // Assuming the API returns a list and we care about the most recent/active one
+                    const current = respJson.data[0];
+                    setRespData({
+                        mainAnalystId: current.mainAnalystId || '',
+                        backupAnalystId: current.backupAnalystId || ''
+                    });
+                }
+            }
+        } catch (e) {
+            console.error("Failed to load responsibilities data", e);
+        } finally {
+            setIsLoadingResp(false);
+        }
+    };
+
+    const handleSaveResp = async () => {
+        if (!selectedFranchiseForResp || !respData.mainAnalystId) return;
+        setIsSavingResp(true);
+        try {
+            const token = getAuthToken();
+            const payload = {
+                mainAnalystId: Number(respData.mainAnalystId),
+                backupAnalystId: respData.backupAnalystId ? Number(respData.backupAnalystId) : undefined
+            };
+
+            const res = await fetch(`/api/routes/franchises/${selectedFranchiseForResp.id}/responsibilities`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+                setIsRespModalOpen(false);
+                alert("Responsáveis atualizados com sucesso!");
+                router.refresh();
+            } else {
+                alert("Falha ao salvar responsáveis.");
+            }
+        } catch (e) {
+            alert("Erro inesperado ao salvar.");
+        } finally {
+            setIsSavingResp(false);
+        }
+    };
+
     const sortedItems = useMemo(() => {
         if (!franchisesData?.data || !Array.isArray(franchisesData.data)) {
             return [];
@@ -197,6 +276,42 @@ export const TableFranchises = ({ franchisesData = defaultFranchises }: TablePro
         const end = start + itemsPerPage;
         return sortedItems.slice(start, end);
     }, [sortedItems, currentPage, itemsPerPage]);
+
+    const handleResViewModal = async (franchise: Franchise) => {
+        setSelectedFranchiseForResp(franchise);
+        setIsViewModalOpen(true);
+        setIsLoadingResp(true);
+        setRespData({ mainAnalystId: '', backupAnalystId: '' });
+        
+        try {
+            const token = getAuthToken();
+            const headers = { 'Authorization': `Bearer ${token}` };
+
+            // Fetch Analysts
+            const analystsRes = await fetch('/api/routes/analysts', { headers });
+            if (analystsRes.ok) {
+                const analystsJson = await analystsRes.json();
+                if (analystsJson.success) setAnalysts(analystsJson.data);
+            }
+
+            // Fetch current responsibilities
+            const respRes = await fetch(`/api/routes/franchises/${franchise.id}/responsibilities`, { headers });
+            if (respRes.ok) {
+                const respJson = await respRes.json();
+                if (respJson.success && respJson.data && respJson.data.length > 0) {
+                    const current = respJson.data[0]; 
+                    setRespData({
+                        mainAnalystId: current.mainAnalystId || '',
+                        backupAnalystId: current.backupAnalystId || ''
+                    });
+                }
+            }
+        } catch (e) {
+            console.error("Failed to load responsibilities data", e);
+        } finally {
+            setIsLoadingResp(false);
+        }
+    };
 
     return (
         <>
@@ -316,9 +431,11 @@ export const TableFranchises = ({ franchisesData = defaultFranchises }: TablePro
                                         </Table.Cell>
                                         <Table.Cell className="px-4">
                                             <div className="flex justify-end gap-0.5">
-                                                <ButtonUtility onClick={() => router.push(`/dashboard/franchises/${item.id}`)} size="xs" color="tertiary" tooltip="Visualizar Regras" icon={Eye} />
-                                                <ButtonUtility onClick={() => handleEditClick(item)} size="xs" color="tertiary" tooltip="Editar" icon={Edit01} />
-                                                <ButtonUtility onClick={() => handleDeleteClick(item)} size="xs" color="tertiary" tooltip="Excluir" icon={Trash01} />
+                                                <ButtonUtility onClick={() => router.push(`/dashboard/franchises/${item.id}`)} size="xs" color="tertiary" tooltip="Acessar Detalhes da Franquia" icon={ArrowRight} />
+                                                <ButtonUtility onClick={() => handleResViewModal(item)} size="xs" color="tertiary" tooltip="Visualizar Responsáveis" icon={InfoIcon} />
+                                                <ButtonUtility onClick={() => handleOpenRespModal(item)} size="xs" color="tertiary" tooltip="Adicionar/Editar Responsáveis" icon={PersonStandingIcon} />
+                                                <ButtonUtility onClick={() => handleEditClick(item)} size="xs" color="tertiary" tooltip="Editar Loja" icon={Edit01} />
+                                                <ButtonUtility onClick={() => handleDeleteClick(item)} size="xs" color="tertiary" tooltip="Excluir Loja" icon={Trash01} />
                                             </div>
                                         </Table.Cell>
                                     </>
@@ -417,6 +534,116 @@ export const TableFranchises = ({ franchisesData = defaultFranchises }: TablePro
                                 className="px-4 py-2 bg-brand-solid text-primary_on-brand rounded-lg hover:bg-brand-solid_hover shadow-sm text-sm font-medium transition-colors disabled:opacity-50"
                             >
                                 {isSavingNew ? "Criando..." : "Confirmar"}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal de Responsabilidades */}
+            {isRespModalOpen && selectedFranchiseForResp && (
+                <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+                    <div className="bg-primary p-6 rounded-xl shadow-xl border border-secondary max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
+                        <h3 className="text-lg font-semibold text-primary mb-2">Responsáveis pela Loja</h3>
+                        <p className="text-sm text-secondary mb-5 leading-relaxed">
+                            Defina os analistas encarregados pela franquia <strong>{selectedFranchiseForResp.name}</strong>.
+                        </p>
+
+                        {isLoadingResp ? (
+                            <div className="flex justify-center items-center py-8">
+                                <RefreshCw01 className="w-6 h-6 text-brand-solid animate-spin" />
+                            </div>
+                        ) : (
+                            <div className="flex flex-col gap-4 mb-6">
+                                <div>
+                                    <label className="block text-sm font-medium text-secondary mb-1">Analista Principal <span className="text-error-primary">*</span></label>
+                                    <select
+                                        value={respData.mainAnalystId}
+                                        onChange={e => setRespData(prev => ({ ...prev, mainAnalystId: e.target.value ? Number(e.target.value) : '' }))}
+                                        className="w-full border border-primary bg-primary px-3 py-2 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none transition-all shadow-sm"
+                                    >
+                                        <option value="" disabled>Selecione um analista...</option>
+                                        {analysts.map(a => (
+                                            <option key={a.id} value={a.id}>{a.name}</option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-secondary mb-1">Analista Backup (Opcional)</label>
+                                    <select
+                                        value={respData.backupAnalystId}
+                                        onChange={e => setRespData(prev => ({ ...prev, backupAnalystId: e.target.value ? Number(e.target.value) : '' }))}
+                                        className="w-full border border-primary bg-primary px-3 py-2 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none transition-all shadow-sm"
+                                    >
+                                        <option value="">Nenhum (Vazio)</option>
+                                        {analysts.map(a => (
+                                            <option key={a.id} value={a.id}>{a.name}</option>
+                                        ))}
+                                    </select>
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="flex justify-end gap-3 w-full">
+                            <button
+                                onClick={() => setIsRespModalOpen(false)}
+                                disabled={isSavingResp}
+                                className="px-4 py-2 border border-primary bg-primary text-secondary rounded-lg hover:bg-secondary text-sm font-medium transition-colors disabled:opacity-50"
+                            >
+                                Cancelar
+                            </button>
+                            <button
+                                onClick={handleSaveResp}
+                                disabled={isSavingResp || isLoadingResp || !respData.mainAnalystId}
+                                className="px-4 py-2 bg-brand-solid text-primary_on-brand rounded-lg hover:bg-brand-solid_hover shadow-sm text-sm font-medium transition-colors disabled:opacity-50"
+                            >
+                                {isSavingResp ? "Vinculando..." : "Salvar Responsáveis"}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal de View Responsabilidades */}
+            {isViewModalOpen && selectedFranchiseForResp && (
+                <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+                    <div className="bg-primary p-6 rounded-xl shadow-xl border border-secondary max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
+                        <h3 className="text-lg font-semibold text-primary mb-2">Quem cuida dessa Loja?</h3>
+                        <p className="text-sm text-secondary mb-5 leading-relaxed">
+                            Resumo dos analistas atrelados à franquia <strong>{selectedFranchiseForResp.name}</strong>.
+                        </p>
+
+                        {isLoadingResp ? (
+                            <div className="flex justify-center items-center py-8">
+                                <RefreshCw01 className="w-6 h-6 text-brand-solid animate-spin" />
+                            </div>
+                        ) : (
+                            <div className="flex flex-col gap-5 mb-6">
+                                <div className="bg-secondary p-3 rounded-md border border-secondary shadow-sm">
+                                    <label className="block text-xs font-semibold text-tertiary mb-1 uppercase tracking-wider">Analista Principal</label>
+                                    <p className="text-sm font-medium text-primary">
+                                        {respData.mainAnalystId 
+                                            ? analysts.find(a => a.id === respData.mainAnalystId)?.name || 'Analista desconhecido'
+                                            : <span className="text-error-primary italic font-normal">Não atribuído</span>}
+                                    </p>
+                                </div>
+                                <div className="bg-secondary p-3 rounded-md border border-secondary shadow-sm">
+                                    <label className="block text-xs font-semibold text-tertiary mb-1 uppercase tracking-wider">Analista Backup (Suporte)</label>
+                                    <p className="text-sm font-medium text-primary">
+                                        {respData.backupAnalystId 
+                                            ? analysts.find(a => a.id === respData.backupAnalystId)?.name || 'Analista desconhecido'
+                                            : <span className="text-tertiary italic font-normal">Nenhum backup designado</span>}
+                                    </p>
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="flex justify-end w-full">
+                            <button
+                                onClick={() => setIsViewModalOpen(false)}
+                                className="px-4 py-2 bg-brand-solid text-primary_on-brand rounded-lg hover:bg-brand-solid_hover shadow-sm text-sm font-medium transition-colors"
+                            >
+                                Fechar
                             </button>
                         </div>
                     </div>

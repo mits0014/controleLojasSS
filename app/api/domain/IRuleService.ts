@@ -1,11 +1,13 @@
-import { CreateRuleDTO, RuleResponseDTO } from '../dto/RuleDTO';
+import { FranchiseRuleDTO, CreateRuleDTO, RuleResponseDTO } from '../dto/RuleDTO';
 
 export interface IRuleService {
-  getFranchiseRules(franchiseId: number): Promise<RuleResponseDTO[]>;
-  createFranchiseRule(franchiseId: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
-  findAllRules(): Promise<RuleResponseDTO[]>;
-  findRuleByName(name: string): Promise<RuleResponseDTO[] | null>;
-  findRuleById(id: number): Promise<RuleResponseDTO | null>;
-  updateRule(id: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
-  deleteRule(id: number, authorId: number): Promise<RuleResponseDTO>;
+  getAllRules(): Promise<RuleResponseDTO[]>;
+  findById(id: number): Promise<RuleResponseDTO | null>;
+  getRuleByName(name: string): Promise<RuleResponseDTO[]>;
+  createRule(data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO>;
+  getFranchiseRules(franchiseId: number): Promise<FranchiseRuleDTO[]>;
+  activateFranchiseRule(franchiseId: number, ruleId: number): Promise<FranchiseRuleDTO>;
+  deactivateFranchiseRule(franchiseId: number, ruleId: number): Promise<void>;
+  updateRule(id: number, data: Partial<CreateRuleDTO>, authorId: number): Promise<RuleResponseDTO>;
+  deleteRule(id: number, authorId: number): Promise<void>;
 }

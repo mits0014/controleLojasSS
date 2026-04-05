@@ -39,6 +39,10 @@ export class CustomizationService implements ICustomizationService {
     return this.customizationRepository.activateForFranchise(franchiseId, customizationId);
   }
 
+  async deactivateFranchiseCustomization(franchiseId: number, customizationId: number): Promise<void> {
+    return this.customizationRepository.deactivateForFranchise(franchiseId, customizationId);
+  }
+
   async updateCustomization(id: number, data: Partial<CreateCustomizationDTO>, authorId: number): Promise<CustomizationResponseDTO> {
     if (data.name !== undefined && (!data.name || data.name.trim() === '')) {
       throw new ValidationError('Customization name cannot be empty');

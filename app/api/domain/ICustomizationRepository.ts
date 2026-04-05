@@ -10,6 +10,7 @@ export interface ICustomizationRepository {
   create(data: CreateCustomizationDTO, authorId: number): Promise<CustomizationResponseDTO>;
   findFranchiseCustomizations(franchiseId: number): Promise<FranchiseCustomizationDTO[]>;
   activateForFranchise(franchiseId: number, customizationId: number): Promise<FranchiseCustomizationDTO>;
+  deactivateForFranchise(franchiseId: number, customizationId: number): Promise<void>;
   update(id: number, data: Partial<CreateCustomizationDTO>, authorId: number): Promise<CustomizationResponseDTO>;
   delete(id: number, authorId: number): Promise<void>;
 }

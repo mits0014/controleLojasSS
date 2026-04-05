@@ -34,7 +34,7 @@ model Analyst {
   uploadedDocuments     Document[]         @relation("DocumentUploader")
   updatedFranchises     Franchise[]        @relation("FranchiseUpdater")
   updatedContacts       FranchiseContact[] @relation("ContactUpdater")
-  updatedRules          BusinessRule[]     @relation("RuleUpdater")
+  createdRules          BusinessRule[]     @relation("RuleAuthor")
   updatedDocuments      Document[]         @relation("DocumentUpdater")
   createdCustomizations Customization[]    @relation("CustomizationAuthor")
   createdIntegrations   Integration[]      @relation("IntegrationAuthor")
@@ -53,7 +53,7 @@ model Franchise {
 
   responsibilities FranchiseResponsibility[]
   contacts         FranchiseContact[]
-  rules            BusinessRule[]
+  rules            FranchiseRule[]
   customizations   FranchiseCustomization[]
   integrations     FranchiseIntegration[]
   notes            FranchiseNote[]
@@ -91,18 +91,31 @@ model FranchiseContact {
 }
 
 model BusinessRule {
-  id          Int      @id @default(autoincrement())
-  franchiseId Int
-  title       String
-  category    String?
-  content     String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  updatedById Int? // Adicionado
+  id        Int      @id @default(autoincrement())
+  title     String
+  category  String?
+  content   String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  authorId  Int
 
-  lastUpdatedBy Analyst?       @relation("RuleUpdater", fields: [updatedById], references: [id])
-  franchise     Franchise      @relation(fields: [franchiseId], references: [id])
+  author        Analyst         @relation("RuleAuthor", fields: [authorId], references: [id])
+  franchises    FranchiseRule[]
   documentLinks RuleDocument[]
+}
+
+model FranchiseRule {
+  id            Int       @id @default(autoincrement())
+  franchiseId   Int
+  ruleId        Int
+  active        Boolean   @default(true)
+  activatedAt   DateTime  @default(now())
+  deactivatedAt DateTime?
+  updatedAt     DateTime  @updatedAt
+
+  franchise Franchise    @relation(fields: [franchiseId], references: [id])
+  rule      BusinessRule @relation(fields: [ruleId], references: [id])
 }
 
 model RuleDocument {

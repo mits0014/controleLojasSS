@@ -278,6 +278,15 @@ async findById(id: number): Promise<CustomizationResponseDTO | null> {
     };
   }
 
+  async deactivateForFranchise(franchiseId: number, customizationId: number): Promise<void> {
+    await prisma.franchiseCustomization.deleteMany({
+      where: {
+        franchiseId,
+        customizationId,
+      }
+    });
+  }
+
    update(id: number, data: Partial<CreateCustomizationDTO>, authorId: number): Promise<CustomizationResponseDTO> {
      return prisma.customization.update({
       where: { id },

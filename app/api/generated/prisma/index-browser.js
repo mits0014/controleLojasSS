@@ -167,13 +167,23 @@ exports.Prisma.FranchiseContactScalarFieldEnum = {
 
 exports.Prisma.BusinessRuleScalarFieldEnum = {
   id: 'id',
-  franchiseId: 'franchiseId',
   title: 'title',
   category: 'category',
   content: 'content',
+  active: 'active',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  updatedById: 'updatedById'
+  authorId: 'authorId'
+};
+
+exports.Prisma.FranchiseRuleScalarFieldEnum = {
+  id: 'id',
+  franchiseId: 'franchiseId',
+  ruleId: 'ruleId',
+  active: 'active',
+  activatedAt: 'activatedAt',
+  deactivatedAt: 'deactivatedAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.RuleDocumentScalarFieldEnum = {
@@ -278,6 +288,7 @@ exports.Prisma.ModelName = {
   FranchiseResponsibility: 'FranchiseResponsibility',
   FranchiseContact: 'FranchiseContact',
   BusinessRule: 'BusinessRule',
+  FranchiseRule: 'FranchiseRule',
   RuleDocument: 'RuleDocument',
   Document: 'Document',
   Customization: 'Customization',

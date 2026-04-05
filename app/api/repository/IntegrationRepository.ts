@@ -30,7 +30,7 @@ export class IntegrationRepository implements IIntegrationRepository {
       authorId: record.authorId,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.documentLinks.map(link => ({
+      documentLinks: record.documentLinks.map(link => ({
         id: link.document.id,
         nameFile: link.document.nameFile,
         filePath: link.document.filePath
@@ -38,7 +38,7 @@ export class IntegrationRepository implements IIntegrationRepository {
     };
   }
 
- async findByName(name: string): Promise<IntegrationResponseDTO[]> {
+  async findByName(name: string): Promise<IntegrationResponseDTO[]> {
     // 1. Limpar e preparar os termos de busca
     const terms = name
       .trim()
@@ -79,7 +79,7 @@ export class IntegrationRepository implements IIntegrationRepository {
         jsonb_build_object('id', c."id", 'nameFile', c."nameFile", 'filePath', c."filePath")
       ) FILTER (WHERE c."id" IS NOT NULL), 
       '[]'::jsonb
-    ) as "integrationDocuments"
+    ) as "documentLinks"
   FROM SearchedIntegrations sc
   LEFT JOIN "IntegrationDocument" b ON sc."id" = b."integrationId"
   LEFT JOIN "Document" c ON b."documentId" = c."id"
@@ -102,7 +102,7 @@ export class IntegrationRepository implements IIntegrationRepository {
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
       active: doc.active,
-      integrationDocuments: doc.integrationDocuments,
+      documentLinks: doc.documentLinks,
     }));
   }
 
@@ -131,7 +131,7 @@ export class IntegrationRepository implements IIntegrationRepository {
       authorId: record.authorId,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.documentLinks.map(link => ({
+      documentLinks: record.documentLinks.map(link => ({
         id: link.document.id,
         nameFile: link.document.nameFile,
         filePath: link.document.filePath
@@ -174,7 +174,7 @@ export class IntegrationRepository implements IIntegrationRepository {
       authorId: record.authorId,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.documentLinks.map(link => ({
+      documentLinks: record.documentLinks.map(link => ({
         id: link.document.id,
         nameFile: link.document.nameFile,
         filePath: link.document.filePath
@@ -185,14 +185,19 @@ export class IntegrationRepository implements IIntegrationRepository {
   async findFranchiseIntegrations(franchiseId: number): Promise<FranchiseIntegrationDTO[]> {
     const records = await prisma.franchiseIntegration.findMany({
       where: { franchiseId, active: true },
-      include: {
+      select: {
+        id: true,
+        integrationId: true,
+        active: true,
+        activatedAt: true,
+        deactivatedAt: true,
+        updatedAt: true,
+        franchiseId: true,
         integration: {
           select: {
-            name: true
-          },
-          include: {
+            name: true,
             documentLinks: {
-              include: {
+              select: {
                 document: {
                   select: {
                     id: true,
@@ -204,8 +209,12 @@ export class IntegrationRepository implements IIntegrationRepository {
             }
           }
         },
-        franchise: { select: { name: true } },
-      },
+        franchise: {
+          select: {
+            name: true
+          }
+        }
+      }
     });
 
     return records.map(record => ({
@@ -218,7 +227,7 @@ export class IntegrationRepository implements IIntegrationRepository {
       activatedAt: record.activatedAt,
       deactivatedAt: record.deactivatedAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.integration.documentLinks.map(link => ({
+      documentLinks: record.integration.documentLinks.map(link => ({
         id: link.document.id,
         nameFile: link.document.nameFile,
         filePath: link.document.filePath
@@ -253,7 +262,7 @@ export class IntegrationRepository implements IIntegrationRepository {
         }
       }
     })
-    
+
     return {
       id: record.id,
       name: record.name,
@@ -261,7 +270,7 @@ export class IntegrationRepository implements IIntegrationRepository {
       authorId: record.authorId,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      integrationDocuments: record.documentLinks.map(link => ({
+      documentLinks: record.documentLinks.map(link => ({
         id: link.document.id,
         nameFile: link.document.nameFile,
         filePath: link.document.filePath
@@ -279,16 +288,21 @@ export class IntegrationRepository implements IIntegrationRepository {
     const record = await prisma.franchiseIntegration.create({
       data: {
         franchiseId,
-        integrationId,
+        integrationId: parseInt(integrationId.toString()),
       },
-      include: {
+      select: {
+        id: true,
+        integrationId: true,
+        active: true,
+        activatedAt: true,
+        deactivatedAt: true,
+        updatedAt: true,
+        franchiseId: true,
         integration: {
           select: {
-            name: true
-          },
-          include: {
+            name: true,
             documentLinks: {
-              include: {
+              select: {
                 document: {
                   select: {
                     id: true,
@@ -300,8 +314,12 @@ export class IntegrationRepository implements IIntegrationRepository {
             }
           }
         },
-        franchise: { select: { name: true } },
-      },
+        franchise: {
+          select: {
+            name: true
+          }
+        }
+      }
     });
 
     return {
@@ -320,5 +338,14 @@ export class IntegrationRepository implements IIntegrationRepository {
         filePath: link.document.filePath
       })),
     };
+  }
+
+  async deactivateForFranchise(franchiseId: number, integrationId: number): Promise<void> {
+    await prisma.franchiseIntegration.deleteMany({
+      where: {
+        franchiseId,
+        integrationId,
+      }
+    });
   }
 }

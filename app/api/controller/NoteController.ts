@@ -41,4 +41,27 @@ export class NoteController {
       return this.handleApiError(error, `POST /api/franchises/${params.id}/notes`);
     }
   }
+
+  async updateNote(request: NextRequest, { params }: { params: { id: string, noteId: string } }) {
+    try {
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
+      const body = await request.json();
+      
+      const updatedNote = await this.noteService.updateNote(parseInt(params.noteId, 10), authorId, body);
+      return NextResponse.json({ success: true, data: updatedNote });
+    } catch (error) {
+      return this.handleApiError(error, `PUT /api/franchises/${params.id}/notes/${params.noteId}`);
+    }
+  }
+
+  async deleteNote(request: NextRequest, { params }: { params: { id: string, noteId: string } }) {
+    try {
+      const authorId = parseInt(request.headers.get('x-user-id') || '1', 10);
+      
+      await this.noteService.deleteNote(parseInt(params.noteId, 10), authorId);
+      return NextResponse.json({ success: true });
+    } catch (error) {
+      return this.handleApiError(error, `DELETE /api/franchises/${params.id}/notes/${params.noteId}`);
+    }
+  }
 }

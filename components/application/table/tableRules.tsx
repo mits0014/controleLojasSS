@@ -19,7 +19,8 @@ export interface Rule {
     title: string;
     category: string | null;
     content: string | null;
-        createdAt: string;
+    active: boolean;
+    createdAt: string;
     updatedAt: string;
     documentLinks?: DocumentBadgeFile[];
 }
@@ -36,12 +37,18 @@ const defaultRules: RulesApiResponse = {
 
 interface TableProps {
     rulesData?: RulesApiResponse;
+    franchiseId?: number | null;
 }
 
-export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
+export const TableRules = ({ rulesData = defaultRules, franchiseId }: TableProps) => {
     const router = useRouter();
     const itemsPerPage = 10;
     const [currentPage, setCurrentPage] = useState(1);
+
+    const [filterFranchiseId, setFilterFranchiseId] = useState<string>('all');
+    const [searchTerm, setSearchTerm] = useState('');
+    const [localData, setLocalData] = useState<Rule[]>(rulesData?.data || []);
+    const [refreshTrigger, setRefreshTrigger] = useState(0);
 
     const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
         column: "title",
@@ -50,8 +57,9 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
 
     // Edit UI States
     const [editingId, setEditingId] = useState<number | null>(null);
-    const [editData, setEditData] = useState<{ title: string, category: string, content: string, documentIds: number[] }>({ title: '', category: '', content: '', documentIds: [] });
+    const [editData, setEditData] = useState<{ title: string, category: string, content: string, active: boolean, documentIds: number[] }>({ title: '', category: '', content: '', active: true, documentIds: [] });
     const [isSaving, setIsSaving] = useState(false);
+    const [isUnlinking, setIsUnlinking] = useState(false);
 
     // Delete UI States
     const [deletingId, setDeletingId] = useState<number | null>(null);
@@ -64,18 +72,64 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
     const [franchises, setFranchises] = useState<{ id: number; name: string }[]>([]);
     const [selectedFranchiseId, setSelectedFranchiseId] = useState<number | null>(null);
 
-    // Fetch franchises para o Modal de Ligar
+    // Fetch franchises para o Modal de Ligar e para o Filtro
     useEffect(() => {
-        if (isLinkModalOpen) {
+        const token = getAuthToken();
+        fetch('/api/routes/franchises', { headers: { Authorization: `Bearer ${token}` } })
+            .then(r => r.json())
+            .then(res => {
+                if (res.success && res.data) setFranchises(res.data);
+            })
+            .catch(e => console.error("Falha ao buscar franquias", e));
+    }, []);
+
+    // Effect para atualizar os dados baseados no filtro de Franquia
+    useEffect(() => {
+        const fetchFilters = async () => {
             const token = getAuthToken();
-            fetch('/api/routes/franchises', { headers: { Authorization: `Bearer ${token}` }})
-                .then(r => r.json())
-                .then(res => {
-                    if (res.success && res.data) setFranchises(res.data);
-                })
-                .catch(e => console.error("Falha ao buscar franquias", e));
-        }
-    }, [isLinkModalOpen]);
+            const headers = { Authorization: `Bearer ${token}` };
+
+            if (franchiseId) {
+                setFilterFranchiseId(franchiseId.toString());
+                const res = await fetch(`/api/routes/franchises/${franchiseId}/rules`, { headers });
+                const json = await res.json();
+                if (json.success) {
+                    const mapped = json.data.map((r: any) => ({
+                        id: r.ruleId,
+                        title: r.ruleTitle,
+                        category: null,
+                        content: null,
+                        active: r.active,
+                        createdAt: r.activatedAt,
+                        updatedAt: r.updatedAt,
+                        documentLinks: r.ruleDocuments,
+                    }));
+                    setLocalData(mapped);
+                }
+            } else if (filterFranchiseId === 'all') {
+                const res = await fetch('/api/routes/rules', { headers });
+                const json = await res.json();
+                if (json.success) setLocalData(json.data);
+            } else {
+                const res = await fetch(`/api/routes/franchises/${filterFranchiseId}/rules`, { headers });
+                const json = await res.json();
+                if (json.success) {
+                    const mapped = json.data.map((r: any) => ({
+                        id: r.ruleId,
+                        title: r.ruleTitle,
+                        category: null,
+                        content: null,
+                        active: r.active,
+                        createdAt: r.activatedAt,
+                        updatedAt: r.updatedAt,
+                        documentLinks: r.ruleDocuments,
+                    }));
+                    setLocalData(mapped);
+                }
+            }
+        };
+        fetchFilters();
+    }, [filterFranchiseId, franchiseId, refreshTrigger]);
 
     const handleLinkToFranchise = async () => {
         if (!selectedFranchiseId) return;
@@ -83,7 +137,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
         try {
             const token = getAuthToken();
             const keysArray = selectedKeys === "all" ? rulesData.data.map(d => d.id) : Array.from(selectedKeys as Set<number>);
-            
+
             for (const custId of keysArray) {
                 await fetch(`/api/routes/franchises/${selectedFranchiseId}/rules`, {
                     method: 'POST',
@@ -95,6 +149,8 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
             setSelectedKeys(new Set());
             setSelectedFranchiseId(null);
             alert('Regras vinculadas com sucesso!');
+            setRefreshTrigger(prev => prev + 1);
+            router.refresh();
         } catch (e) {
             console.error(e);
             alert('Erro ao vincular regras.');
@@ -103,9 +159,36 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
         }
     };
 
+    const handleUnlinkFromFranchise = async () => {
+        if (!franchiseId) return;
+        if (!confirm('Tem certeza que deseja desvincular as regras selecionadas desta franquia?')) return;
+        setIsUnlinking(true);
+        try {
+            const token = getAuthToken();
+            const keysArray = selectedKeys === "all" ? rulesData.data.map(d => d.id) : Array.from(selectedKeys as Set<number>);
+
+            for (const custId of keysArray) {
+                await fetch(`/api/routes/franchises/${franchiseId}/rules`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                    body: JSON.stringify({ ruleId: custId })
+                });
+            }
+            setSelectedKeys(new Set());
+            alert('Regras desvinculadas com sucesso!');
+            setRefreshTrigger(prev => prev + 1);
+            router.refresh();
+        } catch (e) {
+            console.error(e);
+            alert('Erro ao desvincular regras.');
+        } finally {
+            setIsUnlinking(false);
+        }
+    };
+
     // Create UI States
     const [isCreating, setIsCreating] = useState(false);
-    const [createData, setCreateData] = useState<{title?: string, category?: string, content?: string, documentIds?: number[]}>({ title: '', category: '', content: '', documentIds: [] });
+    const [createData, setCreateData] = useState<{ title?: string, category?: string, content?: string, documentIds?: number[] }>({ title: '', category: '', content: '', documentIds: [] });
     const [isSavingNew, setIsSavingNew] = useState(false);
 
     // Auth Token Extractor (Client Side)
@@ -116,6 +199,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
 
     // Actions
     const handleRefresh = () => {
+        setRefreshTrigger(prev => prev + 1);
         router.refresh();
     };
 
@@ -134,6 +218,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
             if (res.ok) {
                 setIsCreating(false);
                 setCreateData({ title: '', category: '', content: '', documentIds: [] });
+                setRefreshTrigger(prev => prev + 1);
                 router.refresh();
             } else {
                 alert('Falha ao criar regra. Verifique suas permissões.');
@@ -148,7 +233,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
     const handleEditClick = (item: Rule) => {
         setEditingId(item.id);
         const existingDocs = item.documentLinks ? item.documentLinks.map(d => d.id) : [];
-        setEditData({ title: item.title, category: item.category || '', content: item.content || '', documentIds: existingDocs });
+        setEditData({ title: item.title, category: item.category || '', content: item.content || '', active: item.active, documentIds: existingDocs });
     };
 
     const handleCancelEdit = () => {
@@ -169,6 +254,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
             });
             if (res.ok) {
                 setEditingId(null);
+                setRefreshTrigger(prev => prev + 1);
                 router.refresh();
             } else {
                 alert('Falha ao atualizar a regra.');
@@ -186,7 +272,8 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
     };
 
     const handleConfirmDelete = async (id: number, expectedName: string) => {
-        if (deleteConfirmName !== expectedName) {
+        const normalize = (str: string) => str.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (normalize(deleteConfirmName) !== normalize(expectedName)) {
             alert("O nome digitado não confere com o original.");
             return;
         }
@@ -202,6 +289,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
             });
             if (res.ok) {
                 setDeletingId(null);
+                setRefreshTrigger(prev => prev + 1);
                 router.refresh();
             } else {
                 alert('Falha ao excluir a regra. Verifique dependências.');
@@ -214,11 +302,13 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
     };
 
     const sortedItems = useMemo(() => {
-        if (!rulesData?.data || !Array.isArray(rulesData.data)) {
-            return [];
+        let filtered = [...localData];
+
+        if (searchTerm) {
+            filtered = filtered.filter(a => a.title.toLowerCase().includes(searchTerm.toLowerCase()));
         }
 
-        return [...rulesData.data].sort((a, b) => {
+        return filtered.sort((a, b) => {
             const first = a[sortDescriptor.column as keyof typeof a];
             const second = b[sortDescriptor.column as keyof typeof b];
 
@@ -235,7 +325,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
             }
             return 0;
         });
-    }, [rulesData.data, sortDescriptor]);
+    }, [localData, sortDescriptor, searchTerm]);
 
     const totalPages = Math.ceil(sortedItems.length / itemsPerPage) || 1;
 
@@ -253,12 +343,38 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                     badge={`${sortedItems.length} registros`}
                     contentTrailing={
                         <div className="flex items-center gap-3 absolute top-5 right-4 md:right-6">
-                            <div className="flex flex-col md:flex-row gap-3">
+                            <input
+                                type="text"
+                                placeholder="Procurar regra..."
+                                value={searchTerm}
+                                onChange={e => setSearchTerm(e.target.value)}
+                                className="hidden md:block w-48 border border-primary bg-primary px-3 py-1.5 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none shadow-sm"
+                            />
+                            {!franchiseId && (
+                                <select
+                                    value={filterFranchiseId}
+                                    onChange={e => setFilterFranchiseId(e.target.value)}
+                                    className="hidden xl:block border border-primary bg-primary px-3 py-1.5 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none shadow-sm cursor-pointer"
+                                >
+                                    <option value="all">Todas as Loja</option>
+                                    {franchises.map(f => (
+                                        <option key={f.id} value={f.id}>{f.name}</option>
+                                    ))}
+                                </select>
+                            )}
+                            <div className="flex flex-col md:flex-row gap-3 ml-2">
                                 {((selectedKeys !== "all" && selectedKeys.size > 0) || selectedKeys === "all") && (
-                                    <Button onClick={() => setIsLinkModalOpen(true)} size="sm" color="secondary" className="w-full md:w-auto border-brand-solid text-brand-solid hover:bg-brand-super_light transition-colors">
-                                        <Link className="w-4 h-4 mr-2" />
-                                        Vincular ({selectedKeys === "all" ? rulesData.data.length : selectedKeys.size})
-                                    </Button>
+                                    franchiseId ? (
+                                        <Button onClick={handleUnlinkFromFranchise} disabled={isUnlinking} size="sm" color="secondary" className="w-full md:w-auto border-error-primary text-error-primary hover:bg-error-secondary transition-colors">
+                                            <Trash01 className="w-4 h-4 mr-2" />
+                                            {isUnlinking ? "Desvinculando..." : `Desvincular (${selectedKeys === "all" ? rulesData.data.length : selectedKeys.size})`}
+                                        </Button>
+                                    ) : (
+                                        <Button onClick={() => setIsLinkModalOpen(true)} size="sm" color="secondary" className="w-full md:w-auto border-brand-solid text-brand-solid hover:bg-brand-super_light transition-colors">
+                                            <Link className="w-4 h-4 mr-2" />
+                                            Vincular ({selectedKeys === "all" ? rulesData.data.length : selectedKeys.size})
+                                        </Button>
+                                    )
                                 )}
                                 <Button
                                     onClick={() => setIsCreating(true)}
@@ -266,7 +382,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                                     color="primary"
                                     iconLeading={Plus}
                                 >
-                                    Adicionar Customização
+                                    Adicionar Regra De Negócio
                                 </Button>
                             </div>
                             <ButtonUtility
@@ -281,12 +397,12 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                     }
                 />
                 <div className="overflow-x-auto">
-                    <Table 
-                        aria-label="Rules" 
-                        selectionMode="multiple" 
+                    <Table
+                        aria-label="Rules"
+                        selectionMode="multiple"
                         selectedKeys={selectedKeys}
                         onSelectionChange={setSelectedKeys}
-                        sortDescriptor={sortDescriptor} 
+                        sortDescriptor={sortDescriptor}
                         onSortChange={setSortDescriptor}
                     >
                         <Table.Header className="bg-primary hover:bg-transparent">
@@ -295,7 +411,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                             <Table.Head id="documents" label="Documentos" />
                             <Table.Head id="category" label="Categoria" />
                             <Table.Head id="content" label="Conteúdo" allowsSorting />
-                            
+
                             <Table.Head id="createdAt" label="Criação" allowsSorting className="md:hidden xl:table-cell" />
                             <Table.Head id="actions" />
                         </Table.Header>
@@ -312,8 +428,8 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                                                 <input
                                                     className="w-full border border-primary bg-primary px-2 py-1.5 text-sm rounded-md focus:ring-1 focus:ring-brand-solid outline-none text-primary"
                                                     value={editData.title}
-                                                    onChange={e => setEditData({ ...editData, name: e.target.value })}
-                                                    placeholder="Nome da Customização"
+                                                    onChange={e => setEditData({ ...editData, title: e.target.value })}
+                                                    placeholder="Nome da Regra"
                                                 />
                                             </Table.Cell>
                                             <Table.Cell>
@@ -323,7 +439,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                                                 <input
                                                     className="w-full border border-primary bg-primary px-2 py-1.5 text-sm rounded-md focus:ring-1 focus:ring-brand-solid outline-none text-primary"
                                                     value={editData.content}
-                                                    onChange={e => setEditData({ ...editData, description: e.target.value })}
+                                                    onChange={e => setEditData({ ...editData, content: e.target.value })}
                                                     placeholder="Descrição rápida"
                                                 />
                                             </Table.Cell>
@@ -409,7 +525,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                     <div className="bg-primary p-6 rounded-xl shadow-xl border border-secondary max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
                         <h3 className="text-lg font-semibold text-primary mb-2">Confirmar Exclusão</h3>
                         <p className="text-sm text-secondary mb-5 leading-relaxed">
-                            Para excluir, digite o nome exato <strong>{rulesData.data.find(a => a.id === deletingId)?.name}</strong> abaixo:
+                            Para excluir, digite o nome exato <strong>{localData.find(a => a.id === deletingId)?.title}</strong> abaixo:
                         </p>
                         <input
                             autoFocus
@@ -428,8 +544,8 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                                 Cancelar
                             </button>
                             <button
-                                onClick={() => handleConfirmDelete(deletingId, rulesData.data.find(a => a.id === deletingId)?.name || "")}
-                                disabled={isDeleting || deleteConfirmName !== rulesData.data.find(a => a.id === deletingId)?.name}
+                                onClick={() => handleConfirmDelete(deletingId, localData.find(a => a.id === deletingId)?.title || "")}
+                                disabled={isDeleting || deleteConfirmName.trim().toLowerCase().replace(/\s+/g, ' ') !== (localData.find(a => a.id === deletingId)?.title || "").trim().toLowerCase().replace(/\s+/g, ' ')}
                                 className="px-4 py-2 bg-error-primary text-white rounded-lg hover:bg-error-primary_hover shadow-sm text-sm font-medium transition-colors disabled:opacity-50"
                             >
                                 {isDeleting ? "Excluindo..." : "Confirmar"}
@@ -443,7 +559,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
             {isCreating && (
                 <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
                     <div className="bg-primary p-6 rounded-xl shadow-xl border border-secondary max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
-                        <h3 className="text-lg font-semibold text-primary mb-5">Adicionar Customização</h3>
+                        <h3 className="text-lg font-semibold text-primary mb-5">Adicionar Regra de Negócio</h3>
 
                         <div className="flex flex-col gap-4 mb-6">
                             <div>
@@ -452,7 +568,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                                     autoFocus
                                     type="text"
                                     value={createData.title}
-                                    onChange={e => setCreateData(prev => ({ ...prev, name: e.target.value }))}
+                                    onChange={e => setCreateData(prev => ({ ...prev, title: e.target.value }))}
                                     className="w-full border border-primary bg-primary px-3 py-2 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none transition-all shadow-sm"
                                     placeholder="Nome curto e descritivo"
                                 />
@@ -461,7 +577,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                                 <label className="block text-sm font-medium text-secondary mb-1">Descrição</label>
                                 <textarea
                                     value={createData.content}
-                                    onChange={e => setCreateData(prev => ({ ...prev, description: e.target.value }))}
+                                    onChange={e => setCreateData(prev => ({ ...prev, content: e.target.value }))}
                                     className="w-full border border-primary bg-primary px-3 py-2 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none transition-all shadow-sm resize-none"
                                     placeholder="Descrição funcional desta regra genérica..."
                                     rows={3}
@@ -469,9 +585,9 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                             </div>
 
                             <div className="mt-2">
-                                <DocumentPicker 
-                                  selectedIds={createData.documentIds || []} 
-                                  onChange={ids => setCreateData(prev => ({...prev, documentIds: ids}))}
+                                <DocumentPicker
+                                    selectedIds={createData.documentIds || []}
+                                    onChange={ids => setCreateData(prev => ({ ...prev, documentIds: ids }))}
                                 />
                             </div>
                         </div>
@@ -507,7 +623,7 @@ export const TableRules = ({ rulesData = defaultRules }: TableProps) => {
                         <div className="flex flex-col gap-4 mb-6">
                             <div>
                                 <label className="block text-xs font-medium text-secondary mb-1">Franquia Destino</label>
-                                <select 
+                                <select
                                     className="w-full border border-primary bg-primary px-3 py-2 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none transition-all shadow-sm"
                                     value={selectedFranchiseId || ''}
                                     onChange={e => setSelectedFranchiseId(parseInt(e.target.value, 10))}

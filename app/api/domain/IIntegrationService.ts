@@ -1,5 +1,4 @@
-import { CreateIntegrationDTO, IntegrationResponseDTO } from '../dto/IntegrationDTO';
-import { FranchiseIntegrationDTO } from './IIntegrationRepository';
+import { CreateIntegrationDTO, IntegrationResponseDTO, FranchiseIntegrationDTO } from '../dto/IntegrationDTO';
 
 export interface IIntegrationService {
   getAllIntegrations(): Promise<IntegrationResponseDTO[]>;
@@ -10,4 +9,5 @@ export interface IIntegrationService {
   deleteIntegration(id: number): Promise<void>;
   getFranchiseIntegrations(franchiseId: number): Promise<FranchiseIntegrationDTO[]>;
   activateFranchiseIntegration(franchiseId: number, integrationId: number): Promise<FranchiseIntegrationDTO>;
+  deactivateFranchiseIntegration(franchiseId: number, integrationId: number): Promise<void>;
 }

@@ -39,6 +39,11 @@ export type FranchiseContact = $Result.DefaultSelection<Prisma.$FranchiseContact
  */
 export type BusinessRule = $Result.DefaultSelection<Prisma.$BusinessRulePayload>
 /**
+ * Model FranchiseRule
+ * 
+ */
+export type FranchiseRule = $Result.DefaultSelection<Prisma.$FranchiseRulePayload>
+/**
  * Model RuleDocument
  * 
  */
@@ -271,6 +276,16 @@ export class PrismaClient<
     * ```
     */
   get businessRule(): Prisma.BusinessRuleDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.franchiseRule`: Exposes CRUD operations for the **FranchiseRule** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FranchiseRules
+    * const franchiseRules = await prisma.franchiseRule.findMany()
+    * ```
+    */
+  get franchiseRule(): Prisma.FranchiseRuleDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.ruleDocument`: Exposes CRUD operations for the **RuleDocument** model.
@@ -800,6 +815,7 @@ export namespace Prisma {
     FranchiseResponsibility: 'FranchiseResponsibility',
     FranchiseContact: 'FranchiseContact',
     BusinessRule: 'BusinessRule',
+    FranchiseRule: 'FranchiseRule',
     RuleDocument: 'RuleDocument',
     Document: 'Document',
     Customization: 'Customization',
@@ -824,7 +840,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "analyst" | "franchise" | "franchiseResponsibility" | "franchiseContact" | "businessRule" | "ruleDocument" | "document" | "customization" | "customizationDocument" | "franchiseCustomization" | "integration" | "integrationDocument" | "franchiseIntegration" | "franchiseNote"
+      modelProps: "analyst" | "franchise" | "franchiseResponsibility" | "franchiseContact" | "businessRule" | "franchiseRule" | "ruleDocument" | "document" | "customization" | "customizationDocument" | "franchiseCustomization" | "integration" | "integrationDocument" | "franchiseIntegration" | "franchiseNote"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1195,6 +1211,80 @@ export namespace Prisma {
           count: {
             args: Prisma.BusinessRuleCountArgs<ExtArgs>
             result: $Utils.Optional<BusinessRuleCountAggregateOutputType> | number
+          }
+        }
+      }
+      FranchiseRule: {
+        payload: Prisma.$FranchiseRulePayload<ExtArgs>
+        fields: Prisma.FranchiseRuleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FranchiseRuleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FranchiseRuleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload>
+          }
+          findFirst: {
+            args: Prisma.FranchiseRuleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FranchiseRuleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload>
+          }
+          findMany: {
+            args: Prisma.FranchiseRuleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload>[]
+          }
+          create: {
+            args: Prisma.FranchiseRuleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload>
+          }
+          createMany: {
+            args: Prisma.FranchiseRuleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FranchiseRuleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload>[]
+          }
+          delete: {
+            args: Prisma.FranchiseRuleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload>
+          }
+          update: {
+            args: Prisma.FranchiseRuleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload>
+          }
+          deleteMany: {
+            args: Prisma.FranchiseRuleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FranchiseRuleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FranchiseRuleUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload>[]
+          }
+          upsert: {
+            args: Prisma.FranchiseRuleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FranchiseRulePayload>
+          }
+          aggregate: {
+            args: Prisma.FranchiseRuleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFranchiseRule>
+          }
+          groupBy: {
+            args: Prisma.FranchiseRuleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FranchiseRuleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FranchiseRuleCountArgs<ExtArgs>
+            result: $Utils.Optional<FranchiseRuleCountAggregateOutputType> | number
           }
         }
       }
@@ -1977,6 +2067,7 @@ export namespace Prisma {
     franchiseResponsibility?: FranchiseResponsibilityOmit
     franchiseContact?: FranchiseContactOmit
     businessRule?: BusinessRuleOmit
+    franchiseRule?: FranchiseRuleOmit
     ruleDocument?: RuleDocumentOmit
     document?: DocumentOmit
     customization?: CustomizationOmit
@@ -2072,7 +2163,7 @@ export namespace Prisma {
     uploadedDocuments: number
     updatedFranchises: number
     updatedContacts: number
-    updatedRules: number
+    createdRules: number
     updatedDocuments: number
     createdCustomizations: number
     createdIntegrations: number
@@ -2085,7 +2176,7 @@ export namespace Prisma {
     uploadedDocuments?: boolean | AnalystCountOutputTypeCountUploadedDocumentsArgs
     updatedFranchises?: boolean | AnalystCountOutputTypeCountUpdatedFranchisesArgs
     updatedContacts?: boolean | AnalystCountOutputTypeCountUpdatedContactsArgs
-    updatedRules?: boolean | AnalystCountOutputTypeCountUpdatedRulesArgs
+    createdRules?: boolean | AnalystCountOutputTypeCountCreatedRulesArgs
     updatedDocuments?: boolean | AnalystCountOutputTypeCountUpdatedDocumentsArgs
     createdCustomizations?: boolean | AnalystCountOutputTypeCountCreatedCustomizationsArgs
     createdIntegrations?: boolean | AnalystCountOutputTypeCountCreatedIntegrationsArgs
@@ -2147,7 +2238,7 @@ export namespace Prisma {
   /**
    * AnalystCountOutputType without action
    */
-  export type AnalystCountOutputTypeCountUpdatedRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AnalystCountOutputTypeCountCreatedRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BusinessRuleWhereInput
   }
 
@@ -2224,7 +2315,7 @@ export namespace Prisma {
    * FranchiseCountOutputType without action
    */
   export type FranchiseCountOutputTypeCountRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: BusinessRuleWhereInput
+    where?: FranchiseRuleWhereInput
   }
 
   /**
@@ -2254,10 +2345,12 @@ export namespace Prisma {
    */
 
   export type BusinessRuleCountOutputType = {
+    franchises: number
     documentLinks: number
   }
 
   export type BusinessRuleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    franchises?: boolean | BusinessRuleCountOutputTypeCountFranchisesArgs
     documentLinks?: boolean | BusinessRuleCountOutputTypeCountDocumentLinksArgs
   }
 
@@ -2270,6 +2363,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the BusinessRuleCountOutputType
      */
     select?: BusinessRuleCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * BusinessRuleCountOutputType without action
+   */
+  export type BusinessRuleCountOutputTypeCountFranchisesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FranchiseRuleWhereInput
   }
 
   /**
@@ -2641,7 +2741,7 @@ export namespace Prisma {
     uploadedDocuments?: boolean | Analyst$uploadedDocumentsArgs<ExtArgs>
     updatedFranchises?: boolean | Analyst$updatedFranchisesArgs<ExtArgs>
     updatedContacts?: boolean | Analyst$updatedContactsArgs<ExtArgs>
-    updatedRules?: boolean | Analyst$updatedRulesArgs<ExtArgs>
+    createdRules?: boolean | Analyst$createdRulesArgs<ExtArgs>
     updatedDocuments?: boolean | Analyst$updatedDocumentsArgs<ExtArgs>
     createdCustomizations?: boolean | Analyst$createdCustomizationsArgs<ExtArgs>
     createdIntegrations?: boolean | Analyst$createdIntegrationsArgs<ExtArgs>
@@ -2689,7 +2789,7 @@ export namespace Prisma {
     uploadedDocuments?: boolean | Analyst$uploadedDocumentsArgs<ExtArgs>
     updatedFranchises?: boolean | Analyst$updatedFranchisesArgs<ExtArgs>
     updatedContacts?: boolean | Analyst$updatedContactsArgs<ExtArgs>
-    updatedRules?: boolean | Analyst$updatedRulesArgs<ExtArgs>
+    createdRules?: boolean | Analyst$createdRulesArgs<ExtArgs>
     updatedDocuments?: boolean | Analyst$updatedDocumentsArgs<ExtArgs>
     createdCustomizations?: boolean | Analyst$createdCustomizationsArgs<ExtArgs>
     createdIntegrations?: boolean | Analyst$createdIntegrationsArgs<ExtArgs>
@@ -2707,7 +2807,7 @@ export namespace Prisma {
       uploadedDocuments: Prisma.$DocumentPayload<ExtArgs>[]
       updatedFranchises: Prisma.$FranchisePayload<ExtArgs>[]
       updatedContacts: Prisma.$FranchiseContactPayload<ExtArgs>[]
-      updatedRules: Prisma.$BusinessRulePayload<ExtArgs>[]
+      createdRules: Prisma.$BusinessRulePayload<ExtArgs>[]
       updatedDocuments: Prisma.$DocumentPayload<ExtArgs>[]
       createdCustomizations: Prisma.$CustomizationPayload<ExtArgs>[]
       createdIntegrations: Prisma.$IntegrationPayload<ExtArgs>[]
@@ -3121,7 +3221,7 @@ export namespace Prisma {
     uploadedDocuments<T extends Analyst$uploadedDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$uploadedDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     updatedFranchises<T extends Analyst$updatedFranchisesArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$updatedFranchisesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     updatedContacts<T extends Analyst$updatedContactsArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$updatedContactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    updatedRules<T extends Analyst$updatedRulesArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$updatedRulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    createdRules<T extends Analyst$createdRulesArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$createdRulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     updatedDocuments<T extends Analyst$updatedDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$updatedDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     createdCustomizations<T extends Analyst$createdCustomizationsArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$createdCustomizationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     createdIntegrations<T extends Analyst$createdIntegrationsArgs<ExtArgs> = {}>(args?: Subset<T, Analyst$createdIntegrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3699,9 +3799,9 @@ export namespace Prisma {
   }
 
   /**
-   * Analyst.updatedRules
+   * Analyst.createdRules
    */
-  export type Analyst$updatedRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Analyst$createdRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the BusinessRule
      */
@@ -4097,7 +4197,7 @@ export namespace Prisma {
       lastUpdatedBy: Prisma.$AnalystPayload<ExtArgs> | null
       responsibilities: Prisma.$FranchiseResponsibilityPayload<ExtArgs>[]
       contacts: Prisma.$FranchiseContactPayload<ExtArgs>[]
-      rules: Prisma.$BusinessRulePayload<ExtArgs>[]
+      rules: Prisma.$FranchiseRulePayload<ExtArgs>[]
       customizations: Prisma.$FranchiseCustomizationPayload<ExtArgs>[]
       integrations: Prisma.$FranchiseIntegrationPayload<ExtArgs>[]
       notes: Prisma.$FranchiseNotePayload<ExtArgs>[]
@@ -4507,7 +4607,7 @@ export namespace Prisma {
     lastUpdatedBy<T extends Franchise$lastUpdatedByArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$lastUpdatedByArgs<ExtArgs>>): Prisma__AnalystClient<$Result.GetResult<Prisma.$AnalystPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     responsibilities<T extends Franchise$responsibilitiesArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$responsibilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseResponsibilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contacts<T extends Franchise$contactsArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$contactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    rules<T extends Franchise$rulesArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$rulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    rules<T extends Franchise$rulesArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$rulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     customizations<T extends Franchise$customizationsArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$customizationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseCustomizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     integrations<T extends Franchise$integrationsArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$integrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseIntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notes<T extends Franchise$notesArgs<ExtArgs> = {}>(args?: Subset<T, Franchise$notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5019,23 +5119,23 @@ export namespace Prisma {
    */
   export type Franchise$rulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the BusinessRule
+     * Select specific fields to fetch from the FranchiseRule
      */
-    select?: BusinessRuleSelect<ExtArgs> | null
+    select?: FranchiseRuleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the BusinessRule
+     * Omit specific fields from the FranchiseRule
      */
-    omit?: BusinessRuleOmit<ExtArgs> | null
+    omit?: FranchiseRuleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: BusinessRuleInclude<ExtArgs> | null
-    where?: BusinessRuleWhereInput
-    orderBy?: BusinessRuleOrderByWithRelationInput | BusinessRuleOrderByWithRelationInput[]
-    cursor?: BusinessRuleWhereUniqueInput
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    where?: FranchiseRuleWhereInput
+    orderBy?: FranchiseRuleOrderByWithRelationInput | FranchiseRuleOrderByWithRelationInput[]
+    cursor?: FranchiseRuleWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: BusinessRuleScalarFieldEnum | BusinessRuleScalarFieldEnum[]
+    distinct?: FranchiseRuleScalarFieldEnum | FranchiseRuleScalarFieldEnum[]
   }
 
   /**
@@ -7523,94 +7623,90 @@ export namespace Prisma {
 
   export type BusinessRuleAvgAggregateOutputType = {
     id: number | null
-    franchiseId: number | null
-    updatedById: number | null
+    authorId: number | null
   }
 
   export type BusinessRuleSumAggregateOutputType = {
     id: number | null
-    franchiseId: number | null
-    updatedById: number | null
+    authorId: number | null
   }
 
   export type BusinessRuleMinAggregateOutputType = {
     id: number | null
-    franchiseId: number | null
     title: string | null
     category: string | null
     content: string | null
+    active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    updatedById: number | null
+    authorId: number | null
   }
 
   export type BusinessRuleMaxAggregateOutputType = {
     id: number | null
-    franchiseId: number | null
     title: string | null
     category: string | null
     content: string | null
+    active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    updatedById: number | null
+    authorId: number | null
   }
 
   export type BusinessRuleCountAggregateOutputType = {
     id: number
-    franchiseId: number
     title: number
     category: number
     content: number
+    active: number
     createdAt: number
     updatedAt: number
-    updatedById: number
+    authorId: number
     _all: number
   }
 
 
   export type BusinessRuleAvgAggregateInputType = {
     id?: true
-    franchiseId?: true
-    updatedById?: true
+    authorId?: true
   }
 
   export type BusinessRuleSumAggregateInputType = {
     id?: true
-    franchiseId?: true
-    updatedById?: true
+    authorId?: true
   }
 
   export type BusinessRuleMinAggregateInputType = {
     id?: true
-    franchiseId?: true
     title?: true
     category?: true
     content?: true
+    active?: true
     createdAt?: true
     updatedAt?: true
-    updatedById?: true
+    authorId?: true
   }
 
   export type BusinessRuleMaxAggregateInputType = {
     id?: true
-    franchiseId?: true
     title?: true
     category?: true
     content?: true
+    active?: true
     createdAt?: true
     updatedAt?: true
-    updatedById?: true
+    authorId?: true
   }
 
   export type BusinessRuleCountAggregateInputType = {
     id?: true
-    franchiseId?: true
     title?: true
     category?: true
     content?: true
+    active?: true
     createdAt?: true
     updatedAt?: true
-    updatedById?: true
+    authorId?: true
     _all?: true
   }
 
@@ -7702,13 +7798,13 @@ export namespace Prisma {
 
   export type BusinessRuleGroupByOutputType = {
     id: number
-    franchiseId: number
     title: string
     category: string | null
     content: string | null
+    active: boolean
     createdAt: Date
     updatedAt: Date
-    updatedById: number | null
+    authorId: number
     _count: BusinessRuleCountAggregateOutputType | null
     _avg: BusinessRuleAvgAggregateOutputType | null
     _sum: BusinessRuleSumAggregateOutputType | null
@@ -7732,88 +7828,84 @@ export namespace Prisma {
 
   export type BusinessRuleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    franchiseId?: boolean
     title?: boolean
     category?: boolean
     content?: boolean
+    active?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    updatedById?: boolean
-    lastUpdatedBy?: boolean | BusinessRule$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    authorId?: boolean
+    author?: boolean | AnalystDefaultArgs<ExtArgs>
+    franchises?: boolean | BusinessRule$franchisesArgs<ExtArgs>
     documentLinks?: boolean | BusinessRule$documentLinksArgs<ExtArgs>
     _count?: boolean | BusinessRuleCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["businessRule"]>
 
   export type BusinessRuleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    franchiseId?: boolean
     title?: boolean
     category?: boolean
     content?: boolean
+    active?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    updatedById?: boolean
-    lastUpdatedBy?: boolean | BusinessRule$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    authorId?: boolean
+    author?: boolean | AnalystDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["businessRule"]>
 
   export type BusinessRuleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    franchiseId?: boolean
     title?: boolean
     category?: boolean
     content?: boolean
+    active?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    updatedById?: boolean
-    lastUpdatedBy?: boolean | BusinessRule$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    authorId?: boolean
+    author?: boolean | AnalystDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["businessRule"]>
 
   export type BusinessRuleSelectScalar = {
     id?: boolean
-    franchiseId?: boolean
     title?: boolean
     category?: boolean
     content?: boolean
+    active?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    updatedById?: boolean
+    authorId?: boolean
   }
 
-  export type BusinessRuleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "franchiseId" | "title" | "category" | "content" | "createdAt" | "updatedAt" | "updatedById", ExtArgs["result"]["businessRule"]>
+  export type BusinessRuleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "category" | "content" | "active" | "createdAt" | "updatedAt" | "authorId", ExtArgs["result"]["businessRule"]>
   export type BusinessRuleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    lastUpdatedBy?: boolean | BusinessRule$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    author?: boolean | AnalystDefaultArgs<ExtArgs>
+    franchises?: boolean | BusinessRule$franchisesArgs<ExtArgs>
     documentLinks?: boolean | BusinessRule$documentLinksArgs<ExtArgs>
     _count?: boolean | BusinessRuleCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type BusinessRuleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    lastUpdatedBy?: boolean | BusinessRule$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    author?: boolean | AnalystDefaultArgs<ExtArgs>
   }
   export type BusinessRuleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    lastUpdatedBy?: boolean | BusinessRule$lastUpdatedByArgs<ExtArgs>
-    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    author?: boolean | AnalystDefaultArgs<ExtArgs>
   }
 
   export type $BusinessRulePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "BusinessRule"
     objects: {
-      lastUpdatedBy: Prisma.$AnalystPayload<ExtArgs> | null
-      franchise: Prisma.$FranchisePayload<ExtArgs>
+      author: Prisma.$AnalystPayload<ExtArgs>
+      franchises: Prisma.$FranchiseRulePayload<ExtArgs>[]
       documentLinks: Prisma.$RuleDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      franchiseId: number
       title: string
       category: string | null
       content: string | null
+      active: boolean
       createdAt: Date
       updatedAt: Date
-      updatedById: number | null
+      authorId: number
     }, ExtArgs["result"]["businessRule"]>
     composites: {}
   }
@@ -8208,8 +8300,8 @@ export namespace Prisma {
    */
   export interface Prisma__BusinessRuleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    lastUpdatedBy<T extends BusinessRule$lastUpdatedByArgs<ExtArgs> = {}>(args?: Subset<T, BusinessRule$lastUpdatedByArgs<ExtArgs>>): Prisma__AnalystClient<$Result.GetResult<Prisma.$AnalystPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    franchise<T extends FranchiseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FranchiseDefaultArgs<ExtArgs>>): Prisma__FranchiseClient<$Result.GetResult<Prisma.$FranchisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    author<T extends AnalystDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AnalystDefaultArgs<ExtArgs>>): Prisma__AnalystClient<$Result.GetResult<Prisma.$AnalystPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    franchises<T extends BusinessRule$franchisesArgs<ExtArgs> = {}>(args?: Subset<T, BusinessRule$franchisesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     documentLinks<T extends BusinessRule$documentLinksArgs<ExtArgs> = {}>(args?: Subset<T, BusinessRule$documentLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -8241,13 +8333,13 @@ export namespace Prisma {
    */
   interface BusinessRuleFieldRefs {
     readonly id: FieldRef<"BusinessRule", 'Int'>
-    readonly franchiseId: FieldRef<"BusinessRule", 'Int'>
     readonly title: FieldRef<"BusinessRule", 'String'>
     readonly category: FieldRef<"BusinessRule", 'String'>
     readonly content: FieldRef<"BusinessRule", 'String'>
+    readonly active: FieldRef<"BusinessRule", 'Boolean'>
     readonly createdAt: FieldRef<"BusinessRule", 'DateTime'>
     readonly updatedAt: FieldRef<"BusinessRule", 'DateTime'>
-    readonly updatedById: FieldRef<"BusinessRule", 'Int'>
+    readonly authorId: FieldRef<"BusinessRule", 'Int'>
   }
     
 
@@ -8649,22 +8741,27 @@ export namespace Prisma {
   }
 
   /**
-   * BusinessRule.lastUpdatedBy
+   * BusinessRule.franchises
    */
-  export type BusinessRule$lastUpdatedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type BusinessRule$franchisesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Analyst
+     * Select specific fields to fetch from the FranchiseRule
      */
-    select?: AnalystSelect<ExtArgs> | null
+    select?: FranchiseRuleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Analyst
+     * Omit specific fields from the FranchiseRule
      */
-    omit?: AnalystOmit<ExtArgs> | null
+    omit?: FranchiseRuleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AnalystInclude<ExtArgs> | null
-    where?: AnalystWhereInput
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    where?: FranchiseRuleWhereInput
+    orderBy?: FranchiseRuleOrderByWithRelationInput | FranchiseRuleOrderByWithRelationInput[]
+    cursor?: FranchiseRuleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FranchiseRuleScalarFieldEnum | FranchiseRuleScalarFieldEnum[]
   }
 
   /**
@@ -8707,6 +8804,1145 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: BusinessRuleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model FranchiseRule
+   */
+
+  export type AggregateFranchiseRule = {
+    _count: FranchiseRuleCountAggregateOutputType | null
+    _avg: FranchiseRuleAvgAggregateOutputType | null
+    _sum: FranchiseRuleSumAggregateOutputType | null
+    _min: FranchiseRuleMinAggregateOutputType | null
+    _max: FranchiseRuleMaxAggregateOutputType | null
+  }
+
+  export type FranchiseRuleAvgAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    ruleId: number | null
+  }
+
+  export type FranchiseRuleSumAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    ruleId: number | null
+  }
+
+  export type FranchiseRuleMinAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    ruleId: number | null
+    active: boolean | null
+    activatedAt: Date | null
+    deactivatedAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FranchiseRuleMaxAggregateOutputType = {
+    id: number | null
+    franchiseId: number | null
+    ruleId: number | null
+    active: boolean | null
+    activatedAt: Date | null
+    deactivatedAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FranchiseRuleCountAggregateOutputType = {
+    id: number
+    franchiseId: number
+    ruleId: number
+    active: number
+    activatedAt: number
+    deactivatedAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type FranchiseRuleAvgAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    ruleId?: true
+  }
+
+  export type FranchiseRuleSumAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    ruleId?: true
+  }
+
+  export type FranchiseRuleMinAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    ruleId?: true
+    active?: true
+    activatedAt?: true
+    deactivatedAt?: true
+    updatedAt?: true
+  }
+
+  export type FranchiseRuleMaxAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    ruleId?: true
+    active?: true
+    activatedAt?: true
+    deactivatedAt?: true
+    updatedAt?: true
+  }
+
+  export type FranchiseRuleCountAggregateInputType = {
+    id?: true
+    franchiseId?: true
+    ruleId?: true
+    active?: true
+    activatedAt?: true
+    deactivatedAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type FranchiseRuleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FranchiseRule to aggregate.
+     */
+    where?: FranchiseRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FranchiseRules to fetch.
+     */
+    orderBy?: FranchiseRuleOrderByWithRelationInput | FranchiseRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FranchiseRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FranchiseRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FranchiseRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FranchiseRules
+    **/
+    _count?: true | FranchiseRuleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FranchiseRuleAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FranchiseRuleSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FranchiseRuleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FranchiseRuleMaxAggregateInputType
+  }
+
+  export type GetFranchiseRuleAggregateType<T extends FranchiseRuleAggregateArgs> = {
+        [P in keyof T & keyof AggregateFranchiseRule]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFranchiseRule[P]>
+      : GetScalarType<T[P], AggregateFranchiseRule[P]>
+  }
+
+
+
+
+  export type FranchiseRuleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FranchiseRuleWhereInput
+    orderBy?: FranchiseRuleOrderByWithAggregationInput | FranchiseRuleOrderByWithAggregationInput[]
+    by: FranchiseRuleScalarFieldEnum[] | FranchiseRuleScalarFieldEnum
+    having?: FranchiseRuleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FranchiseRuleCountAggregateInputType | true
+    _avg?: FranchiseRuleAvgAggregateInputType
+    _sum?: FranchiseRuleSumAggregateInputType
+    _min?: FranchiseRuleMinAggregateInputType
+    _max?: FranchiseRuleMaxAggregateInputType
+  }
+
+  export type FranchiseRuleGroupByOutputType = {
+    id: number
+    franchiseId: number
+    ruleId: number
+    active: boolean
+    activatedAt: Date
+    deactivatedAt: Date | null
+    updatedAt: Date
+    _count: FranchiseRuleCountAggregateOutputType | null
+    _avg: FranchiseRuleAvgAggregateOutputType | null
+    _sum: FranchiseRuleSumAggregateOutputType | null
+    _min: FranchiseRuleMinAggregateOutputType | null
+    _max: FranchiseRuleMaxAggregateOutputType | null
+  }
+
+  type GetFranchiseRuleGroupByPayload<T extends FranchiseRuleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FranchiseRuleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FranchiseRuleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FranchiseRuleGroupByOutputType[P]>
+            : GetScalarType<T[P], FranchiseRuleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FranchiseRuleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    franchiseId?: boolean
+    ruleId?: boolean
+    active?: boolean
+    activatedAt?: boolean
+    deactivatedAt?: boolean
+    updatedAt?: boolean
+    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["franchiseRule"]>
+
+  export type FranchiseRuleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    franchiseId?: boolean
+    ruleId?: boolean
+    active?: boolean
+    activatedAt?: boolean
+    deactivatedAt?: boolean
+    updatedAt?: boolean
+    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["franchiseRule"]>
+
+  export type FranchiseRuleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    franchiseId?: boolean
+    ruleId?: boolean
+    active?: boolean
+    activatedAt?: boolean
+    deactivatedAt?: boolean
+    updatedAt?: boolean
+    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["franchiseRule"]>
+
+  export type FranchiseRuleSelectScalar = {
+    id?: boolean
+    franchiseId?: boolean
+    ruleId?: boolean
+    active?: boolean
+    activatedAt?: boolean
+    deactivatedAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type FranchiseRuleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "franchiseId" | "ruleId" | "active" | "activatedAt" | "deactivatedAt" | "updatedAt", ExtArgs["result"]["franchiseRule"]>
+  export type FranchiseRuleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+  }
+  export type FranchiseRuleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+  }
+  export type FranchiseRuleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    franchise?: boolean | FranchiseDefaultArgs<ExtArgs>
+    rule?: boolean | BusinessRuleDefaultArgs<ExtArgs>
+  }
+
+  export type $FranchiseRulePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FranchiseRule"
+    objects: {
+      franchise: Prisma.$FranchisePayload<ExtArgs>
+      rule: Prisma.$BusinessRulePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      franchiseId: number
+      ruleId: number
+      active: boolean
+      activatedAt: Date
+      deactivatedAt: Date | null
+      updatedAt: Date
+    }, ExtArgs["result"]["franchiseRule"]>
+    composites: {}
+  }
+
+  type FranchiseRuleGetPayload<S extends boolean | null | undefined | FranchiseRuleDefaultArgs> = $Result.GetResult<Prisma.$FranchiseRulePayload, S>
+
+  type FranchiseRuleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FranchiseRuleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FranchiseRuleCountAggregateInputType | true
+    }
+
+  export interface FranchiseRuleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FranchiseRule'], meta: { name: 'FranchiseRule' } }
+    /**
+     * Find zero or one FranchiseRule that matches the filter.
+     * @param {FranchiseRuleFindUniqueArgs} args - Arguments to find a FranchiseRule
+     * @example
+     * // Get one FranchiseRule
+     * const franchiseRule = await prisma.franchiseRule.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FranchiseRuleFindUniqueArgs>(args: SelectSubset<T, FranchiseRuleFindUniqueArgs<ExtArgs>>): Prisma__FranchiseRuleClient<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FranchiseRule that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FranchiseRuleFindUniqueOrThrowArgs} args - Arguments to find a FranchiseRule
+     * @example
+     * // Get one FranchiseRule
+     * const franchiseRule = await prisma.franchiseRule.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FranchiseRuleFindUniqueOrThrowArgs>(args: SelectSubset<T, FranchiseRuleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FranchiseRuleClient<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FranchiseRule that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FranchiseRuleFindFirstArgs} args - Arguments to find a FranchiseRule
+     * @example
+     * // Get one FranchiseRule
+     * const franchiseRule = await prisma.franchiseRule.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FranchiseRuleFindFirstArgs>(args?: SelectSubset<T, FranchiseRuleFindFirstArgs<ExtArgs>>): Prisma__FranchiseRuleClient<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FranchiseRule that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FranchiseRuleFindFirstOrThrowArgs} args - Arguments to find a FranchiseRule
+     * @example
+     * // Get one FranchiseRule
+     * const franchiseRule = await prisma.franchiseRule.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FranchiseRuleFindFirstOrThrowArgs>(args?: SelectSubset<T, FranchiseRuleFindFirstOrThrowArgs<ExtArgs>>): Prisma__FranchiseRuleClient<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FranchiseRules that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FranchiseRuleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FranchiseRules
+     * const franchiseRules = await prisma.franchiseRule.findMany()
+     * 
+     * // Get first 10 FranchiseRules
+     * const franchiseRules = await prisma.franchiseRule.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const franchiseRuleWithIdOnly = await prisma.franchiseRule.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FranchiseRuleFindManyArgs>(args?: SelectSubset<T, FranchiseRuleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FranchiseRule.
+     * @param {FranchiseRuleCreateArgs} args - Arguments to create a FranchiseRule.
+     * @example
+     * // Create one FranchiseRule
+     * const FranchiseRule = await prisma.franchiseRule.create({
+     *   data: {
+     *     // ... data to create a FranchiseRule
+     *   }
+     * })
+     * 
+     */
+    create<T extends FranchiseRuleCreateArgs>(args: SelectSubset<T, FranchiseRuleCreateArgs<ExtArgs>>): Prisma__FranchiseRuleClient<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FranchiseRules.
+     * @param {FranchiseRuleCreateManyArgs} args - Arguments to create many FranchiseRules.
+     * @example
+     * // Create many FranchiseRules
+     * const franchiseRule = await prisma.franchiseRule.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FranchiseRuleCreateManyArgs>(args?: SelectSubset<T, FranchiseRuleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FranchiseRules and returns the data saved in the database.
+     * @param {FranchiseRuleCreateManyAndReturnArgs} args - Arguments to create many FranchiseRules.
+     * @example
+     * // Create many FranchiseRules
+     * const franchiseRule = await prisma.franchiseRule.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FranchiseRules and only return the `id`
+     * const franchiseRuleWithIdOnly = await prisma.franchiseRule.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FranchiseRuleCreateManyAndReturnArgs>(args?: SelectSubset<T, FranchiseRuleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FranchiseRule.
+     * @param {FranchiseRuleDeleteArgs} args - Arguments to delete one FranchiseRule.
+     * @example
+     * // Delete one FranchiseRule
+     * const FranchiseRule = await prisma.franchiseRule.delete({
+     *   where: {
+     *     // ... filter to delete one FranchiseRule
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FranchiseRuleDeleteArgs>(args: SelectSubset<T, FranchiseRuleDeleteArgs<ExtArgs>>): Prisma__FranchiseRuleClient<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FranchiseRule.
+     * @param {FranchiseRuleUpdateArgs} args - Arguments to update one FranchiseRule.
+     * @example
+     * // Update one FranchiseRule
+     * const franchiseRule = await prisma.franchiseRule.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FranchiseRuleUpdateArgs>(args: SelectSubset<T, FranchiseRuleUpdateArgs<ExtArgs>>): Prisma__FranchiseRuleClient<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FranchiseRules.
+     * @param {FranchiseRuleDeleteManyArgs} args - Arguments to filter FranchiseRules to delete.
+     * @example
+     * // Delete a few FranchiseRules
+     * const { count } = await prisma.franchiseRule.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FranchiseRuleDeleteManyArgs>(args?: SelectSubset<T, FranchiseRuleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FranchiseRules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FranchiseRuleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FranchiseRules
+     * const franchiseRule = await prisma.franchiseRule.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FranchiseRuleUpdateManyArgs>(args: SelectSubset<T, FranchiseRuleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FranchiseRules and returns the data updated in the database.
+     * @param {FranchiseRuleUpdateManyAndReturnArgs} args - Arguments to update many FranchiseRules.
+     * @example
+     * // Update many FranchiseRules
+     * const franchiseRule = await prisma.franchiseRule.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FranchiseRules and only return the `id`
+     * const franchiseRuleWithIdOnly = await prisma.franchiseRule.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FranchiseRuleUpdateManyAndReturnArgs>(args: SelectSubset<T, FranchiseRuleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FranchiseRule.
+     * @param {FranchiseRuleUpsertArgs} args - Arguments to update or create a FranchiseRule.
+     * @example
+     * // Update or create a FranchiseRule
+     * const franchiseRule = await prisma.franchiseRule.upsert({
+     *   create: {
+     *     // ... data to create a FranchiseRule
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FranchiseRule we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FranchiseRuleUpsertArgs>(args: SelectSubset<T, FranchiseRuleUpsertArgs<ExtArgs>>): Prisma__FranchiseRuleClient<$Result.GetResult<Prisma.$FranchiseRulePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FranchiseRules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FranchiseRuleCountArgs} args - Arguments to filter FranchiseRules to count.
+     * @example
+     * // Count the number of FranchiseRules
+     * const count = await prisma.franchiseRule.count({
+     *   where: {
+     *     // ... the filter for the FranchiseRules we want to count
+     *   }
+     * })
+    **/
+    count<T extends FranchiseRuleCountArgs>(
+      args?: Subset<T, FranchiseRuleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FranchiseRuleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FranchiseRule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FranchiseRuleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FranchiseRuleAggregateArgs>(args: Subset<T, FranchiseRuleAggregateArgs>): Prisma.PrismaPromise<GetFranchiseRuleAggregateType<T>>
+
+    /**
+     * Group by FranchiseRule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FranchiseRuleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FranchiseRuleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FranchiseRuleGroupByArgs['orderBy'] }
+        : { orderBy?: FranchiseRuleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FranchiseRuleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFranchiseRuleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FranchiseRule model
+   */
+  readonly fields: FranchiseRuleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FranchiseRule.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FranchiseRuleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    franchise<T extends FranchiseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FranchiseDefaultArgs<ExtArgs>>): Prisma__FranchiseClient<$Result.GetResult<Prisma.$FranchisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    rule<T extends BusinessRuleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BusinessRuleDefaultArgs<ExtArgs>>): Prisma__BusinessRuleClient<$Result.GetResult<Prisma.$BusinessRulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FranchiseRule model
+   */
+  interface FranchiseRuleFieldRefs {
+    readonly id: FieldRef<"FranchiseRule", 'Int'>
+    readonly franchiseId: FieldRef<"FranchiseRule", 'Int'>
+    readonly ruleId: FieldRef<"FranchiseRule", 'Int'>
+    readonly active: FieldRef<"FranchiseRule", 'Boolean'>
+    readonly activatedAt: FieldRef<"FranchiseRule", 'DateTime'>
+    readonly deactivatedAt: FieldRef<"FranchiseRule", 'DateTime'>
+    readonly updatedAt: FieldRef<"FranchiseRule", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FranchiseRule findUnique
+   */
+  export type FranchiseRuleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which FranchiseRule to fetch.
+     */
+    where: FranchiseRuleWhereUniqueInput
+  }
+
+  /**
+   * FranchiseRule findUniqueOrThrow
+   */
+  export type FranchiseRuleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which FranchiseRule to fetch.
+     */
+    where: FranchiseRuleWhereUniqueInput
+  }
+
+  /**
+   * FranchiseRule findFirst
+   */
+  export type FranchiseRuleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which FranchiseRule to fetch.
+     */
+    where?: FranchiseRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FranchiseRules to fetch.
+     */
+    orderBy?: FranchiseRuleOrderByWithRelationInput | FranchiseRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FranchiseRules.
+     */
+    cursor?: FranchiseRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FranchiseRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FranchiseRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FranchiseRules.
+     */
+    distinct?: FranchiseRuleScalarFieldEnum | FranchiseRuleScalarFieldEnum[]
+  }
+
+  /**
+   * FranchiseRule findFirstOrThrow
+   */
+  export type FranchiseRuleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which FranchiseRule to fetch.
+     */
+    where?: FranchiseRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FranchiseRules to fetch.
+     */
+    orderBy?: FranchiseRuleOrderByWithRelationInput | FranchiseRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FranchiseRules.
+     */
+    cursor?: FranchiseRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FranchiseRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FranchiseRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FranchiseRules.
+     */
+    distinct?: FranchiseRuleScalarFieldEnum | FranchiseRuleScalarFieldEnum[]
+  }
+
+  /**
+   * FranchiseRule findMany
+   */
+  export type FranchiseRuleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which FranchiseRules to fetch.
+     */
+    where?: FranchiseRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FranchiseRules to fetch.
+     */
+    orderBy?: FranchiseRuleOrderByWithRelationInput | FranchiseRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FranchiseRules.
+     */
+    cursor?: FranchiseRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FranchiseRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FranchiseRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FranchiseRules.
+     */
+    distinct?: FranchiseRuleScalarFieldEnum | FranchiseRuleScalarFieldEnum[]
+  }
+
+  /**
+   * FranchiseRule create
+   */
+  export type FranchiseRuleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a FranchiseRule.
+     */
+    data: XOR<FranchiseRuleCreateInput, FranchiseRuleUncheckedCreateInput>
+  }
+
+  /**
+   * FranchiseRule createMany
+   */
+  export type FranchiseRuleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FranchiseRules.
+     */
+    data: FranchiseRuleCreateManyInput | FranchiseRuleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FranchiseRule createManyAndReturn
+   */
+  export type FranchiseRuleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * The data used to create many FranchiseRules.
+     */
+    data: FranchiseRuleCreateManyInput | FranchiseRuleCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FranchiseRule update
+   */
+  export type FranchiseRuleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a FranchiseRule.
+     */
+    data: XOR<FranchiseRuleUpdateInput, FranchiseRuleUncheckedUpdateInput>
+    /**
+     * Choose, which FranchiseRule to update.
+     */
+    where: FranchiseRuleWhereUniqueInput
+  }
+
+  /**
+   * FranchiseRule updateMany
+   */
+  export type FranchiseRuleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FranchiseRules.
+     */
+    data: XOR<FranchiseRuleUpdateManyMutationInput, FranchiseRuleUncheckedUpdateManyInput>
+    /**
+     * Filter which FranchiseRules to update
+     */
+    where?: FranchiseRuleWhereInput
+    /**
+     * Limit how many FranchiseRules to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FranchiseRule updateManyAndReturn
+   */
+  export type FranchiseRuleUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * The data used to update FranchiseRules.
+     */
+    data: XOR<FranchiseRuleUpdateManyMutationInput, FranchiseRuleUncheckedUpdateManyInput>
+    /**
+     * Filter which FranchiseRules to update
+     */
+    where?: FranchiseRuleWhereInput
+    /**
+     * Limit how many FranchiseRules to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FranchiseRule upsert
+   */
+  export type FranchiseRuleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the FranchiseRule to update in case it exists.
+     */
+    where: FranchiseRuleWhereUniqueInput
+    /**
+     * In case the FranchiseRule found by the `where` argument doesn't exist, create a new FranchiseRule with this data.
+     */
+    create: XOR<FranchiseRuleCreateInput, FranchiseRuleUncheckedCreateInput>
+    /**
+     * In case the FranchiseRule was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FranchiseRuleUpdateInput, FranchiseRuleUncheckedUpdateInput>
+  }
+
+  /**
+   * FranchiseRule delete
+   */
+  export type FranchiseRuleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
+    /**
+     * Filter which FranchiseRule to delete.
+     */
+    where: FranchiseRuleWhereUniqueInput
+  }
+
+  /**
+   * FranchiseRule deleteMany
+   */
+  export type FranchiseRuleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FranchiseRules to delete
+     */
+    where?: FranchiseRuleWhereInput
+    /**
+     * Limit how many FranchiseRules to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FranchiseRule without action
+   */
+  export type FranchiseRuleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FranchiseRule
+     */
+    select?: FranchiseRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FranchiseRule
+     */
+    omit?: FranchiseRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FranchiseRuleInclude<ExtArgs> | null
   }
 
 
@@ -19054,16 +20290,29 @@ export namespace Prisma {
 
   export const BusinessRuleScalarFieldEnum: {
     id: 'id',
-    franchiseId: 'franchiseId',
     title: 'title',
     category: 'category',
     content: 'content',
+    active: 'active',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
-    updatedById: 'updatedById'
+    authorId: 'authorId'
   };
 
   export type BusinessRuleScalarFieldEnum = (typeof BusinessRuleScalarFieldEnum)[keyof typeof BusinessRuleScalarFieldEnum]
+
+
+  export const FranchiseRuleScalarFieldEnum: {
+    id: 'id',
+    franchiseId: 'franchiseId',
+    ruleId: 'ruleId',
+    active: 'active',
+    activatedAt: 'activatedAt',
+    deactivatedAt: 'deactivatedAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type FranchiseRuleScalarFieldEnum = (typeof FranchiseRuleScalarFieldEnum)[keyof typeof FranchiseRuleScalarFieldEnum]
 
 
   export const RuleDocumentScalarFieldEnum: {
@@ -19297,7 +20546,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentListRelationFilter
     updatedFranchises?: FranchiseListRelationFilter
     updatedContacts?: FranchiseContactListRelationFilter
-    updatedRules?: BusinessRuleListRelationFilter
+    createdRules?: BusinessRuleListRelationFilter
     updatedDocuments?: DocumentListRelationFilter
     createdCustomizations?: CustomizationListRelationFilter
     createdIntegrations?: IntegrationListRelationFilter
@@ -19318,7 +20567,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentOrderByRelationAggregateInput
     updatedFranchises?: FranchiseOrderByRelationAggregateInput
     updatedContacts?: FranchiseContactOrderByRelationAggregateInput
-    updatedRules?: BusinessRuleOrderByRelationAggregateInput
+    createdRules?: BusinessRuleOrderByRelationAggregateInput
     updatedDocuments?: DocumentOrderByRelationAggregateInput
     createdCustomizations?: CustomizationOrderByRelationAggregateInput
     createdIntegrations?: IntegrationOrderByRelationAggregateInput
@@ -19342,7 +20591,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentListRelationFilter
     updatedFranchises?: FranchiseListRelationFilter
     updatedContacts?: FranchiseContactListRelationFilter
-    updatedRules?: BusinessRuleListRelationFilter
+    createdRules?: BusinessRuleListRelationFilter
     updatedDocuments?: DocumentListRelationFilter
     createdCustomizations?: CustomizationListRelationFilter
     createdIntegrations?: IntegrationListRelationFilter
@@ -19392,7 +20641,7 @@ export namespace Prisma {
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     responsibilities?: FranchiseResponsibilityListRelationFilter
     contacts?: FranchiseContactListRelationFilter
-    rules?: BusinessRuleListRelationFilter
+    rules?: FranchiseRuleListRelationFilter
     customizations?: FranchiseCustomizationListRelationFilter
     integrations?: FranchiseIntegrationListRelationFilter
     notes?: FranchiseNoteListRelationFilter
@@ -19409,7 +20658,7 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystOrderByWithRelationInput
     responsibilities?: FranchiseResponsibilityOrderByRelationAggregateInput
     contacts?: FranchiseContactOrderByRelationAggregateInput
-    rules?: BusinessRuleOrderByRelationAggregateInput
+    rules?: FranchiseRuleOrderByRelationAggregateInput
     customizations?: FranchiseCustomizationOrderByRelationAggregateInput
     integrations?: FranchiseIntegrationOrderByRelationAggregateInput
     notes?: FranchiseNoteOrderByRelationAggregateInput
@@ -19429,7 +20678,7 @@ export namespace Prisma {
     lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
     responsibilities?: FranchiseResponsibilityListRelationFilter
     contacts?: FranchiseContactListRelationFilter
-    rules?: BusinessRuleListRelationFilter
+    rules?: FranchiseRuleListRelationFilter
     customizations?: FranchiseCustomizationListRelationFilter
     integrations?: FranchiseIntegrationListRelationFilter
     notes?: FranchiseNoteListRelationFilter
@@ -19631,29 +20880,29 @@ export namespace Prisma {
     OR?: BusinessRuleWhereInput[]
     NOT?: BusinessRuleWhereInput | BusinessRuleWhereInput[]
     id?: IntFilter<"BusinessRule"> | number
-    franchiseId?: IntFilter<"BusinessRule"> | number
     title?: StringFilter<"BusinessRule"> | string
     category?: StringNullableFilter<"BusinessRule"> | string | null
     content?: StringNullableFilter<"BusinessRule"> | string | null
+    active?: BoolFilter<"BusinessRule"> | boolean
     createdAt?: DateTimeFilter<"BusinessRule"> | Date | string
     updatedAt?: DateTimeFilter<"BusinessRule"> | Date | string
-    updatedById?: IntNullableFilter<"BusinessRule"> | number | null
-    lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
-    franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
+    authorId?: IntFilter<"BusinessRule"> | number
+    author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
+    franchises?: FranchiseRuleListRelationFilter
     documentLinks?: RuleDocumentListRelationFilter
   }
 
   export type BusinessRuleOrderByWithRelationInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
     title?: SortOrder
     category?: SortOrderInput | SortOrder
     content?: SortOrderInput | SortOrder
+    active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    updatedById?: SortOrderInput | SortOrder
-    lastUpdatedBy?: AnalystOrderByWithRelationInput
-    franchise?: FranchiseOrderByWithRelationInput
+    authorId?: SortOrder
+    author?: AnalystOrderByWithRelationInput
+    franchises?: FranchiseRuleOrderByRelationAggregateInput
     documentLinks?: RuleDocumentOrderByRelationAggregateInput
   }
 
@@ -19662,27 +20911,27 @@ export namespace Prisma {
     AND?: BusinessRuleWhereInput | BusinessRuleWhereInput[]
     OR?: BusinessRuleWhereInput[]
     NOT?: BusinessRuleWhereInput | BusinessRuleWhereInput[]
-    franchiseId?: IntFilter<"BusinessRule"> | number
     title?: StringFilter<"BusinessRule"> | string
     category?: StringNullableFilter<"BusinessRule"> | string | null
     content?: StringNullableFilter<"BusinessRule"> | string | null
+    active?: BoolFilter<"BusinessRule"> | boolean
     createdAt?: DateTimeFilter<"BusinessRule"> | Date | string
     updatedAt?: DateTimeFilter<"BusinessRule"> | Date | string
-    updatedById?: IntNullableFilter<"BusinessRule"> | number | null
-    lastUpdatedBy?: XOR<AnalystNullableScalarRelationFilter, AnalystWhereInput> | null
-    franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
+    authorId?: IntFilter<"BusinessRule"> | number
+    author?: XOR<AnalystScalarRelationFilter, AnalystWhereInput>
+    franchises?: FranchiseRuleListRelationFilter
     documentLinks?: RuleDocumentListRelationFilter
   }, "id">
 
   export type BusinessRuleOrderByWithAggregationInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
     title?: SortOrder
     category?: SortOrderInput | SortOrder
     content?: SortOrderInput | SortOrder
+    active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    updatedById?: SortOrderInput | SortOrder
+    authorId?: SortOrder
     _count?: BusinessRuleCountOrderByAggregateInput
     _avg?: BusinessRuleAvgOrderByAggregateInput
     _max?: BusinessRuleMaxOrderByAggregateInput
@@ -19695,13 +20944,83 @@ export namespace Prisma {
     OR?: BusinessRuleScalarWhereWithAggregatesInput[]
     NOT?: BusinessRuleScalarWhereWithAggregatesInput | BusinessRuleScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"BusinessRule"> | number
-    franchiseId?: IntWithAggregatesFilter<"BusinessRule"> | number
     title?: StringWithAggregatesFilter<"BusinessRule"> | string
     category?: StringNullableWithAggregatesFilter<"BusinessRule"> | string | null
     content?: StringNullableWithAggregatesFilter<"BusinessRule"> | string | null
+    active?: BoolWithAggregatesFilter<"BusinessRule"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"BusinessRule"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"BusinessRule"> | Date | string
-    updatedById?: IntNullableWithAggregatesFilter<"BusinessRule"> | number | null
+    authorId?: IntWithAggregatesFilter<"BusinessRule"> | number
+  }
+
+  export type FranchiseRuleWhereInput = {
+    AND?: FranchiseRuleWhereInput | FranchiseRuleWhereInput[]
+    OR?: FranchiseRuleWhereInput[]
+    NOT?: FranchiseRuleWhereInput | FranchiseRuleWhereInput[]
+    id?: IntFilter<"FranchiseRule"> | number
+    franchiseId?: IntFilter<"FranchiseRule"> | number
+    ruleId?: IntFilter<"FranchiseRule"> | number
+    active?: BoolFilter<"FranchiseRule"> | boolean
+    activatedAt?: DateTimeFilter<"FranchiseRule"> | Date | string
+    deactivatedAt?: DateTimeNullableFilter<"FranchiseRule"> | Date | string | null
+    updatedAt?: DateTimeFilter<"FranchiseRule"> | Date | string
+    franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
+    rule?: XOR<BusinessRuleScalarRelationFilter, BusinessRuleWhereInput>
+  }
+
+  export type FranchiseRuleOrderByWithRelationInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    ruleId?: SortOrder
+    active?: SortOrder
+    activatedAt?: SortOrder
+    deactivatedAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    franchise?: FranchiseOrderByWithRelationInput
+    rule?: BusinessRuleOrderByWithRelationInput
+  }
+
+  export type FranchiseRuleWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: FranchiseRuleWhereInput | FranchiseRuleWhereInput[]
+    OR?: FranchiseRuleWhereInput[]
+    NOT?: FranchiseRuleWhereInput | FranchiseRuleWhereInput[]
+    franchiseId?: IntFilter<"FranchiseRule"> | number
+    ruleId?: IntFilter<"FranchiseRule"> | number
+    active?: BoolFilter<"FranchiseRule"> | boolean
+    activatedAt?: DateTimeFilter<"FranchiseRule"> | Date | string
+    deactivatedAt?: DateTimeNullableFilter<"FranchiseRule"> | Date | string | null
+    updatedAt?: DateTimeFilter<"FranchiseRule"> | Date | string
+    franchise?: XOR<FranchiseScalarRelationFilter, FranchiseWhereInput>
+    rule?: XOR<BusinessRuleScalarRelationFilter, BusinessRuleWhereInput>
+  }, "id">
+
+  export type FranchiseRuleOrderByWithAggregationInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    ruleId?: SortOrder
+    active?: SortOrder
+    activatedAt?: SortOrder
+    deactivatedAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: FranchiseRuleCountOrderByAggregateInput
+    _avg?: FranchiseRuleAvgOrderByAggregateInput
+    _max?: FranchiseRuleMaxOrderByAggregateInput
+    _min?: FranchiseRuleMinOrderByAggregateInput
+    _sum?: FranchiseRuleSumOrderByAggregateInput
+  }
+
+  export type FranchiseRuleScalarWhereWithAggregatesInput = {
+    AND?: FranchiseRuleScalarWhereWithAggregatesInput | FranchiseRuleScalarWhereWithAggregatesInput[]
+    OR?: FranchiseRuleScalarWhereWithAggregatesInput[]
+    NOT?: FranchiseRuleScalarWhereWithAggregatesInput | FranchiseRuleScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"FranchiseRule"> | number
+    franchiseId?: IntWithAggregatesFilter<"FranchiseRule"> | number
+    ruleId?: IntWithAggregatesFilter<"FranchiseRule"> | number
+    active?: BoolWithAggregatesFilter<"FranchiseRule"> | boolean
+    activatedAt?: DateTimeWithAggregatesFilter<"FranchiseRule"> | Date | string
+    deactivatedAt?: DateTimeNullableWithAggregatesFilter<"FranchiseRule"> | Date | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"FranchiseRule"> | Date | string
   }
 
   export type RuleDocumentWhereInput = {
@@ -20301,7 +21620,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
@@ -20322,7 +21641,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
@@ -20342,7 +21661,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
@@ -20363,7 +21682,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
@@ -20410,7 +21729,7 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
@@ -20426,7 +21745,7 @@ export namespace Prisma {
     updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
@@ -20441,7 +21760,7 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
@@ -20457,7 +21776,7 @@ export namespace Prisma {
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -20652,22 +21971,24 @@ export namespace Prisma {
     title: string
     category?: string | null
     content?: string | null
+    active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedRulesInput
-    franchise: FranchiseCreateNestedOneWithoutRulesInput
+    author: AnalystCreateNestedOneWithoutCreatedRulesInput
+    franchises?: FranchiseRuleCreateNestedManyWithoutRuleInput
     documentLinks?: RuleDocumentCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleUncheckedCreateInput = {
     id?: number
-    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
+    active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: number | null
+    authorId: number
+    franchises?: FranchiseRuleUncheckedCreateNestedManyWithoutRuleInput
     documentLinks?: RuleDocumentUncheckedCreateNestedManyWithoutRuleInput
   }
 
@@ -20675,53 +21996,121 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedRulesNestedInput
-    franchise?: FranchiseUpdateOneRequiredWithoutRulesNestedInput
+    author?: AnalystUpdateOneRequiredWithoutCreatedRulesNestedInput
+    franchises?: FranchiseRuleUpdateManyWithoutRuleNestedInput
     documentLinks?: RuleDocumentUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
+    authorId?: IntFieldUpdateOperationsInput | number
+    franchises?: FranchiseRuleUncheckedUpdateManyWithoutRuleNestedInput
     documentLinks?: RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleCreateManyInput = {
     id?: number
-    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
+    active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: number | null
+    authorId: number
   }
 
   export type BusinessRuleUpdateManyMutationInput = {
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BusinessRuleUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
+    authorId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type FranchiseRuleCreateInput = {
+    active?: boolean
+    activatedAt?: Date | string
+    deactivatedAt?: Date | string | null
+    updatedAt?: Date | string
+    franchise: FranchiseCreateNestedOneWithoutRulesInput
+    rule: BusinessRuleCreateNestedOneWithoutFranchisesInput
+  }
+
+  export type FranchiseRuleUncheckedCreateInput = {
+    id?: number
+    franchiseId: number
+    ruleId: number
+    active?: boolean
+    activatedAt?: Date | string
+    deactivatedAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type FranchiseRuleUpdateInput = {
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    franchise?: FranchiseUpdateOneRequiredWithoutRulesNestedInput
+    rule?: BusinessRuleUpdateOneRequiredWithoutFranchisesNestedInput
+  }
+
+  export type FranchiseRuleUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    ruleId?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FranchiseRuleCreateManyInput = {
+    id?: number
+    franchiseId: number
+    ruleId: number
+    active?: boolean
+    activatedAt?: Date | string
+    deactivatedAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type FranchiseRuleUpdateManyMutationInput = {
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FranchiseRuleUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    ruleId?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RuleDocumentCreateInput = {
@@ -21509,6 +22898,12 @@ export namespace Prisma {
     isNot?: AnalystWhereInput | null
   }
 
+  export type FranchiseRuleListRelationFilter = {
+    every?: FranchiseRuleWhereInput
+    some?: FranchiseRuleWhereInput
+    none?: FranchiseRuleWhereInput
+  }
+
   export type FranchiseCustomizationListRelationFilter = {
     every?: FranchiseCustomizationWhereInput
     some?: FranchiseCustomizationWhereInput
@@ -21524,6 +22919,10 @@ export namespace Prisma {
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type FranchiseRuleOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type FranchiseCustomizationOrderByRelationAggregateInput = {
@@ -21768,52 +23167,92 @@ export namespace Prisma {
 
   export type BusinessRuleCountOrderByAggregateInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
     title?: SortOrder
     category?: SortOrder
     content?: SortOrder
+    active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    updatedById?: SortOrder
+    authorId?: SortOrder
   }
 
   export type BusinessRuleAvgOrderByAggregateInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
-    updatedById?: SortOrder
+    authorId?: SortOrder
   }
 
   export type BusinessRuleMaxOrderByAggregateInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
     title?: SortOrder
     category?: SortOrder
     content?: SortOrder
+    active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    updatedById?: SortOrder
+    authorId?: SortOrder
   }
 
   export type BusinessRuleMinOrderByAggregateInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
     title?: SortOrder
     category?: SortOrder
     content?: SortOrder
+    active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    updatedById?: SortOrder
+    authorId?: SortOrder
   }
 
   export type BusinessRuleSumOrderByAggregateInput = {
     id?: SortOrder
-    franchiseId?: SortOrder
-    updatedById?: SortOrder
+    authorId?: SortOrder
   }
 
   export type BusinessRuleScalarRelationFilter = {
     is?: BusinessRuleWhereInput
     isNot?: BusinessRuleWhereInput
+  }
+
+  export type FranchiseRuleCountOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    ruleId?: SortOrder
+    active?: SortOrder
+    activatedAt?: SortOrder
+    deactivatedAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FranchiseRuleAvgOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    ruleId?: SortOrder
+  }
+
+  export type FranchiseRuleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    ruleId?: SortOrder
+    active?: SortOrder
+    activatedAt?: SortOrder
+    deactivatedAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FranchiseRuleMinOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    ruleId?: SortOrder
+    active?: SortOrder
+    activatedAt?: SortOrder
+    deactivatedAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FranchiseRuleSumOrderByAggregateInput = {
+    id?: SortOrder
+    franchiseId?: SortOrder
+    ruleId?: SortOrder
   }
 
   export type DocumentScalarRelationFilter = {
@@ -22239,10 +23678,10 @@ export namespace Prisma {
     connect?: FranchiseContactWhereUniqueInput | FranchiseContactWhereUniqueInput[]
   }
 
-  export type BusinessRuleCreateNestedManyWithoutLastUpdatedByInput = {
-    create?: XOR<BusinessRuleCreateWithoutLastUpdatedByInput, BusinessRuleUncheckedCreateWithoutLastUpdatedByInput> | BusinessRuleCreateWithoutLastUpdatedByInput[] | BusinessRuleUncheckedCreateWithoutLastUpdatedByInput[]
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutLastUpdatedByInput | BusinessRuleCreateOrConnectWithoutLastUpdatedByInput[]
-    createMany?: BusinessRuleCreateManyLastUpdatedByInputEnvelope
+  export type BusinessRuleCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<BusinessRuleCreateWithoutAuthorInput, BusinessRuleUncheckedCreateWithoutAuthorInput> | BusinessRuleCreateWithoutAuthorInput[] | BusinessRuleUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: BusinessRuleCreateOrConnectWithoutAuthorInput | BusinessRuleCreateOrConnectWithoutAuthorInput[]
+    createMany?: BusinessRuleCreateManyAuthorInputEnvelope
     connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
   }
 
@@ -22309,10 +23748,10 @@ export namespace Prisma {
     connect?: FranchiseContactWhereUniqueInput | FranchiseContactWhereUniqueInput[]
   }
 
-  export type BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput = {
-    create?: XOR<BusinessRuleCreateWithoutLastUpdatedByInput, BusinessRuleUncheckedCreateWithoutLastUpdatedByInput> | BusinessRuleCreateWithoutLastUpdatedByInput[] | BusinessRuleUncheckedCreateWithoutLastUpdatedByInput[]
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutLastUpdatedByInput | BusinessRuleCreateOrConnectWithoutLastUpdatedByInput[]
-    createMany?: BusinessRuleCreateManyLastUpdatedByInputEnvelope
+  export type BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<BusinessRuleCreateWithoutAuthorInput, BusinessRuleUncheckedCreateWithoutAuthorInput> | BusinessRuleCreateWithoutAuthorInput[] | BusinessRuleUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: BusinessRuleCreateOrConnectWithoutAuthorInput | BusinessRuleCreateOrConnectWithoutAuthorInput[]
+    createMany?: BusinessRuleCreateManyAuthorInputEnvelope
     connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
   }
 
@@ -22437,17 +23876,17 @@ export namespace Prisma {
     deleteMany?: FranchiseContactScalarWhereInput | FranchiseContactScalarWhereInput[]
   }
 
-  export type BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput = {
-    create?: XOR<BusinessRuleCreateWithoutLastUpdatedByInput, BusinessRuleUncheckedCreateWithoutLastUpdatedByInput> | BusinessRuleCreateWithoutLastUpdatedByInput[] | BusinessRuleUncheckedCreateWithoutLastUpdatedByInput[]
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutLastUpdatedByInput | BusinessRuleCreateOrConnectWithoutLastUpdatedByInput[]
-    upsert?: BusinessRuleUpsertWithWhereUniqueWithoutLastUpdatedByInput | BusinessRuleUpsertWithWhereUniqueWithoutLastUpdatedByInput[]
-    createMany?: BusinessRuleCreateManyLastUpdatedByInputEnvelope
+  export type BusinessRuleUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<BusinessRuleCreateWithoutAuthorInput, BusinessRuleUncheckedCreateWithoutAuthorInput> | BusinessRuleCreateWithoutAuthorInput[] | BusinessRuleUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: BusinessRuleCreateOrConnectWithoutAuthorInput | BusinessRuleCreateOrConnectWithoutAuthorInput[]
+    upsert?: BusinessRuleUpsertWithWhereUniqueWithoutAuthorInput | BusinessRuleUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: BusinessRuleCreateManyAuthorInputEnvelope
     set?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
     disconnect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
     delete?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
     connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    update?: BusinessRuleUpdateWithWhereUniqueWithoutLastUpdatedByInput | BusinessRuleUpdateWithWhereUniqueWithoutLastUpdatedByInput[]
-    updateMany?: BusinessRuleUpdateManyWithWhereWithoutLastUpdatedByInput | BusinessRuleUpdateManyWithWhereWithoutLastUpdatedByInput[]
+    update?: BusinessRuleUpdateWithWhereUniqueWithoutAuthorInput | BusinessRuleUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: BusinessRuleUpdateManyWithWhereWithoutAuthorInput | BusinessRuleUpdateManyWithWhereWithoutAuthorInput[]
     deleteMany?: BusinessRuleScalarWhereInput | BusinessRuleScalarWhereInput[]
   }
 
@@ -22585,17 +24024,17 @@ export namespace Prisma {
     deleteMany?: FranchiseContactScalarWhereInput | FranchiseContactScalarWhereInput[]
   }
 
-  export type BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput = {
-    create?: XOR<BusinessRuleCreateWithoutLastUpdatedByInput, BusinessRuleUncheckedCreateWithoutLastUpdatedByInput> | BusinessRuleCreateWithoutLastUpdatedByInput[] | BusinessRuleUncheckedCreateWithoutLastUpdatedByInput[]
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutLastUpdatedByInput | BusinessRuleCreateOrConnectWithoutLastUpdatedByInput[]
-    upsert?: BusinessRuleUpsertWithWhereUniqueWithoutLastUpdatedByInput | BusinessRuleUpsertWithWhereUniqueWithoutLastUpdatedByInput[]
-    createMany?: BusinessRuleCreateManyLastUpdatedByInputEnvelope
+  export type BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<BusinessRuleCreateWithoutAuthorInput, BusinessRuleUncheckedCreateWithoutAuthorInput> | BusinessRuleCreateWithoutAuthorInput[] | BusinessRuleUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: BusinessRuleCreateOrConnectWithoutAuthorInput | BusinessRuleCreateOrConnectWithoutAuthorInput[]
+    upsert?: BusinessRuleUpsertWithWhereUniqueWithoutAuthorInput | BusinessRuleUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: BusinessRuleCreateManyAuthorInputEnvelope
     set?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
     disconnect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
     delete?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
     connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    update?: BusinessRuleUpdateWithWhereUniqueWithoutLastUpdatedByInput | BusinessRuleUpdateWithWhereUniqueWithoutLastUpdatedByInput[]
-    updateMany?: BusinessRuleUpdateManyWithWhereWithoutLastUpdatedByInput | BusinessRuleUpdateManyWithWhereWithoutLastUpdatedByInput[]
+    update?: BusinessRuleUpdateWithWhereUniqueWithoutAuthorInput | BusinessRuleUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: BusinessRuleUpdateManyWithWhereWithoutAuthorInput | BusinessRuleUpdateManyWithWhereWithoutAuthorInput[]
     deleteMany?: BusinessRuleScalarWhereInput | BusinessRuleScalarWhereInput[]
   }
 
@@ -22661,11 +24100,11 @@ export namespace Prisma {
     connect?: FranchiseContactWhereUniqueInput | FranchiseContactWhereUniqueInput[]
   }
 
-  export type BusinessRuleCreateNestedManyWithoutFranchiseInput = {
-    create?: XOR<BusinessRuleCreateWithoutFranchiseInput, BusinessRuleUncheckedCreateWithoutFranchiseInput> | BusinessRuleCreateWithoutFranchiseInput[] | BusinessRuleUncheckedCreateWithoutFranchiseInput[]
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutFranchiseInput | BusinessRuleCreateOrConnectWithoutFranchiseInput[]
-    createMany?: BusinessRuleCreateManyFranchiseInputEnvelope
-    connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
+  export type FranchiseRuleCreateNestedManyWithoutFranchiseInput = {
+    create?: XOR<FranchiseRuleCreateWithoutFranchiseInput, FranchiseRuleUncheckedCreateWithoutFranchiseInput> | FranchiseRuleCreateWithoutFranchiseInput[] | FranchiseRuleUncheckedCreateWithoutFranchiseInput[]
+    connectOrCreate?: FranchiseRuleCreateOrConnectWithoutFranchiseInput | FranchiseRuleCreateOrConnectWithoutFranchiseInput[]
+    createMany?: FranchiseRuleCreateManyFranchiseInputEnvelope
+    connect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
   }
 
   export type FranchiseCustomizationCreateNestedManyWithoutFranchiseInput = {
@@ -22703,11 +24142,11 @@ export namespace Prisma {
     connect?: FranchiseContactWhereUniqueInput | FranchiseContactWhereUniqueInput[]
   }
 
-  export type BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput = {
-    create?: XOR<BusinessRuleCreateWithoutFranchiseInput, BusinessRuleUncheckedCreateWithoutFranchiseInput> | BusinessRuleCreateWithoutFranchiseInput[] | BusinessRuleUncheckedCreateWithoutFranchiseInput[]
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutFranchiseInput | BusinessRuleCreateOrConnectWithoutFranchiseInput[]
-    createMany?: BusinessRuleCreateManyFranchiseInputEnvelope
-    connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
+  export type FranchiseRuleUncheckedCreateNestedManyWithoutFranchiseInput = {
+    create?: XOR<FranchiseRuleCreateWithoutFranchiseInput, FranchiseRuleUncheckedCreateWithoutFranchiseInput> | FranchiseRuleCreateWithoutFranchiseInput[] | FranchiseRuleUncheckedCreateWithoutFranchiseInput[]
+    connectOrCreate?: FranchiseRuleCreateOrConnectWithoutFranchiseInput | FranchiseRuleCreateOrConnectWithoutFranchiseInput[]
+    createMany?: FranchiseRuleCreateManyFranchiseInputEnvelope
+    connect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
   }
 
   export type FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput = {
@@ -22769,18 +24208,18 @@ export namespace Prisma {
     deleteMany?: FranchiseContactScalarWhereInput | FranchiseContactScalarWhereInput[]
   }
 
-  export type BusinessRuleUpdateManyWithoutFranchiseNestedInput = {
-    create?: XOR<BusinessRuleCreateWithoutFranchiseInput, BusinessRuleUncheckedCreateWithoutFranchiseInput> | BusinessRuleCreateWithoutFranchiseInput[] | BusinessRuleUncheckedCreateWithoutFranchiseInput[]
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutFranchiseInput | BusinessRuleCreateOrConnectWithoutFranchiseInput[]
-    upsert?: BusinessRuleUpsertWithWhereUniqueWithoutFranchiseInput | BusinessRuleUpsertWithWhereUniqueWithoutFranchiseInput[]
-    createMany?: BusinessRuleCreateManyFranchiseInputEnvelope
-    set?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    disconnect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    delete?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    update?: BusinessRuleUpdateWithWhereUniqueWithoutFranchiseInput | BusinessRuleUpdateWithWhereUniqueWithoutFranchiseInput[]
-    updateMany?: BusinessRuleUpdateManyWithWhereWithoutFranchiseInput | BusinessRuleUpdateManyWithWhereWithoutFranchiseInput[]
-    deleteMany?: BusinessRuleScalarWhereInput | BusinessRuleScalarWhereInput[]
+  export type FranchiseRuleUpdateManyWithoutFranchiseNestedInput = {
+    create?: XOR<FranchiseRuleCreateWithoutFranchiseInput, FranchiseRuleUncheckedCreateWithoutFranchiseInput> | FranchiseRuleCreateWithoutFranchiseInput[] | FranchiseRuleUncheckedCreateWithoutFranchiseInput[]
+    connectOrCreate?: FranchiseRuleCreateOrConnectWithoutFranchiseInput | FranchiseRuleCreateOrConnectWithoutFranchiseInput[]
+    upsert?: FranchiseRuleUpsertWithWhereUniqueWithoutFranchiseInput | FranchiseRuleUpsertWithWhereUniqueWithoutFranchiseInput[]
+    createMany?: FranchiseRuleCreateManyFranchiseInputEnvelope
+    set?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    disconnect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    delete?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    connect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    update?: FranchiseRuleUpdateWithWhereUniqueWithoutFranchiseInput | FranchiseRuleUpdateWithWhereUniqueWithoutFranchiseInput[]
+    updateMany?: FranchiseRuleUpdateManyWithWhereWithoutFranchiseInput | FranchiseRuleUpdateManyWithWhereWithoutFranchiseInput[]
+    deleteMany?: FranchiseRuleScalarWhereInput | FranchiseRuleScalarWhereInput[]
   }
 
   export type FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput = {
@@ -22861,18 +24300,18 @@ export namespace Prisma {
     deleteMany?: FranchiseContactScalarWhereInput | FranchiseContactScalarWhereInput[]
   }
 
-  export type BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput = {
-    create?: XOR<BusinessRuleCreateWithoutFranchiseInput, BusinessRuleUncheckedCreateWithoutFranchiseInput> | BusinessRuleCreateWithoutFranchiseInput[] | BusinessRuleUncheckedCreateWithoutFranchiseInput[]
-    connectOrCreate?: BusinessRuleCreateOrConnectWithoutFranchiseInput | BusinessRuleCreateOrConnectWithoutFranchiseInput[]
-    upsert?: BusinessRuleUpsertWithWhereUniqueWithoutFranchiseInput | BusinessRuleUpsertWithWhereUniqueWithoutFranchiseInput[]
-    createMany?: BusinessRuleCreateManyFranchiseInputEnvelope
-    set?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    disconnect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    delete?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    connect?: BusinessRuleWhereUniqueInput | BusinessRuleWhereUniqueInput[]
-    update?: BusinessRuleUpdateWithWhereUniqueWithoutFranchiseInput | BusinessRuleUpdateWithWhereUniqueWithoutFranchiseInput[]
-    updateMany?: BusinessRuleUpdateManyWithWhereWithoutFranchiseInput | BusinessRuleUpdateManyWithWhereWithoutFranchiseInput[]
-    deleteMany?: BusinessRuleScalarWhereInput | BusinessRuleScalarWhereInput[]
+  export type FranchiseRuleUncheckedUpdateManyWithoutFranchiseNestedInput = {
+    create?: XOR<FranchiseRuleCreateWithoutFranchiseInput, FranchiseRuleUncheckedCreateWithoutFranchiseInput> | FranchiseRuleCreateWithoutFranchiseInput[] | FranchiseRuleUncheckedCreateWithoutFranchiseInput[]
+    connectOrCreate?: FranchiseRuleCreateOrConnectWithoutFranchiseInput | FranchiseRuleCreateOrConnectWithoutFranchiseInput[]
+    upsert?: FranchiseRuleUpsertWithWhereUniqueWithoutFranchiseInput | FranchiseRuleUpsertWithWhereUniqueWithoutFranchiseInput[]
+    createMany?: FranchiseRuleCreateManyFranchiseInputEnvelope
+    set?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    disconnect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    delete?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    connect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    update?: FranchiseRuleUpdateWithWhereUniqueWithoutFranchiseInput | FranchiseRuleUpdateWithWhereUniqueWithoutFranchiseInput[]
+    updateMany?: FranchiseRuleUpdateManyWithWhereWithoutFranchiseInput | FranchiseRuleUpdateManyWithWhereWithoutFranchiseInput[]
+    deleteMany?: FranchiseRuleScalarWhereInput | FranchiseRuleScalarWhereInput[]
   }
 
   export type FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput = {
@@ -22999,16 +24438,17 @@ export namespace Prisma {
     update?: XOR<XOR<FranchiseUpdateToOneWithWhereWithoutContactsInput, FranchiseUpdateWithoutContactsInput>, FranchiseUncheckedUpdateWithoutContactsInput>
   }
 
-  export type AnalystCreateNestedOneWithoutUpdatedRulesInput = {
-    create?: XOR<AnalystCreateWithoutUpdatedRulesInput, AnalystUncheckedCreateWithoutUpdatedRulesInput>
-    connectOrCreate?: AnalystCreateOrConnectWithoutUpdatedRulesInput
+  export type AnalystCreateNestedOneWithoutCreatedRulesInput = {
+    create?: XOR<AnalystCreateWithoutCreatedRulesInput, AnalystUncheckedCreateWithoutCreatedRulesInput>
+    connectOrCreate?: AnalystCreateOrConnectWithoutCreatedRulesInput
     connect?: AnalystWhereUniqueInput
   }
 
-  export type FranchiseCreateNestedOneWithoutRulesInput = {
-    create?: XOR<FranchiseCreateWithoutRulesInput, FranchiseUncheckedCreateWithoutRulesInput>
-    connectOrCreate?: FranchiseCreateOrConnectWithoutRulesInput
-    connect?: FranchiseWhereUniqueInput
+  export type FranchiseRuleCreateNestedManyWithoutRuleInput = {
+    create?: XOR<FranchiseRuleCreateWithoutRuleInput, FranchiseRuleUncheckedCreateWithoutRuleInput> | FranchiseRuleCreateWithoutRuleInput[] | FranchiseRuleUncheckedCreateWithoutRuleInput[]
+    connectOrCreate?: FranchiseRuleCreateOrConnectWithoutRuleInput | FranchiseRuleCreateOrConnectWithoutRuleInput[]
+    createMany?: FranchiseRuleCreateManyRuleInputEnvelope
+    connect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
   }
 
   export type RuleDocumentCreateNestedManyWithoutRuleInput = {
@@ -23018,6 +24458,13 @@ export namespace Prisma {
     connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
   }
 
+  export type FranchiseRuleUncheckedCreateNestedManyWithoutRuleInput = {
+    create?: XOR<FranchiseRuleCreateWithoutRuleInput, FranchiseRuleUncheckedCreateWithoutRuleInput> | FranchiseRuleCreateWithoutRuleInput[] | FranchiseRuleUncheckedCreateWithoutRuleInput[]
+    connectOrCreate?: FranchiseRuleCreateOrConnectWithoutRuleInput | FranchiseRuleCreateOrConnectWithoutRuleInput[]
+    createMany?: FranchiseRuleCreateManyRuleInputEnvelope
+    connect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+  }
+
   export type RuleDocumentUncheckedCreateNestedManyWithoutRuleInput = {
     create?: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput> | RuleDocumentCreateWithoutRuleInput[] | RuleDocumentUncheckedCreateWithoutRuleInput[]
     connectOrCreate?: RuleDocumentCreateOrConnectWithoutRuleInput | RuleDocumentCreateOrConnectWithoutRuleInput[]
@@ -23025,22 +24472,26 @@ export namespace Prisma {
     connect?: RuleDocumentWhereUniqueInput | RuleDocumentWhereUniqueInput[]
   }
 
-  export type AnalystUpdateOneWithoutUpdatedRulesNestedInput = {
-    create?: XOR<AnalystCreateWithoutUpdatedRulesInput, AnalystUncheckedCreateWithoutUpdatedRulesInput>
-    connectOrCreate?: AnalystCreateOrConnectWithoutUpdatedRulesInput
-    upsert?: AnalystUpsertWithoutUpdatedRulesInput
-    disconnect?: AnalystWhereInput | boolean
-    delete?: AnalystWhereInput | boolean
+  export type AnalystUpdateOneRequiredWithoutCreatedRulesNestedInput = {
+    create?: XOR<AnalystCreateWithoutCreatedRulesInput, AnalystUncheckedCreateWithoutCreatedRulesInput>
+    connectOrCreate?: AnalystCreateOrConnectWithoutCreatedRulesInput
+    upsert?: AnalystUpsertWithoutCreatedRulesInput
     connect?: AnalystWhereUniqueInput
-    update?: XOR<XOR<AnalystUpdateToOneWithWhereWithoutUpdatedRulesInput, AnalystUpdateWithoutUpdatedRulesInput>, AnalystUncheckedUpdateWithoutUpdatedRulesInput>
+    update?: XOR<XOR<AnalystUpdateToOneWithWhereWithoutCreatedRulesInput, AnalystUpdateWithoutCreatedRulesInput>, AnalystUncheckedUpdateWithoutCreatedRulesInput>
   }
 
-  export type FranchiseUpdateOneRequiredWithoutRulesNestedInput = {
-    create?: XOR<FranchiseCreateWithoutRulesInput, FranchiseUncheckedCreateWithoutRulesInput>
-    connectOrCreate?: FranchiseCreateOrConnectWithoutRulesInput
-    upsert?: FranchiseUpsertWithoutRulesInput
-    connect?: FranchiseWhereUniqueInput
-    update?: XOR<XOR<FranchiseUpdateToOneWithWhereWithoutRulesInput, FranchiseUpdateWithoutRulesInput>, FranchiseUncheckedUpdateWithoutRulesInput>
+  export type FranchiseRuleUpdateManyWithoutRuleNestedInput = {
+    create?: XOR<FranchiseRuleCreateWithoutRuleInput, FranchiseRuleUncheckedCreateWithoutRuleInput> | FranchiseRuleCreateWithoutRuleInput[] | FranchiseRuleUncheckedCreateWithoutRuleInput[]
+    connectOrCreate?: FranchiseRuleCreateOrConnectWithoutRuleInput | FranchiseRuleCreateOrConnectWithoutRuleInput[]
+    upsert?: FranchiseRuleUpsertWithWhereUniqueWithoutRuleInput | FranchiseRuleUpsertWithWhereUniqueWithoutRuleInput[]
+    createMany?: FranchiseRuleCreateManyRuleInputEnvelope
+    set?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    disconnect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    delete?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    connect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    update?: FranchiseRuleUpdateWithWhereUniqueWithoutRuleInput | FranchiseRuleUpdateWithWhereUniqueWithoutRuleInput[]
+    updateMany?: FranchiseRuleUpdateManyWithWhereWithoutRuleInput | FranchiseRuleUpdateManyWithWhereWithoutRuleInput[]
+    deleteMany?: FranchiseRuleScalarWhereInput | FranchiseRuleScalarWhereInput[]
   }
 
   export type RuleDocumentUpdateManyWithoutRuleNestedInput = {
@@ -23057,6 +24508,20 @@ export namespace Prisma {
     deleteMany?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
   }
 
+  export type FranchiseRuleUncheckedUpdateManyWithoutRuleNestedInput = {
+    create?: XOR<FranchiseRuleCreateWithoutRuleInput, FranchiseRuleUncheckedCreateWithoutRuleInput> | FranchiseRuleCreateWithoutRuleInput[] | FranchiseRuleUncheckedCreateWithoutRuleInput[]
+    connectOrCreate?: FranchiseRuleCreateOrConnectWithoutRuleInput | FranchiseRuleCreateOrConnectWithoutRuleInput[]
+    upsert?: FranchiseRuleUpsertWithWhereUniqueWithoutRuleInput | FranchiseRuleUpsertWithWhereUniqueWithoutRuleInput[]
+    createMany?: FranchiseRuleCreateManyRuleInputEnvelope
+    set?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    disconnect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    delete?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    connect?: FranchiseRuleWhereUniqueInput | FranchiseRuleWhereUniqueInput[]
+    update?: FranchiseRuleUpdateWithWhereUniqueWithoutRuleInput | FranchiseRuleUpdateWithWhereUniqueWithoutRuleInput[]
+    updateMany?: FranchiseRuleUpdateManyWithWhereWithoutRuleInput | FranchiseRuleUpdateManyWithWhereWithoutRuleInput[]
+    deleteMany?: FranchiseRuleScalarWhereInput | FranchiseRuleScalarWhereInput[]
+  }
+
   export type RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput = {
     create?: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput> | RuleDocumentCreateWithoutRuleInput[] | RuleDocumentUncheckedCreateWithoutRuleInput[]
     connectOrCreate?: RuleDocumentCreateOrConnectWithoutRuleInput | RuleDocumentCreateOrConnectWithoutRuleInput[]
@@ -23069,6 +24534,34 @@ export namespace Prisma {
     update?: RuleDocumentUpdateWithWhereUniqueWithoutRuleInput | RuleDocumentUpdateWithWhereUniqueWithoutRuleInput[]
     updateMany?: RuleDocumentUpdateManyWithWhereWithoutRuleInput | RuleDocumentUpdateManyWithWhereWithoutRuleInput[]
     deleteMany?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
+  }
+
+  export type FranchiseCreateNestedOneWithoutRulesInput = {
+    create?: XOR<FranchiseCreateWithoutRulesInput, FranchiseUncheckedCreateWithoutRulesInput>
+    connectOrCreate?: FranchiseCreateOrConnectWithoutRulesInput
+    connect?: FranchiseWhereUniqueInput
+  }
+
+  export type BusinessRuleCreateNestedOneWithoutFranchisesInput = {
+    create?: XOR<BusinessRuleCreateWithoutFranchisesInput, BusinessRuleUncheckedCreateWithoutFranchisesInput>
+    connectOrCreate?: BusinessRuleCreateOrConnectWithoutFranchisesInput
+    connect?: BusinessRuleWhereUniqueInput
+  }
+
+  export type FranchiseUpdateOneRequiredWithoutRulesNestedInput = {
+    create?: XOR<FranchiseCreateWithoutRulesInput, FranchiseUncheckedCreateWithoutRulesInput>
+    connectOrCreate?: FranchiseCreateOrConnectWithoutRulesInput
+    upsert?: FranchiseUpsertWithoutRulesInput
+    connect?: FranchiseWhereUniqueInput
+    update?: XOR<XOR<FranchiseUpdateToOneWithWhereWithoutRulesInput, FranchiseUpdateWithoutRulesInput>, FranchiseUncheckedUpdateWithoutRulesInput>
+  }
+
+  export type BusinessRuleUpdateOneRequiredWithoutFranchisesNestedInput = {
+    create?: XOR<BusinessRuleCreateWithoutFranchisesInput, BusinessRuleUncheckedCreateWithoutFranchisesInput>
+    connectOrCreate?: BusinessRuleCreateOrConnectWithoutFranchisesInput
+    upsert?: BusinessRuleUpsertWithoutFranchisesInput
+    connect?: BusinessRuleWhereUniqueInput
+    update?: XOR<XOR<BusinessRuleUpdateToOneWithWhereWithoutFranchisesInput, BusinessRuleUpdateWithoutFranchisesInput>, BusinessRuleUncheckedUpdateWithoutFranchisesInput>
   }
 
   export type BusinessRuleCreateNestedOneWithoutDocumentLinksInput = {
@@ -23935,7 +25428,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
@@ -23950,7 +25443,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
@@ -23999,34 +25492,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type BusinessRuleCreateWithoutLastUpdatedByInput = {
+  export type BusinessRuleCreateWithoutAuthorInput = {
     title: string
     category?: string | null
     content?: string | null
+    active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    franchise: FranchiseCreateNestedOneWithoutRulesInput
+    franchises?: FranchiseRuleCreateNestedManyWithoutRuleInput
     documentLinks?: RuleDocumentCreateNestedManyWithoutRuleInput
   }
 
-  export type BusinessRuleUncheckedCreateWithoutLastUpdatedByInput = {
+  export type BusinessRuleUncheckedCreateWithoutAuthorInput = {
     id?: number
-    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
+    active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    franchises?: FranchiseRuleUncheckedCreateNestedManyWithoutRuleInput
     documentLinks?: RuleDocumentUncheckedCreateNestedManyWithoutRuleInput
   }
 
-  export type BusinessRuleCreateOrConnectWithoutLastUpdatedByInput = {
+  export type BusinessRuleCreateOrConnectWithoutAuthorInput = {
     where: BusinessRuleWhereUniqueInput
-    create: XOR<BusinessRuleCreateWithoutLastUpdatedByInput, BusinessRuleUncheckedCreateWithoutLastUpdatedByInput>
+    create: XOR<BusinessRuleCreateWithoutAuthorInput, BusinessRuleUncheckedCreateWithoutAuthorInput>
   }
 
-  export type BusinessRuleCreateManyLastUpdatedByInputEnvelope = {
-    data: BusinessRuleCreateManyLastUpdatedByInput | BusinessRuleCreateManyLastUpdatedByInput[]
+  export type BusinessRuleCreateManyAuthorInputEnvelope = {
+    data: BusinessRuleCreateManyAuthorInput | BusinessRuleCreateManyAuthorInput[]
     skipDuplicates?: boolean
   }
 
@@ -24290,20 +25785,20 @@ export namespace Prisma {
     updatedById?: IntNullableFilter<"FranchiseContact"> | number | null
   }
 
-  export type BusinessRuleUpsertWithWhereUniqueWithoutLastUpdatedByInput = {
+  export type BusinessRuleUpsertWithWhereUniqueWithoutAuthorInput = {
     where: BusinessRuleWhereUniqueInput
-    update: XOR<BusinessRuleUpdateWithoutLastUpdatedByInput, BusinessRuleUncheckedUpdateWithoutLastUpdatedByInput>
-    create: XOR<BusinessRuleCreateWithoutLastUpdatedByInput, BusinessRuleUncheckedCreateWithoutLastUpdatedByInput>
+    update: XOR<BusinessRuleUpdateWithoutAuthorInput, BusinessRuleUncheckedUpdateWithoutAuthorInput>
+    create: XOR<BusinessRuleCreateWithoutAuthorInput, BusinessRuleUncheckedCreateWithoutAuthorInput>
   }
 
-  export type BusinessRuleUpdateWithWhereUniqueWithoutLastUpdatedByInput = {
+  export type BusinessRuleUpdateWithWhereUniqueWithoutAuthorInput = {
     where: BusinessRuleWhereUniqueInput
-    data: XOR<BusinessRuleUpdateWithoutLastUpdatedByInput, BusinessRuleUncheckedUpdateWithoutLastUpdatedByInput>
+    data: XOR<BusinessRuleUpdateWithoutAuthorInput, BusinessRuleUncheckedUpdateWithoutAuthorInput>
   }
 
-  export type BusinessRuleUpdateManyWithWhereWithoutLastUpdatedByInput = {
+  export type BusinessRuleUpdateManyWithWhereWithoutAuthorInput = {
     where: BusinessRuleScalarWhereInput
-    data: XOR<BusinessRuleUpdateManyMutationInput, BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByInput>
+    data: XOR<BusinessRuleUpdateManyMutationInput, BusinessRuleUncheckedUpdateManyWithoutAuthorInput>
   }
 
   export type BusinessRuleScalarWhereInput = {
@@ -24311,13 +25806,13 @@ export namespace Prisma {
     OR?: BusinessRuleScalarWhereInput[]
     NOT?: BusinessRuleScalarWhereInput | BusinessRuleScalarWhereInput[]
     id?: IntFilter<"BusinessRule"> | number
-    franchiseId?: IntFilter<"BusinessRule"> | number
     title?: StringFilter<"BusinessRule"> | string
     category?: StringNullableFilter<"BusinessRule"> | string | null
     content?: StringNullableFilter<"BusinessRule"> | string | null
+    active?: BoolFilter<"BusinessRule"> | boolean
     createdAt?: DateTimeFilter<"BusinessRule"> | Date | string
     updatedAt?: DateTimeFilter<"BusinessRule"> | Date | string
-    updatedById?: IntNullableFilter<"BusinessRule"> | number | null
+    authorId?: IntFilter<"BusinessRule"> | number
   }
 
   export type DocumentUpsertWithWhereUniqueWithoutLastUpdatedByInput = {
@@ -24406,7 +25901,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
     uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
@@ -24426,7 +25921,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
     uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
@@ -24499,34 +25994,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type BusinessRuleCreateWithoutFranchiseInput = {
-    title: string
-    category?: string | null
-    content?: string | null
-    createdAt?: Date | string
+  export type FranchiseRuleCreateWithoutFranchiseInput = {
+    active?: boolean
+    activatedAt?: Date | string
+    deactivatedAt?: Date | string | null
     updatedAt?: Date | string
-    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedRulesInput
-    documentLinks?: RuleDocumentCreateNestedManyWithoutRuleInput
+    rule: BusinessRuleCreateNestedOneWithoutFranchisesInput
   }
 
-  export type BusinessRuleUncheckedCreateWithoutFranchiseInput = {
+  export type FranchiseRuleUncheckedCreateWithoutFranchiseInput = {
     id?: number
-    title: string
-    category?: string | null
-    content?: string | null
-    createdAt?: Date | string
+    ruleId: number
+    active?: boolean
+    activatedAt?: Date | string
+    deactivatedAt?: Date | string | null
     updatedAt?: Date | string
-    updatedById?: number | null
-    documentLinks?: RuleDocumentUncheckedCreateNestedManyWithoutRuleInput
   }
 
-  export type BusinessRuleCreateOrConnectWithoutFranchiseInput = {
-    where: BusinessRuleWhereUniqueInput
-    create: XOR<BusinessRuleCreateWithoutFranchiseInput, BusinessRuleUncheckedCreateWithoutFranchiseInput>
+  export type FranchiseRuleCreateOrConnectWithoutFranchiseInput = {
+    where: FranchiseRuleWhereUniqueInput
+    create: XOR<FranchiseRuleCreateWithoutFranchiseInput, FranchiseRuleUncheckedCreateWithoutFranchiseInput>
   }
 
-  export type BusinessRuleCreateManyFranchiseInputEnvelope = {
-    data: BusinessRuleCreateManyFranchiseInput | BusinessRuleCreateManyFranchiseInput[]
+  export type FranchiseRuleCreateManyFranchiseInputEnvelope = {
+    data: FranchiseRuleCreateManyFranchiseInput | FranchiseRuleCreateManyFranchiseInput[]
     skipDuplicates?: boolean
   }
 
@@ -24633,7 +26124,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
     uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
@@ -24653,7 +26144,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
     uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
@@ -24691,20 +26182,33 @@ export namespace Prisma {
     data: XOR<FranchiseContactUpdateManyMutationInput, FranchiseContactUncheckedUpdateManyWithoutFranchiseInput>
   }
 
-  export type BusinessRuleUpsertWithWhereUniqueWithoutFranchiseInput = {
-    where: BusinessRuleWhereUniqueInput
-    update: XOR<BusinessRuleUpdateWithoutFranchiseInput, BusinessRuleUncheckedUpdateWithoutFranchiseInput>
-    create: XOR<BusinessRuleCreateWithoutFranchiseInput, BusinessRuleUncheckedCreateWithoutFranchiseInput>
+  export type FranchiseRuleUpsertWithWhereUniqueWithoutFranchiseInput = {
+    where: FranchiseRuleWhereUniqueInput
+    update: XOR<FranchiseRuleUpdateWithoutFranchiseInput, FranchiseRuleUncheckedUpdateWithoutFranchiseInput>
+    create: XOR<FranchiseRuleCreateWithoutFranchiseInput, FranchiseRuleUncheckedCreateWithoutFranchiseInput>
   }
 
-  export type BusinessRuleUpdateWithWhereUniqueWithoutFranchiseInput = {
-    where: BusinessRuleWhereUniqueInput
-    data: XOR<BusinessRuleUpdateWithoutFranchiseInput, BusinessRuleUncheckedUpdateWithoutFranchiseInput>
+  export type FranchiseRuleUpdateWithWhereUniqueWithoutFranchiseInput = {
+    where: FranchiseRuleWhereUniqueInput
+    data: XOR<FranchiseRuleUpdateWithoutFranchiseInput, FranchiseRuleUncheckedUpdateWithoutFranchiseInput>
   }
 
-  export type BusinessRuleUpdateManyWithWhereWithoutFranchiseInput = {
-    where: BusinessRuleScalarWhereInput
-    data: XOR<BusinessRuleUpdateManyMutationInput, BusinessRuleUncheckedUpdateManyWithoutFranchiseInput>
+  export type FranchiseRuleUpdateManyWithWhereWithoutFranchiseInput = {
+    where: FranchiseRuleScalarWhereInput
+    data: XOR<FranchiseRuleUpdateManyMutationInput, FranchiseRuleUncheckedUpdateManyWithoutFranchiseInput>
+  }
+
+  export type FranchiseRuleScalarWhereInput = {
+    AND?: FranchiseRuleScalarWhereInput | FranchiseRuleScalarWhereInput[]
+    OR?: FranchiseRuleScalarWhereInput[]
+    NOT?: FranchiseRuleScalarWhereInput | FranchiseRuleScalarWhereInput[]
+    id?: IntFilter<"FranchiseRule"> | number
+    franchiseId?: IntFilter<"FranchiseRule"> | number
+    ruleId?: IntFilter<"FranchiseRule"> | number
+    active?: BoolFilter<"FranchiseRule"> | boolean
+    activatedAt?: DateTimeFilter<"FranchiseRule"> | Date | string
+    deactivatedAt?: DateTimeNullableFilter<"FranchiseRule"> | Date | string | null
+    updatedAt?: DateTimeFilter<"FranchiseRule"> | Date | string
   }
 
   export type FranchiseCustomizationUpsertWithWhereUniqueWithoutFranchiseInput = {
@@ -24789,7 +26293,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
@@ -24804,7 +26308,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     updatedById?: number | null
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
@@ -24828,7 +26332,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
@@ -24848,7 +26352,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
@@ -24872,7 +26376,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
@@ -24892,7 +26396,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
@@ -24922,7 +26426,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
@@ -24937,7 +26441,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -24967,7 +26471,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
@@ -24987,7 +26491,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
@@ -25017,7 +26521,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
@@ -25037,7 +26541,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
@@ -25056,7 +26560,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
     uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
@@ -25076,7 +26580,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
     uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
@@ -25095,7 +26599,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
@@ -25110,7 +26614,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
@@ -25145,7 +26649,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
     uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
@@ -25165,7 +26669,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
     uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
@@ -25190,7 +26694,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
@@ -25205,13 +26709,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
   }
 
-  export type AnalystCreateWithoutUpdatedRulesInput = {
+  export type AnalystCreateWithoutCreatedRulesInput = {
     name: string
     email: string
     password?: string
@@ -25230,7 +26734,7 @@ export namespace Prisma {
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
   }
 
-  export type AnalystUncheckedCreateWithoutUpdatedRulesInput = {
+  export type AnalystUncheckedCreateWithoutCreatedRulesInput = {
     id?: number
     name: string
     email: string
@@ -25250,9 +26754,147 @@ export namespace Prisma {
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
   }
 
-  export type AnalystCreateOrConnectWithoutUpdatedRulesInput = {
+  export type AnalystCreateOrConnectWithoutCreatedRulesInput = {
     where: AnalystWhereUniqueInput
-    create: XOR<AnalystCreateWithoutUpdatedRulesInput, AnalystUncheckedCreateWithoutUpdatedRulesInput>
+    create: XOR<AnalystCreateWithoutCreatedRulesInput, AnalystUncheckedCreateWithoutCreatedRulesInput>
+  }
+
+  export type FranchiseRuleCreateWithoutRuleInput = {
+    active?: boolean
+    activatedAt?: Date | string
+    deactivatedAt?: Date | string | null
+    updatedAt?: Date | string
+    franchise: FranchiseCreateNestedOneWithoutRulesInput
+  }
+
+  export type FranchiseRuleUncheckedCreateWithoutRuleInput = {
+    id?: number
+    franchiseId: number
+    active?: boolean
+    activatedAt?: Date | string
+    deactivatedAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type FranchiseRuleCreateOrConnectWithoutRuleInput = {
+    where: FranchiseRuleWhereUniqueInput
+    create: XOR<FranchiseRuleCreateWithoutRuleInput, FranchiseRuleUncheckedCreateWithoutRuleInput>
+  }
+
+  export type FranchiseRuleCreateManyRuleInputEnvelope = {
+    data: FranchiseRuleCreateManyRuleInput | FranchiseRuleCreateManyRuleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RuleDocumentCreateWithoutRuleInput = {
+    linkedAt?: Date | string
+    document: DocumentCreateNestedOneWithoutRuleLinksInput
+  }
+
+  export type RuleDocumentUncheckedCreateWithoutRuleInput = {
+    documentId: number
+    linkedAt?: Date | string
+  }
+
+  export type RuleDocumentCreateOrConnectWithoutRuleInput = {
+    where: RuleDocumentWhereUniqueInput
+    create: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput>
+  }
+
+  export type RuleDocumentCreateManyRuleInputEnvelope = {
+    data: RuleDocumentCreateManyRuleInput | RuleDocumentCreateManyRuleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AnalystUpsertWithoutCreatedRulesInput = {
+    update: XOR<AnalystUpdateWithoutCreatedRulesInput, AnalystUncheckedUpdateWithoutCreatedRulesInput>
+    create: XOR<AnalystCreateWithoutCreatedRulesInput, AnalystUncheckedCreateWithoutCreatedRulesInput>
+    where?: AnalystWhereInput
+  }
+
+  export type AnalystUpdateToOneWithWhereWithoutCreatedRulesInput = {
+    where?: AnalystWhereInput
+    data: XOR<AnalystUpdateWithoutCreatedRulesInput, AnalystUncheckedUpdateWithoutCreatedRulesInput>
+  }
+
+  export type AnalystUpdateWithoutCreatedRulesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
+    backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
+    authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
+    updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
+    updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
+    updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
+    createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
+    createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
+  }
+
+  export type AnalystUncheckedUpdateWithoutCreatedRulesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
+    backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
+    authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+    updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
+    createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
+  }
+
+  export type FranchiseRuleUpsertWithWhereUniqueWithoutRuleInput = {
+    where: FranchiseRuleWhereUniqueInput
+    update: XOR<FranchiseRuleUpdateWithoutRuleInput, FranchiseRuleUncheckedUpdateWithoutRuleInput>
+    create: XOR<FranchiseRuleCreateWithoutRuleInput, FranchiseRuleUncheckedCreateWithoutRuleInput>
+  }
+
+  export type FranchiseRuleUpdateWithWhereUniqueWithoutRuleInput = {
+    where: FranchiseRuleWhereUniqueInput
+    data: XOR<FranchiseRuleUpdateWithoutRuleInput, FranchiseRuleUncheckedUpdateWithoutRuleInput>
+  }
+
+  export type FranchiseRuleUpdateManyWithWhereWithoutRuleInput = {
+    where: FranchiseRuleScalarWhereInput
+    data: XOR<FranchiseRuleUpdateManyMutationInput, FranchiseRuleUncheckedUpdateManyWithoutRuleInput>
+  }
+
+  export type RuleDocumentUpsertWithWhereUniqueWithoutRuleInput = {
+    where: RuleDocumentWhereUniqueInput
+    update: XOR<RuleDocumentUpdateWithoutRuleInput, RuleDocumentUncheckedUpdateWithoutRuleInput>
+    create: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput>
+  }
+
+  export type RuleDocumentUpdateWithWhereUniqueWithoutRuleInput = {
+    where: RuleDocumentWhereUniqueInput
+    data: XOR<RuleDocumentUpdateWithoutRuleInput, RuleDocumentUncheckedUpdateWithoutRuleInput>
+  }
+
+  export type RuleDocumentUpdateManyWithWhereWithoutRuleInput = {
+    where: RuleDocumentScalarWhereInput
+    data: XOR<RuleDocumentUpdateManyMutationInput, RuleDocumentUncheckedUpdateManyWithoutRuleInput>
+  }
+
+  export type RuleDocumentScalarWhereInput = {
+    AND?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
+    OR?: RuleDocumentScalarWhereInput[]
+    NOT?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
+    ruleId?: IntFilter<"RuleDocument"> | number
+    documentId?: IntFilter<"RuleDocument"> | number
+    linkedAt?: DateTimeFilter<"RuleDocument"> | Date | string
   }
 
   export type FranchiseCreateWithoutRulesInput = {
@@ -25289,74 +26931,32 @@ export namespace Prisma {
     create: XOR<FranchiseCreateWithoutRulesInput, FranchiseUncheckedCreateWithoutRulesInput>
   }
 
-  export type RuleDocumentCreateWithoutRuleInput = {
-    linkedAt?: Date | string
-    document: DocumentCreateNestedOneWithoutRuleLinksInput
+  export type BusinessRuleCreateWithoutFranchisesInput = {
+    title: string
+    category?: string | null
+    content?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    author: AnalystCreateNestedOneWithoutCreatedRulesInput
+    documentLinks?: RuleDocumentCreateNestedManyWithoutRuleInput
   }
 
-  export type RuleDocumentUncheckedCreateWithoutRuleInput = {
-    documentId: number
-    linkedAt?: Date | string
+  export type BusinessRuleUncheckedCreateWithoutFranchisesInput = {
+    id?: number
+    title: string
+    category?: string | null
+    content?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    authorId: number
+    documentLinks?: RuleDocumentUncheckedCreateNestedManyWithoutRuleInput
   }
 
-  export type RuleDocumentCreateOrConnectWithoutRuleInput = {
-    where: RuleDocumentWhereUniqueInput
-    create: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput>
-  }
-
-  export type RuleDocumentCreateManyRuleInputEnvelope = {
-    data: RuleDocumentCreateManyRuleInput | RuleDocumentCreateManyRuleInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type AnalystUpsertWithoutUpdatedRulesInput = {
-    update: XOR<AnalystUpdateWithoutUpdatedRulesInput, AnalystUncheckedUpdateWithoutUpdatedRulesInput>
-    create: XOR<AnalystCreateWithoutUpdatedRulesInput, AnalystUncheckedCreateWithoutUpdatedRulesInput>
-    where?: AnalystWhereInput
-  }
-
-  export type AnalystUpdateToOneWithWhereWithoutUpdatedRulesInput = {
-    where?: AnalystWhereInput
-    data: XOR<AnalystUpdateWithoutUpdatedRulesInput, AnalystUncheckedUpdateWithoutUpdatedRulesInput>
-  }
-
-  export type AnalystUpdateWithoutUpdatedRulesInput = {
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    active?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    mainResponsibilities?: FranchiseResponsibilityUpdateManyWithoutMainAnalystNestedInput
-    backupResponsibilities?: FranchiseResponsibilityUpdateManyWithoutBackupAnalystNestedInput
-    authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
-    uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
-    updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
-    updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
-    createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
-    createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
-  }
-
-  export type AnalystUncheckedUpdateWithoutUpdatedRulesInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    active?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    mainResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutMainAnalystNestedInput
-    backupResponsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutBackupAnalystNestedInput
-    authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
-    uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
-    updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
-    createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
+  export type BusinessRuleCreateOrConnectWithoutFranchisesInput = {
+    where: BusinessRuleWhereUniqueInput
+    create: XOR<BusinessRuleCreateWithoutFranchisesInput, BusinessRuleUncheckedCreateWithoutFranchisesInput>
   }
 
   export type FranchiseUpsertWithoutRulesInput = {
@@ -25399,50 +26999,61 @@ export namespace Prisma {
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
   }
 
-  export type RuleDocumentUpsertWithWhereUniqueWithoutRuleInput = {
-    where: RuleDocumentWhereUniqueInput
-    update: XOR<RuleDocumentUpdateWithoutRuleInput, RuleDocumentUncheckedUpdateWithoutRuleInput>
-    create: XOR<RuleDocumentCreateWithoutRuleInput, RuleDocumentUncheckedCreateWithoutRuleInput>
+  export type BusinessRuleUpsertWithoutFranchisesInput = {
+    update: XOR<BusinessRuleUpdateWithoutFranchisesInput, BusinessRuleUncheckedUpdateWithoutFranchisesInput>
+    create: XOR<BusinessRuleCreateWithoutFranchisesInput, BusinessRuleUncheckedCreateWithoutFranchisesInput>
+    where?: BusinessRuleWhereInput
   }
 
-  export type RuleDocumentUpdateWithWhereUniqueWithoutRuleInput = {
-    where: RuleDocumentWhereUniqueInput
-    data: XOR<RuleDocumentUpdateWithoutRuleInput, RuleDocumentUncheckedUpdateWithoutRuleInput>
+  export type BusinessRuleUpdateToOneWithWhereWithoutFranchisesInput = {
+    where?: BusinessRuleWhereInput
+    data: XOR<BusinessRuleUpdateWithoutFranchisesInput, BusinessRuleUncheckedUpdateWithoutFranchisesInput>
   }
 
-  export type RuleDocumentUpdateManyWithWhereWithoutRuleInput = {
-    where: RuleDocumentScalarWhereInput
-    data: XOR<RuleDocumentUpdateManyMutationInput, RuleDocumentUncheckedUpdateManyWithoutRuleInput>
+  export type BusinessRuleUpdateWithoutFranchisesInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    author?: AnalystUpdateOneRequiredWithoutCreatedRulesNestedInput
+    documentLinks?: RuleDocumentUpdateManyWithoutRuleNestedInput
   }
 
-  export type RuleDocumentScalarWhereInput = {
-    AND?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
-    OR?: RuleDocumentScalarWhereInput[]
-    NOT?: RuleDocumentScalarWhereInput | RuleDocumentScalarWhereInput[]
-    ruleId?: IntFilter<"RuleDocument"> | number
-    documentId?: IntFilter<"RuleDocument"> | number
-    linkedAt?: DateTimeFilter<"RuleDocument"> | Date | string
+  export type BusinessRuleUncheckedUpdateWithoutFranchisesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authorId?: IntFieldUpdateOperationsInput | number
+    documentLinks?: RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleCreateWithoutDocumentLinksInput = {
     title: string
     category?: string | null
     content?: string | null
+    active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedRulesInput
-    franchise: FranchiseCreateNestedOneWithoutRulesInput
+    author: AnalystCreateNestedOneWithoutCreatedRulesInput
+    franchises?: FranchiseRuleCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleUncheckedCreateWithoutDocumentLinksInput = {
     id?: number
-    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
+    active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    updatedById?: number | null
+    authorId: number
+    franchises?: FranchiseRuleUncheckedCreateNestedManyWithoutRuleInput
   }
 
   export type BusinessRuleCreateOrConnectWithoutDocumentLinksInput = {
@@ -25495,21 +27106,23 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedRulesNestedInput
-    franchise?: FranchiseUpdateOneRequiredWithoutRulesNestedInput
+    author?: AnalystUpdateOneRequiredWithoutCreatedRulesNestedInput
+    franchises?: FranchiseRuleUpdateManyWithoutRuleNestedInput
   }
 
   export type BusinessRuleUncheckedUpdateWithoutDocumentLinksInput = {
     id?: IntFieldUpdateOperationsInput | number
-    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
+    authorId?: IntFieldUpdateOperationsInput | number
+    franchises?: FranchiseRuleUncheckedUpdateManyWithoutRuleNestedInput
   }
 
   export type DocumentUpsertWithoutRuleLinksInput = {
@@ -25561,7 +27174,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteCreateNestedManyWithoutAuthorInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
@@ -25581,7 +27194,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteUncheckedCreateNestedManyWithoutAuthorInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
@@ -25606,7 +27219,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
   }
@@ -25626,7 +27239,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
   }
@@ -25720,7 +27333,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteUpdateManyWithoutAuthorNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
@@ -25740,7 +27353,7 @@ export namespace Prisma {
     authoredNotes?: FranchiseNoteUncheckedUpdateManyWithoutAuthorNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
@@ -25771,7 +27384,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
   }
@@ -25791,7 +27404,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
   }
@@ -25876,7 +27489,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
   }
@@ -25896,7 +27509,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
   }
@@ -25978,7 +27591,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
     createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
   }
@@ -25998,7 +27611,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
   }
@@ -26168,7 +27781,7 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
   }
@@ -26183,7 +27796,7 @@ export namespace Prisma {
     updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
   }
@@ -26239,7 +27852,7 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
   }
@@ -26254,7 +27867,7 @@ export namespace Prisma {
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
   }
@@ -26305,7 +27918,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
   }
@@ -26325,7 +27938,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
   }
@@ -26407,7 +28020,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
   }
@@ -26427,7 +28040,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
   }
@@ -26593,7 +28206,7 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteCreateNestedManyWithoutFranchiseInput
   }
@@ -26608,7 +28221,7 @@ export namespace Prisma {
     updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     notes?: FranchiseNoteUncheckedCreateNestedManyWithoutFranchiseInput
   }
@@ -26662,7 +28275,7 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
   }
@@ -26677,7 +28290,7 @@ export namespace Prisma {
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
   }
@@ -26721,7 +28334,7 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystCreateNestedOneWithoutUpdatedFranchisesInput
     responsibilities?: FranchiseResponsibilityCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationCreateNestedManyWithoutFranchiseInput
   }
@@ -26736,7 +28349,7 @@ export namespace Prisma {
     updatedById?: number | null
     responsibilities?: FranchiseResponsibilityUncheckedCreateNestedManyWithoutFranchiseInput
     contacts?: FranchiseContactUncheckedCreateNestedManyWithoutFranchiseInput
-    rules?: BusinessRuleUncheckedCreateNestedManyWithoutFranchiseInput
+    rules?: FranchiseRuleUncheckedCreateNestedManyWithoutFranchiseInput
     customizations?: FranchiseCustomizationUncheckedCreateNestedManyWithoutFranchiseInput
     integrations?: FranchiseIntegrationUncheckedCreateNestedManyWithoutFranchiseInput
   }
@@ -26759,7 +28372,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationCreateNestedManyWithoutAuthorInput
@@ -26779,7 +28392,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedCreateNestedManyWithoutUploadedByInput
     updatedFranchises?: FranchiseUncheckedCreateNestedManyWithoutLastUpdatedByInput
     updatedContacts?: FranchiseContactUncheckedCreateNestedManyWithoutLastUpdatedByInput
-    updatedRules?: BusinessRuleUncheckedCreateNestedManyWithoutLastUpdatedByInput
+    createdRules?: BusinessRuleUncheckedCreateNestedManyWithoutAuthorInput
     updatedDocuments?: DocumentUncheckedCreateNestedManyWithoutLastUpdatedByInput
     createdCustomizations?: CustomizationUncheckedCreateNestedManyWithoutAuthorInput
     createdIntegrations?: IntegrationUncheckedCreateNestedManyWithoutAuthorInput
@@ -26810,7 +28423,7 @@ export namespace Prisma {
     lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedFranchisesNestedInput
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
   }
@@ -26825,7 +28438,7 @@ export namespace Prisma {
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
   }
@@ -26854,7 +28467,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUpdateManyWithoutAuthorNestedInput
@@ -26874,7 +28487,7 @@ export namespace Prisma {
     uploadedDocuments?: DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
     updatedFranchises?: FranchiseUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     updatedContacts?: FranchiseContactUncheckedUpdateManyWithoutLastUpdatedByNestedInput
-    updatedRules?: BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByNestedInput
+    createdRules?: BusinessRuleUncheckedUpdateManyWithoutAuthorNestedInput
     updatedDocuments?: DocumentUncheckedUpdateManyWithoutLastUpdatedByNestedInput
     createdCustomizations?: CustomizationUncheckedUpdateManyWithoutAuthorNestedInput
     createdIntegrations?: IntegrationUncheckedUpdateManyWithoutAuthorNestedInput
@@ -26939,12 +28552,12 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type BusinessRuleCreateManyLastUpdatedByInput = {
+  export type BusinessRuleCreateManyAuthorInput = {
     id?: number
-    franchiseId: number
     title: string
     category?: string | null
     content?: string | null
+    active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -27100,7 +28713,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     responsibilities?: FranchiseResponsibilityUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUpdateManyWithoutFranchiseNestedInput
@@ -27115,7 +28728,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     responsibilities?: FranchiseResponsibilityUncheckedUpdateManyWithoutFranchiseNestedInput
     contacts?: FranchiseContactUncheckedUpdateManyWithoutFranchiseNestedInput
-    rules?: BusinessRuleUncheckedUpdateManyWithoutFranchiseNestedInput
+    rules?: FranchiseRuleUncheckedUpdateManyWithoutFranchiseNestedInput
     customizations?: FranchiseCustomizationUncheckedUpdateManyWithoutFranchiseNestedInput
     integrations?: FranchiseIntegrationUncheckedUpdateManyWithoutFranchiseNestedInput
     notes?: FranchiseNoteUncheckedUpdateManyWithoutFranchiseNestedInput
@@ -27165,33 +28778,35 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type BusinessRuleUpdateWithoutLastUpdatedByInput = {
+  export type BusinessRuleUpdateWithoutAuthorInput = {
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    franchise?: FranchiseUpdateOneRequiredWithoutRulesNestedInput
+    franchises?: FranchiseRuleUpdateManyWithoutRuleNestedInput
     documentLinks?: RuleDocumentUpdateManyWithoutRuleNestedInput
   }
 
-  export type BusinessRuleUncheckedUpdateWithoutLastUpdatedByInput = {
+  export type BusinessRuleUncheckedUpdateWithoutAuthorInput = {
     id?: IntFieldUpdateOperationsInput | number
-    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    franchises?: FranchiseRuleUncheckedUpdateManyWithoutRuleNestedInput
     documentLinks?: RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput
   }
 
-  export type BusinessRuleUncheckedUpdateManyWithoutLastUpdatedByInput = {
+  export type BusinessRuleUncheckedUpdateManyWithoutAuthorInput = {
     id?: IntFieldUpdateOperationsInput | number
-    franchiseId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -27310,14 +28925,13 @@ export namespace Prisma {
     updatedById?: number | null
   }
 
-  export type BusinessRuleCreateManyFranchiseInput = {
+  export type FranchiseRuleCreateManyFranchiseInput = {
     id?: number
-    title: string
-    category?: string | null
-    content?: string | null
-    createdAt?: Date | string
+    ruleId: number
+    active?: boolean
+    activatedAt?: Date | string
+    deactivatedAt?: Date | string | null
     updatedAt?: Date | string
-    updatedById?: number | null
   }
 
   export type FranchiseCustomizationCreateManyFranchiseInput = {
@@ -27410,35 +29024,30 @@ export namespace Prisma {
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type BusinessRuleUpdateWithoutFranchiseInput = {
-    title?: StringFieldUpdateOperationsInput | string
-    category?: NullableStringFieldUpdateOperationsInput | string | null
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  export type FranchiseRuleUpdateWithoutFranchiseInput = {
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastUpdatedBy?: AnalystUpdateOneWithoutUpdatedRulesNestedInput
-    documentLinks?: RuleDocumentUpdateManyWithoutRuleNestedInput
+    rule?: BusinessRuleUpdateOneRequiredWithoutFranchisesNestedInput
   }
 
-  export type BusinessRuleUncheckedUpdateWithoutFranchiseInput = {
+  export type FranchiseRuleUncheckedUpdateWithoutFranchiseInput = {
     id?: IntFieldUpdateOperationsInput | number
-    title?: StringFieldUpdateOperationsInput | string
-    category?: NullableStringFieldUpdateOperationsInput | string | null
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ruleId?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
-    documentLinks?: RuleDocumentUncheckedUpdateManyWithoutRuleNestedInput
   }
 
-  export type BusinessRuleUncheckedUpdateManyWithoutFranchiseInput = {
+  export type FranchiseRuleUncheckedUpdateManyWithoutFranchiseInput = {
     id?: IntFieldUpdateOperationsInput | number
-    title?: StringFieldUpdateOperationsInput | string
-    category?: NullableStringFieldUpdateOperationsInput | string | null
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ruleId?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type FranchiseCustomizationUpdateWithoutFranchiseInput = {
@@ -27516,9 +29125,44 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type FranchiseRuleCreateManyRuleInput = {
+    id?: number
+    franchiseId: number
+    active?: boolean
+    activatedAt?: Date | string
+    deactivatedAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
   export type RuleDocumentCreateManyRuleInput = {
     documentId: number
     linkedAt?: Date | string
+  }
+
+  export type FranchiseRuleUpdateWithoutRuleInput = {
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    franchise?: FranchiseUpdateOneRequiredWithoutRulesNestedInput
+  }
+
+  export type FranchiseRuleUncheckedUpdateWithoutRuleInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FranchiseRuleUncheckedUpdateManyWithoutRuleInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    franchiseId?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deactivatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RuleDocumentUpdateWithoutRuleInput = {

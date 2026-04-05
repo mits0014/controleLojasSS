@@ -7,6 +7,7 @@ export interface ICustomizationService {
   createCustomization(data: CreateCustomizationDTO, authorId: number): Promise<CustomizationResponseDTO>;
   getFranchiseCustomizations(franchiseId: number): Promise<FranchiseCustomizationDTO[]>;
   activateFranchiseCustomization(franchiseId: number, customizationId: number): Promise<FranchiseCustomizationDTO>;
+  deactivateFranchiseCustomization(franchiseId: number, customizationId: number): Promise<void>;
   updateCustomization(id: number, data: Partial<CreateCustomizationDTO>, authorId: number): Promise<CustomizationResponseDTO>;
   deleteCustomization(id: number, authorId: number): Promise<void>;
 }

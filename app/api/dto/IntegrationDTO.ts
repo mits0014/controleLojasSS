@@ -17,7 +17,7 @@ export interface IntegrationResponseDTO {
   authorId: number;
   createdAt: Date;
   updatedAt: Date;
-  integrationDocuments?: IntegrationDocumentDTO[] | null;
+  documentLinks?: IntegrationDocumentDTO[] | null;
 }
 
 export interface FranchiseIntegrationDTO {

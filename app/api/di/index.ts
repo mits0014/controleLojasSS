@@ -62,5 +62,13 @@ const noteRepository = new NoteRepository();
 const noteService = new NoteService(noteRepository);
 export const noteController = new NoteController(noteService);
 
+import { ContactRepository } from '../repository/ContactRepository';
+import { ContactService } from '../service/ContactService';
+import { ContactController } from '../controller/ContactController';
+
+const contactRepository = new ContactRepository();
+const contactService = new ContactService(contactRepository);
+export const contactController = new ContactController(contactService);
+
 import { AuthService } from '../service/AuthService';
 export const authService = new AuthService(analystRepository);

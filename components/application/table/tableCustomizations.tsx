@@ -36,12 +36,18 @@ const defaultCustomizations: CustomizationsApiResponse = {
 
 interface TableProps {
     customizationsData?: CustomizationsApiResponse;
+    franchiseId?: string;
 }
 
-export const TableCustomizations = ({ customizationsData = defaultCustomizations }: TableProps) => {
+export const TableCustomizations = ({ customizationsData = defaultCustomizations, franchiseId }: TableProps) => {
     const router = useRouter();
     const itemsPerPage = 10;
     const [currentPage, setCurrentPage] = useState(1);
+
+    const [filterFranchiseId, setFilterFranchiseId] = useState<string>('all');
+    const [searchTerm, setSearchTerm] = useState('');
+    const [localData, setLocalData] = useState<Customization[]>(customizationsData?.data || []);
+    const [refreshTrigger, setRefreshTrigger] = useState(0);
 
     const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
         column: "name",
@@ -52,6 +58,7 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
     const [editingId, setEditingId] = useState<number | null>(null);
     const [editData, setEditData] = useState<{ name: string, description: string, active: boolean, documentIds: number[] }>({ name: '', description: '', active: false, documentIds: [] });
     const [isSaving, setIsSaving] = useState(false);
+    const [isUnlinking, setIsUnlinking] = useState(false);
 
     // Delete UI States
     const [deletingId, setDeletingId] = useState<number | null>(null);
@@ -64,18 +71,75 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
     const [franchises, setFranchises] = useState<{ id: number; name: string }[]>([]);
     const [selectedFranchiseId, setSelectedFranchiseId] = useState<number | null>(null);
 
-    // Fetch franchises para o Modal de Ligar
+    // Fetch franchises para o Modal de Ligar e para o Filtro
     useEffect(() => {
-        if (isLinkModalOpen) {
+        const token = getAuthToken();
+        fetch('/api/routes/franchises', { headers: { Authorization: `Bearer ${token}` } })
+            .then(r => r.json())
+            .then(res => {
+                if (res.success && res.data) setFranchises(res.data);
+            })
+            .catch(e => console.error("Falha ao buscar franquias", e));
+    }, []);
+
+    // Effect para atualizar os dados baseados no filtro de Franquia
+    useEffect(() => {
+        const fetchFilters = async () => {
             const token = getAuthToken();
-            fetch('/api/routes/franchises', { headers: { Authorization: `Bearer ${token}` }})
-                .then(r => r.json())
-                .then(res => {
-                    if (res.success && res.data) setFranchises(res.data);
-                })
-                .catch(e => console.error("Falha ao buscar franquias", e));
-        }
-    }, [isLinkModalOpen]);
+            const headers = { Authorization: `Bearer ${token}` };
+
+            // ✅ Se vier franchiseId via prop → ignora filtro
+            if (franchiseId) {
+                const res = await fetch(`/api/routes/franchises/${franchiseId}/customizations`, { headers });
+                const json = await res.json();
+
+                if (json.success) {
+                    const mapped = json.data.map((c: any) => ({
+                        id: c.customizationId,
+                        name: c.customizationName,
+                        description: null,
+                        active: c.active,
+                        createdAt: c.activatedAt,
+                        updatedAt: c.updatedAt,
+                        documentLinks: c.customizationDocuments,
+                    }));
+
+                    setLocalData(mapped);
+                }
+
+                return;
+            }
+
+            // ✅ Se não tiver franchiseId e filtro for ALL
+            if (filterFranchiseId === 'all') {
+                const res = await fetch('/api/routes/customizations', { headers });
+                const json = await res.json();
+
+                if (json.success) setLocalData(json.data);
+                return;
+            }
+
+            // ✅ Caso contrário usa filtro
+            const res = await fetch(`/api/routes/franchises/${filterFranchiseId}/customizations`, { headers });
+            const json = await res.json();
+
+            if (json.success) {
+                const mapped = json.data.map((c: any) => ({
+                    id: c.customizationId,
+                    name: c.customizationName,
+                    description: null,
+                    active: c.active,
+                    createdAt: c.activatedAt,
+                    updatedAt: c.updatedAt,
+                    documentLinks: c.customizationDocuments,
+                }));
+
+                setLocalData(mapped);
+            }
+        };
+
+        fetchFilters();
+    }, [filterFranchiseId, franchiseId, refreshTrigger]); // ✅ adicionar franchiseId e refreshTrigger aqui
 
     const handleLinkToFranchise = async () => {
         if (!selectedFranchiseId) return;
@@ -83,7 +147,7 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
         try {
             const token = getAuthToken();
             const keysArray = selectedKeys === "all" ? customizationsData.data.map(d => d.id) : Array.from(selectedKeys as Set<number>);
-            
+
             for (const custId of keysArray) {
                 await fetch(`/api/routes/franchises/${selectedFranchiseId}/customizations`, {
                     method: 'POST',
@@ -95,6 +159,8 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
             setSelectedKeys(new Set());
             setSelectedFranchiseId(null);
             alert('Customizações vinculadas com sucesso!');
+            setRefreshTrigger(prev => prev + 1);
+            router.refresh();
         } catch (e) {
             console.error(e);
             alert('Erro ao vincular customizações.');
@@ -103,9 +169,36 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
         }
     };
 
+    const handleUnlinkFromFranchise = async () => {
+        if (!franchiseId) return;
+        if (!confirm('Tem certeza que deseja desvincular as customizações selecionadas desta franquia?')) return;
+        setIsUnlinking(true);
+        try {
+            const token = getAuthToken();
+            const keysArray = selectedKeys === "all" ? customizationsData.data.map(d => d.id) : Array.from(selectedKeys as Set<number>);
+
+            for (const custId of keysArray) {
+                await fetch(`/api/routes/franchises/${franchiseId}/customizations`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                    body: JSON.stringify({ customizationId: custId })
+                });
+            }
+            setSelectedKeys(new Set());
+            alert('Customizações desvinculadas com sucesso!');
+            setRefreshTrigger(prev => prev + 1);
+            router.refresh();
+        } catch (e) {
+            console.error(e);
+            alert('Erro ao desvincular customizações.');
+        } finally {
+            setIsUnlinking(false);
+        }
+    };
+
     // Create UI States
     const [isCreating, setIsCreating] = useState(false);
-    const [createData, setCreateData] = useState<{name?: string, description?: string, documentIds?: number[]}>({ name: '', description: '', documentIds: [] });
+    const [createData, setCreateData] = useState<{ name?: string, description?: string, documentIds?: number[] }>({ name: '', description: '', documentIds: [] });
     const [isSavingNew, setIsSavingNew] = useState(false);
 
     // Auth Token Extractor (Client Side)
@@ -116,6 +209,7 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
 
     // Actions
     const handleRefresh = () => {
+        setRefreshTrigger(prev => prev + 1);
         router.refresh();
     };
 
@@ -134,6 +228,7 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
             if (res.ok) {
                 setIsCreating(false);
                 setCreateData({ name: '', description: '', documentIds: [] });
+                setRefreshTrigger(prev => prev + 1);
                 router.refresh();
             } else {
                 alert('Falha ao criar customização. Verifique suas permissões.');
@@ -169,6 +264,7 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
             });
             if (res.ok) {
                 setEditingId(null);
+                setRefreshTrigger(prev => prev + 1);
                 router.refresh();
             } else {
                 alert('Falha ao atualizar a customização.');
@@ -186,7 +282,8 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
     };
 
     const handleConfirmDelete = async (id: number, expectedName: string) => {
-        if (deleteConfirmName !== expectedName) {
+        const normalize = (str: string) => str.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (normalize(deleteConfirmName) !== normalize(expectedName)) {
             alert("O nome digitado não confere com o original.");
             return;
         }
@@ -202,6 +299,7 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
             });
             if (res.ok) {
                 setDeletingId(null);
+                setRefreshTrigger(prev => prev + 1);
                 router.refresh();
             } else {
                 alert('Falha ao excluir a customização. Verifique dependências.');
@@ -214,11 +312,13 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
     };
 
     const sortedItems = useMemo(() => {
-        if (!customizationsData?.data || !Array.isArray(customizationsData.data)) {
-            return [];
+        let filtered = [...localData];
+
+        if (searchTerm) {
+            filtered = filtered.filter(a => a.name.toLowerCase().includes(searchTerm.toLowerCase()));
         }
 
-        return [...customizationsData.data].sort((a, b) => {
+        return filtered.sort((a, b) => {
             const first = a[sortDescriptor.column as keyof typeof a];
             const second = b[sortDescriptor.column as keyof typeof b];
 
@@ -235,7 +335,7 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
             }
             return 0;
         });
-    }, [customizationsData.data, sortDescriptor]);
+    }, [localData, sortDescriptor, searchTerm]);
 
     const totalPages = Math.ceil(sortedItems.length / itemsPerPage) || 1;
 
@@ -253,12 +353,39 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
                     badge={`${sortedItems.length} registros`}
                     contentTrailing={
                         <div className="flex items-center gap-3 absolute top-5 right-4 md:right-6">
-                            <div className="flex flex-col md:flex-row gap-3">
+                            <input
+                                type="text"
+                                placeholder="Procurar customização..."
+                                value={searchTerm}
+                                onChange={e => setSearchTerm(e.target.value)}
+                                className="hidden md:block w-48 border border-primary bg-primary px-3 py-1.5 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none shadow-sm"
+                            />{!franchiseId && (
+                                <select
+                                    value={filterFranchiseId}
+                                    onChange={e => setFilterFranchiseId(e.target.value)}
+                                    className="hidden xl:block border border-primary bg-primary px-3 py-1.5 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none shadow-sm cursor-pointer"
+                                >
+                                    <option value="all">Todas as Loja</option>
+                                    {franchises.map(f => (
+                                        <option key={f.id} value={f.id}>
+                                            {f.name}
+                                        </option>
+                                    ))}
+                                </select>
+                            )}
+                            <div className="flex flex-col md:flex-row gap-3 ml-2">
                                 {((selectedKeys !== "all" && selectedKeys.size > 0) || selectedKeys === "all") && (
-                                    <Button onClick={() => setIsLinkModalOpen(true)} size="sm" color="secondary" className="w-full md:w-auto border-brand-solid text-brand-solid hover:bg-brand-super_light transition-colors">
-                                        <Link className="w-4 h-4 mr-2" />
-                                        Vincular ({selectedKeys === "all" ? customizationsData.data.length : selectedKeys.size})
-                                    </Button>
+                                    franchiseId ? (
+                                        <Button onClick={handleUnlinkFromFranchise} disabled={isUnlinking} size="sm" color="secondary" className="w-full md:w-auto border-error-primary text-error-primary hover:bg-error-secondary transition-colors">
+                                            <Trash01 className="w-4 h-4 mr-2" />
+                                            {isUnlinking ? "Desvinculando..." : `Desvincular (${selectedKeys === "all" ? customizationsData.data.length : selectedKeys.size})`}
+                                        </Button>
+                                    ) : (
+                                        <Button onClick={() => setIsLinkModalOpen(true)} size="sm" color="secondary" className="w-full md:w-auto border-brand-solid text-brand-solid hover:bg-brand-super_light transition-colors">
+                                            <Link className="w-4 h-4 mr-2" />
+                                            Vincular ({selectedKeys === "all" ? customizationsData.data.length : selectedKeys.size})
+                                        </Button>
+                                    )
                                 )}
                                 <Button
                                     onClick={() => setIsCreating(true)}
@@ -281,12 +408,12 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
                     }
                 />
                 <div className="overflow-x-auto">
-                    <Table 
-                        aria-label="Customizations" 
-                        selectionMode="multiple" 
+                    <Table
+                        aria-label="Customizations"
+                        selectionMode="multiple"
                         selectedKeys={selectedKeys}
                         onSelectionChange={setSelectedKeys}
-                        sortDescriptor={sortDescriptor} 
+                        sortDescriptor={sortDescriptor}
                         onSortChange={setSortDescriptor}
                     >
                         <Table.Header className="bg-primary hover:bg-transparent">
@@ -408,7 +535,7 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
                     <div className="bg-primary p-6 rounded-xl shadow-xl border border-secondary max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
                         <h3 className="text-lg font-semibold text-primary mb-2">Confirmar Exclusão</h3>
                         <p className="text-sm text-secondary mb-5 leading-relaxed">
-                            Para excluir, digite o nome exato <strong>{customizationsData.data.find(a => a.id === deletingId)?.name}</strong> abaixo:
+                            Para excluir, digite o nome exato <strong>{localData.find(a => a.id === deletingId)?.name}</strong> abaixo:
                         </p>
                         <input
                             autoFocus
@@ -427,8 +554,8 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
                                 Cancelar
                             </button>
                             <button
-                                onClick={() => handleConfirmDelete(deletingId, customizationsData.data.find(a => a.id === deletingId)?.name || "")}
-                                disabled={isDeleting || deleteConfirmName !== customizationsData.data.find(a => a.id === deletingId)?.name}
+                                onClick={() => handleConfirmDelete(deletingId, localData.find(a => a.id === deletingId)?.name || "")}
+                                disabled={isDeleting || deleteConfirmName.trim().toLowerCase().replace(/\s+/g, ' ') !== (localData.find(a => a.id === deletingId)?.name || "").trim().toLowerCase().replace(/\s+/g, ' ')}
                                 className="px-4 py-2 bg-error-primary text-white rounded-lg hover:bg-error-primary_hover shadow-sm text-sm font-medium transition-colors disabled:opacity-50"
                             >
                                 {isDeleting ? "Excluindo..." : "Confirmar"}
@@ -468,9 +595,9 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
                             </div>
 
                             <div className="mt-2">
-                                <DocumentPicker 
-                                  selectedIds={createData.documentIds || []} 
-                                  onChange={ids => setCreateData(prev => ({...prev, documentIds: ids}))}
+                                <DocumentPicker
+                                    selectedIds={createData.documentIds || []}
+                                    onChange={ids => setCreateData(prev => ({ ...prev, documentIds: ids }))}
                                 />
                             </div>
                         </div>
@@ -506,7 +633,7 @@ export const TableCustomizations = ({ customizationsData = defaultCustomizations
                         <div className="flex flex-col gap-4 mb-6">
                             <div>
                                 <label className="block text-xs font-medium text-secondary mb-1">Franquia Destino</label>
-                                <select 
+                                <select
                                     className="w-full border border-primary bg-primary px-3 py-2 text-sm text-primary rounded-md focus:ring-1 focus:ring-brand-solid outline-none transition-all shadow-sm"
                                     value={selectedFranchiseId || ''}
                                     onChange={e => setSelectedFranchiseId(parseInt(e.target.value, 10))}

@@ -2,8 +2,7 @@ export interface CreateRuleDTO {
   title: string;
   category?: string;
   content?: string;
-  documentid?: string[];
-  documentLinks?: number[];
+  documentIds?: number[];
 }
 
 export interface RuleDocumentDTO {
@@ -14,12 +13,25 @@ export interface RuleDocumentDTO {
 
 export interface RuleResponseDTO {
   id: number;
-  franchiseId?: number;
   title: string;
   category: string | null;
-  documentLinks?: RuleDocumentDTO[];
   content: string | null;
+  active: boolean;
   createdAt: Date;
   updatedAt: Date;
-  updatedById: number | null;
+  authorId: number;
+  documentLinks?: RuleDocumentDTO[] | null;
+}
+
+export interface FranchiseRuleDTO {
+  id: number;
+  franchiseId: number;
+  franchiseName: string;
+  ruleId: number;
+  ruleTitle: string;
+  ruleDocuments?: RuleDocumentDTO[];
+  active: boolean;
+  activatedAt: Date;
+  deactivatedAt: Date | null;
+  updatedAt: Date;
 }

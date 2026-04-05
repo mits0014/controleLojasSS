@@ -10,3 +10,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   const resolvedParams = await params;
   return customizationController.activateFranchiseCustomization(request, { params: resolvedParams });
 }
+
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = await params;
+  return customizationController.deactivateFranchiseCustomization(request, { params: resolvedParams });
+}

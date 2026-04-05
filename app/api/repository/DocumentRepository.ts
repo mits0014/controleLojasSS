@@ -117,7 +117,7 @@ export class DocumentRepository implements IDocumentRepository {
     return prisma.document.findMany({
       where: {
         OR: [
-          { ruleLinks: { some: { rule: { franchiseId } } } },
+          { ruleLinks: { some: { rule: { franchises: { some: { franchiseId } } } } } },
           { customizationLinks: { some: { customization: { franchises: { some: { franchiseId } } } } } },
           { integrationLinks: { some: { integration: { franchises: { some: { franchiseId } } } } } }
         ]

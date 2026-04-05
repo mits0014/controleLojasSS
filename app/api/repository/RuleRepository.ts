@@ -1,12 +1,86 @@
 import { prisma } from '../infra/prisma';
 import { IRuleRepository } from '../domain/IRuleRepository';
-import { CreateRuleDTO, RuleResponseDTO } from '../dto/RuleDTO';
+import { CreateRuleDTO, RuleResponseDTO, FranchiseRuleDTO } from '../dto/RuleDTO';
 
 export class RuleRepository implements IRuleRepository {
+  async findById(id: number): Promise<RuleResponseDTO | null> {
+    const record = await prisma.businessRule.findUnique({
+      where: { id },
+      include: {
+        documentLinks: {
+          include: {
+            document: {
+              select: {
+                id: true,
+                nameFile: true,
+                filePath: true
+              }
+            }
+          }
+        },
+      },
+    });
 
-  async findByName(name: string): Promise<RuleResponseDTO[]> {
-     // 1. Limpar e preparar os termos de busca
-    const terms = name
+    if (!record) {
+      return null;
+    }
+
+    return {
+      id: record.id,
+      title: record.title,
+      category: record.category,
+      content: record.content,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      active: record.active,
+      documentLinks: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
+    };
+  }
+
+  async findAll(): Promise<RuleResponseDTO[]> {
+    console.log('Repository: Fetching all rules');
+    const records = await prisma.businessRule.findMany({
+      orderBy: { title: 'asc' },
+      include: {
+        documentLinks: {
+          include: {
+            document: {
+              select: {
+                id: true,
+                nameFile: true,
+                filePath: true
+              }
+            }
+          }
+        },
+      },
+    });
+
+    return records.map(record => ({
+      id: record.id,
+      title: record.title,
+      category: record.category,
+      content: record.content,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      active: record.active,
+      documentLinks: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
+    }));
+  }
+
+  async findByName(title: string): Promise<RuleResponseDTO[]> {
+    // 1. Limpar e preparar os termos de busca
+    const terms = title
       .trim()
       .split('%') // Divide por porcentagem
       .filter(t => t.length > 2)
@@ -23,18 +97,18 @@ export class RuleRepository implements IRuleRepository {
     SELECT 
       a."id",
       a."title",
-      a."category",
-      a."content",
+      a."description",
+      a."authorId",
       a."createdAt",
       a."updatedAt",
-      a."updatedById",
+      a."active",
       ts_rank(
         to_tsvector('portuguese', unaccent(a."title")), 
         to_tsquery('portuguese', unaccent(${searchQuery}))
       ) as relevance
     FROM "BusinessRule" a
     WHERE 
-      to_tsvector('portuguese', unaccent(a."title")) @@ to_tsquery('portuguese', unaccent(${searchQuery}))
+      to_tsvector('portuguese', unaccent(a."name")) @@ to_tsquery('portuguese', unaccent(${searchQuery}))
     ORDER BY relevance DESC
     LIMIT 50
   )
@@ -52,12 +126,12 @@ export class RuleRepository implements IRuleRepository {
   LEFT JOIN "Document" c ON b."documentId" = c."id"
   GROUP BY 
     sc."id", 
-    sc."title", 
-    sc."category", 
-    sc."content", 
+    sc."name", 
+    sc."description", 
+    sc."authorId", 
     sc."createdAt", 
     sc."updatedAt", 
-    sc."updatedById",
+    sc."active", 
     sc.relevance
   ORDER BY sc.relevance DESC;
 `;
@@ -67,175 +141,27 @@ export class RuleRepository implements IRuleRepository {
       title: doc.title,
       category: doc.category,
       content: doc.content,
+      authorId: doc.authorId,
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
-      updatedById: doc.updatedById,
+      active: doc.active,
       documentLinks: doc.documentLinks,
     }));
   }
 
-  async update(id: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO> {
-    const record = await prisma.businessRule.update({
-      where: { id },
-      data: {
-        title: data.title,
-        category: data.category,
-        content: data.content,
-        updatedById: authorId,
-        documentLinks: {
-          deleteMany: {}, // Remove links antigos
-          create: (data.documentLinks || []).map(documentlink => ({
-            documentId: documentlink
-          }))
-        }
-      },
-      include: {
-        documentLinks: {
-          include: {
-            document: {
-              select: {
-                id: true,
-                nameFile: true,
-                filePath: true
-              }
-            }
-          }
-        }
-      }
-    });
-
-    return {
-      id: record.id,
-      franchiseId: record.franchiseId,
-      title: record.title,
-      category: record.category,
-      content: record.content,
-      createdAt: record.createdAt,
-      updatedAt: record.updatedAt,
-      updatedById: record.updatedById,
-      documentLinks: record.documentLinks.map(link => ({
-        id: link.document.id,
-        nameFile: link.document.nameFile,
-        filePath: link.document.filePath
-      }))
-    };
-  }
-
-  async delete(id: number, authorId: number): Promise<RuleResponseDTO> {
-    return await prisma.businessRule.delete({
-      where: { id },
-    })
-  }
-
-  async findAll(): Promise<RuleResponseDTO[]> {
-    const record = await prisma.businessRule.findMany({
-      orderBy: { createdAt: 'desc' },
-      select: {
-        id: true,
-        franchiseId: true,
-        title: true,
-        category: true,
-        content: true,
-        createdAt: true,
-        updatedAt: true,
-        updatedById: true,
-        documentLinks: {
-          select: {
-            document: {
-              select: {
-                id: true,
-                nameFile: true,
-                filePath: true
-              }
-            }
-          }
-        }
-      },
-    });
-
-    return record.map(rule => ({
-      id: rule.id,
-      franchiseId: rule.franchiseId,
-      title: rule.title,
-      category: rule.category,
-      content: rule.content,
-      createdAt: rule.createdAt,
-      updatedAt: rule.updatedAt,
-      updatedById: rule.updatedById,
-      documentLinks: rule.documentLinks.map(link => ({
-        id: link.document.id,
-        nameFile: link.document.nameFile,
-        filePath: link.document.filePath
-      })),
-    }));
-  }
-
-  async findByFranchiseId(franchiseId: number): Promise<RuleResponseDTO[]> {
-
-    const record = await prisma.businessRule.findMany({
-      where: { franchiseId: franchiseId},
-      orderBy: { createdAt: 'desc' },
-      select: {
-        id: true,
-        franchiseId: true,
-        title: true,
-        category: true,
-        content: true,
-        createdAt: true,
-        updatedAt: true,
-        updatedById: true,
-        documentLinks: {
-          select: {
-            document: {
-              select: {
-                id: true,
-                nameFile: true,
-                filePath: true
-              }
-            }
-          }
-        }
-      },
-    });
-
-    return record.map(rule => ({
-      id: rule.id,
-      franchiseId: rule.franchiseId,
-      title: rule.title,
-      category: rule.category,
-      documentLinks: rule.documentLinks.map(link => ({
-        id: link.document.id,
-        nameFile: link.document.nameFile,
-        filePath: link.document.filePath
-      })),
-      content: rule.content,
-      createdAt: rule.createdAt,
-      updatedAt: rule.updatedAt,
-      updatedById: rule.updatedById
-    }));
-  }
-
-
-
-  async findById(id: number): Promise<RuleResponseDTO | null> {
-    return prisma.businessRule.findUnique({
-      where: { id },
-    });
-  }
-
-  async create(franchiseId: number, data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO> {
+  async create(data: CreateRuleDTO, authorId: number): Promise<RuleResponseDTO> {
+    console.log("id dos documentos recebidos no repository:", data.documentIds);
     const record = await prisma.businessRule.create({
       data: {
-        franchiseId,
         title: data.title,
-        category: data.category,
         content: data.content,
-        updatedById: authorId,
+        category: data.category,
+        authorId,
         documentLinks: {
-          create: (data.documentLinks || []).map(documentLink => ({
-            documentId: documentLink
-          }))
-        }
+          create: (data.documentIds || []).map(documentId => ({
+            documentId
+          })),
+        },
       },
       include: {
         documentLinks: {
@@ -248,24 +174,169 @@ export class RuleRepository implements IRuleRepository {
               }
             }
           }
-        }
-      }
+        },
+      },
+    });
+
+    return {
+      id: record.id,
+      title: record.title,
+      category: record.category,
+      content: record.content,
+      authorId: record.authorId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      active: record.active,
+      documentLinks: record.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
+    };
+  }
+
+  async findFranchiseRules(franchiseId: number): Promise<FranchiseRuleDTO[]> {
+    const records = await prisma.franchiseRule.findMany({
+      where: { franchiseId, active: true },
+      include: {
+        rule: {
+          select: {
+            title: true,
+            documentLinks: {
+              select: {
+                document: {
+                  select: {
+                    id: true,
+                    nameFile: true,
+                    filePath: true
+                  }
+                }
+              }
+            }
+          }
+        },
+        franchise: { select: { name: true } },
+      },
+    });
+
+    return records.map(record => ({
+      id: record.id,
+      franchiseId: record.franchiseId,
+      franchiseName: record.franchise.name,
+      ruleId: record.ruleId,
+      ruleTitle: record.rule.title,
+      ruleDocuments: record.rule.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
+      active: record.active,
+      activatedAt: record.activatedAt,
+      deactivatedAt: record.deactivatedAt,
+      updatedAt: record.updatedAt,
+    }));
+
+  }
+
+  async activateForFranchise(franchiseId: number, ruleId: number): Promise<FranchiseRuleDTO> {
+    const record = await prisma.franchiseRule.create({
+      data: {
+        franchiseId,
+        ruleId,
+      },
+      include: {
+        franchise: { select: { name: true } },
+        rule: {
+          select: {
+            title: true,
+            documentLinks: {
+              select: {
+                document: {
+                  select: {
+                    id: true,
+                    nameFile: true,
+                    filePath: true
+                  }
+                }
+              }
+            }
+          },
+        },
+      },
     });
 
     return {
       id: record.id,
       franchiseId: record.franchiseId,
-      title: record.title,
+      franchiseName: record.franchise.name,
+      ruleId: record.ruleId,
+      ruleTitle: record.rule.title,
+      ruleDocuments: record.rule.documentLinks.map(link => ({
+        id: link.document.id,
+        nameFile: link.document.nameFile,
+        filePath: link.document.filePath
+      })),
+      active: record.active,
+      activatedAt: record.activatedAt,
+      deactivatedAt: record.deactivatedAt,
+      updatedAt: record.updatedAt,
+    };
+  }
+
+  async deactivateForFranchise(franchiseId: number, ruleId: number): Promise<void> {
+    await prisma.franchiseRule.deleteMany({
+      where: {
+        franchiseId,
+        ruleId,
+      }
+    });
+  }
+
+  update(id: number, data: Partial<CreateRuleDTO>, authorId: number): Promise<RuleResponseDTO> {
+    return prisma.businessRule.update({
+      where: { id },
+      data: {
+        title: data.title,
+        content: data.content,
+        category: data.category,
+        authorId,
+        documentLinks: data.documentIds ? {
+          deleteMany: {}, // Remove links antigos
+          create: data.documentIds.map(documentId => ({ documentId })) // Adiciona novos links
+        } : undefined,
+      },
+      include: {
+        documentLinks: {
+          include: {
+            document: {
+              select: {
+                id: true,
+                nameFile: true,
+                filePath: true
+              }
+            }
+          }
+        },
+      },
+    }).then(record => ({
+      id: record.id,
       category: record.category,
+      title: record.title,
       content: record.content,
+      authorId: record.authorId,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      updatedById: record.updatedById,
+      active: record.active,
       documentLinks: record.documentLinks.map(link => ({
         id: link.document.id,
         nameFile: link.document.nameFile,
         filePath: link.document.filePath
-      }))
-    };
+      })),
+    }));
+  }
+  delete(id: number, authorId: number): Promise<void> {
+    return prisma.businessRule.delete({
+      where: { id },
+    }).then(() => { });
   }
 }

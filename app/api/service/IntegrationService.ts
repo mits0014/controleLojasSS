@@ -41,4 +41,8 @@ export class IntegrationService implements IIntegrationService {
   async activateFranchiseIntegration(franchiseId: number, integrationId: number): Promise<FranchiseIntegrationDTO> {
     return this.integrationRepository.activateForFranchise(franchiseId, integrationId);
   }
+
+  async deactivateFranchiseIntegration(franchiseId: number, integrationId: number): Promise<void> {
+    return this.integrationRepository.deactivateForFranchise(franchiseId, integrationId);
+  }
 }

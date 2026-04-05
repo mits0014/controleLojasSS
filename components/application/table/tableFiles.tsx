@@ -52,7 +52,8 @@ export const Table04AlternatingFills = ({ documentsData = defaultDocuments }: Ta
     const [searchField, setSearchField] = useState<"id" | "nameFile">("nameFile");
 
     // Upload Modal States
-    const [isUploading, setIsUploading] = useState(false);
+    const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
+    const [isSubmittingUpload, setIsSubmittingUpload] = useState(false);
     const [uploadFileSelected, setUploadFileSelected] = useState<File | null>(null);
     const [uploadFileName, setUploadFileName] = useState("");
     const [uploadFileVersion, setUploadFileVersion] = useState("1.0");
@@ -74,7 +75,7 @@ export const Table04AlternatingFills = ({ documentsData = defaultDocuments }: Ta
 
     const handleConfirmUpload = async () => {
         if (!uploadFileSelected) return;
-        setIsUploading(true);
+        setIsSubmittingUpload(true);
 
         try {
             const token = getAuthToken();
@@ -130,13 +131,14 @@ export const Table04AlternatingFills = ({ documentsData = defaultDocuments }: Ta
 
             alert("Upload concluído com sucesso!");
             router.refresh();
-            setIsUploading(false);
+            setIsSubmittingUpload(false);
+            setIsUploadModalOpen(false);
             setUploadFileSelected(null);
             setUploadFileName("");
             setUploadFileVersion("1.0");
         } catch (e: any) {
             alert(`Erro: ${e.message}`);
-            setIsUploading(false);
+            setIsSubmittingUpload(false);
         }
     };
 
@@ -146,7 +148,8 @@ export const Table04AlternatingFills = ({ documentsData = defaultDocuments }: Ta
     };
 
     const handleConfirmDelete = async (id: number, expectedName: string) => {
-        if (deleteConfirmName !== expectedName) {
+        const normalize = (str: string) => str.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (normalize(deleteConfirmName) !== normalize(expectedName)) {
             alert("O nome digitado não confere com o original.");
             return;
         }
@@ -279,7 +282,7 @@ export const Table04AlternatingFills = ({ documentsData = defaultDocuments }: Ta
                                 icon={RefreshCw01}
                             />
                             <Button
-                                onClick={() => setIsUploading(true)}
+                                onClick={() => setIsUploadModalOpen(true)}
                                 size="sm"
                                 color="primary"
                                 iconLeading={UploadCloud02}
@@ -347,7 +350,7 @@ export const Table04AlternatingFills = ({ documentsData = defaultDocuments }: Ta
             </TableCard.Root>
 
             {/* Modal de Upload */}
-            {isUploading && (
+            {isUploadModalOpen && (
                 <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
                     <div className="bg-primary p-6 rounded-xl shadow-xl border border-secondary max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
                         <h3 className="text-lg font-semibold text-primary mb-2">Fazer Upload de Arquivo</h3>
@@ -405,7 +408,7 @@ export const Table04AlternatingFills = ({ documentsData = defaultDocuments }: Ta
                         <div className="flex justify-end gap-3 w-full">
                             <button
                                 onClick={() => {
-                                    setIsUploading(false);
+                                    setIsUploadModalOpen(false);
                                     setUploadFileSelected(null);
                                     setUploadFileName("");
                                     setUploadFileVersion("1.0");
@@ -416,10 +419,10 @@ export const Table04AlternatingFills = ({ documentsData = defaultDocuments }: Ta
                             </button>
                             <button
                                 onClick={handleConfirmUpload}
-                                disabled={!uploadFileSelected || isUploading}
+                                disabled={!uploadFileSelected || isSubmittingUpload}
                                 className="px-4 py-2 bg-brand-solid text-primary_on-brand rounded-lg hover:bg-brand-solid_hover shadow-sm text-sm font-medium transition-colors disabled:opacity-50"
                             >
-                                {isUploading ? "Enviando..." : "Fazer Upload"}
+                                {isSubmittingUpload ? "Enviando..." : "Fazer Upload"}
                             </button>
                         </div>
                     </div>
@@ -452,7 +455,7 @@ export const Table04AlternatingFills = ({ documentsData = defaultDocuments }: Ta
                             </button>
                             <button
                                 onClick={() => handleConfirmDelete(deletingId, documentsData?.data?.find(d => d.id === deletingId)?.nameFile || "")}
-                                disabled={isDeleting || deleteConfirmName !== documentsData?.data?.find(d => d.id === deletingId)?.nameFile}
+                                disabled={isDeleting || deleteConfirmName.trim().toLowerCase().replace(/\s+/g, ' ') !== (documentsData?.data?.find(d => d.id === deletingId)?.nameFile || "").trim().toLowerCase().replace(/\s+/g, ' ')}
                                 className="px-4 py-2 bg-error-primary text-white rounded-lg hover:bg-error-primary_hover shadow-sm text-sm font-medium transition-colors disabled:opacity-50"
                             >
                                 {isDeleting ? "Excluindo..." : "Confirmar Exclusão"}

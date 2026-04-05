@@ -11,4 +11,5 @@ export interface IIntegrationRepository {
   delete(id: number): Promise<void>;
   findFranchiseIntegrations(franchiseId: number): Promise<FranchiseIntegrationDTO[]>;
   activateForFranchise(franchiseId: number, integrationId: number): Promise<FranchiseIntegrationDTO>;
+  deactivateForFranchise(franchiseId: number, integrationId: number): Promise<void>;
 }
