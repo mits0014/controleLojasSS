@@ -12,9 +12,7 @@ export async function proxy(request: NextRequest) {
 
   // 1. Allow public routes bypassing authentication
   if (
-    pathname === '/api/routes/auth/login' || 
-    pathname === '/api/swagger' || 
-    pathname === '/api/routes/analysts' ||
+    pathname === '/api/swagger' ||
     pathname.startsWith('/api-docs')
   ) {
     return NextResponse.next();
