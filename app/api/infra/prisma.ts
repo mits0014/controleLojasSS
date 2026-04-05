@@ -1,11 +1,16 @@
 import { PrismaClient } from '../generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
+import { Pool } from 'pg';
 
 const connectionString = process.env.DATABASE_URL || '';
 
-const adapter = new PrismaPg({
+const pool = new Pool({
   connectionString,
+  ssl: { rejectUnauthorized: false },
 });
+
+// @ts-ignore: Type mismatch under node_modules
+const adapter = new PrismaPg(pool as any);
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 
