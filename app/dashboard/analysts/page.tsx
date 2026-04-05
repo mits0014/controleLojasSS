@@ -5,7 +5,8 @@ export default async function AnalystsPage() {
   const cookieStore = await cookies();
   const token = cookieStore.get("token")?.value;
 
-  const analystsData = await fetch("http://localhost:3000/api/routes/analysts", {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  const analystsData = await fetch(`${baseUrl}/api/routes/analysts`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',

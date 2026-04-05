@@ -6,14 +6,15 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
   const cookieStore = await cookies();
   const token = cookieStore.get("token")?.value;
 
-  let url = "http://localhost:3000/api/routes/documents";
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
+  let url = `${baseUrl}/api/routes/documents`;
   let isSingleObject = false;
 
   if (id) {
-    url = `http://localhost:3000/api/routes/documents/${id}`;
+    url = `${baseUrl}/api/routes/documents/${id}`;
     isSingleObject = true;
   } else if (name) {
-    url = `http://localhost:3000/api/routes/documents?name=${encodeURIComponent(name)}`;
+    url = `${baseUrl}/api/routes/documents?name=${encodeURIComponent(name)}`;
   }
 
   const documentsData = await fetch(url, {
