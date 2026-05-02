@@ -1,14 +1,14 @@
-# 🚀 Franchise Knowledge Base (Base de Conhecimento de Franquias)
+#  Franchise Knowledge Base (Base de Conhecimento de Franquias)
 
 > Uma plataforma web desenvolvida para centralizar, organizar e otimizar a gestão de conhecimento operacional e regras de negócio de franquias.
 
-## 🎯 O Problema & A Solução
+##  O Problema & A Solução
 
 **O Cenário:** Em muitas operações de suporte, regras de negócio específicas, documentações e manuais ficam dispersos nas máquinas locais dos analistas. Isso gera silos de informação, dificulta o treinamento (onboarding) de novos colaboradores e atrasa o atendimento.
 
 **A Solução:** Desenvolvi este sistema para centralizar todas essas informações em uma única plataforma na nuvem. A aplicação permite que analistas de suporte acessem rapidamente regras específicas, integrações, customizações e histórico de observações de qualquer franquia, aumentando significativamente a eficiência operacional.
 
-## 💻 Tecnologias Utilizadas
+##  Tecnologias Utilizadas
 
 Este projeto foi construído utilizando as melhores e mais modernas práticas do mercado:
 
@@ -19,7 +19,7 @@ Este projeto foi construído utilizando as melhores e mais modernas práticas do
 *   **Armazenamento (Storage):** Supabase Storage
 *   **Deploy & Hospedagem:** Vercel
 
-## 🏛️ Destaques da Arquitetura
+##  Destaques da Arquitetura
 
 Para demonstrar capacidade de desenhar sistemas escaláveis e de fácil manutenção, optei por não utilizar o padrão comum e acoplado de frameworks, mas sim uma **Clean Architecture Simplificada**.
 
